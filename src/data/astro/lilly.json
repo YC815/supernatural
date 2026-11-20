@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "title": "William Lilly《Christian Astrology》(1659)：十二宮（Book I Chap. VII）與七星性質（Book I Chap. VIII–XIIII 各星 [NATURE] 段）",
+    "source": "https://en.wikisource.org/wiki/Christian_Astrology（頁面轉錄 Page:Christian_Astrology_(Lilly,_1659).djvu/74–108）",
+    "version": "取得日期 2026-11-20；Wikisource「Christian Astrology」頁 revision 15666418；各 Page: 頁面品質 level 1（Phe-bot 機器 OCR，未校對）；底本為 1659 年版，與 1647 初版同書",
+    "license": "公有領域（William Lilly 1602–1681；1659 年出版）",
+    "processing": "機械處理：去 wiki 標記與 <noinclude> 區塊、去跨頁頁首「An Introduction to Astrologie.」與獨立一行的頁碼、折疊連續空白為單一空格。十二宮取各宮標題之後、下一宮標題之前的整段；七星取各星章節中 [NATURE] 標籤之後、下一個 [標籤] 之前的整段。不改字，OCR 與原書拼法（如 Moyst、Flegmatique）原樣保留。未收 Lilly 的「Considerations before Judgment」：英文維基文庫只轉錄到 Book I，archive.org OCR 為長 s 與星體符號亂碼而不可用。"
+  },
+  "houses": [
+    {
+      "number": 1,
+      "statement": "The first house, which containeth all that part of Heaven from the line where the figure one standeth, until the figure two, where the second house beginneth. It hath signification of the life of man, of the stature, colour, complexion, form and shape of him that propounds the Question, or is born; in Eclipses and great Conjunctions, and upon the Sun his annuall ingresse into Aries; it signifieth the common people, or generall State of that Kingdom where the Figure is erected. And as it is the first house, it represents the head and face of man, so that if either Saturn, Mars or South Node be in this House, either at the time of the Question, or at the time of birth, you shall observe some blemish in the face, or in that member appropriate to the signe that then is upon the cusp of the house; as if Aries be in the Ascendant, the mark, mole, or scarre is without faile in the head or face; and if few degrees of the signe ascend, the mark is in the upper part of the head; if the middle of the sign be on the cusp, the mole, mark or scar is in the middle of the face, or neer it; if the later degrees ascend, the face is blemished neer the chin, towards the neck: This I have found true in hundreds of examples. Of colors, it hath the White; that is, if a Planets be in this house that hath signification of white, the complexion of the Party is more pale, white and wan; or if you enquire after the colour of the cloathe of any man, if his significator be in the first house, and in a sign corresponding, the parties apparell is white or gray, or somewhat neer that colour, so also if the Question be for cattle, when their significators are found in this house, it denotes them to be of that colour or neer it: The house is Masculine. The Cosignificators of this house are Aries and Saturn; for as this house is the first house, so is Aries the first signe, and Saturn the first of the Planets, and therefore when Saturn is but moderately well fortified, in this house, and in any benevolent aspect of Jupiter, Venus, Sun or Moon, it promiseth a good sober constitution of body, and usually long life: Mercury doth also joy in this house, because it represents the Head, and he the Tongue, Fancy and Memory: when he is well dignified and posited in this house, he produceth good Orators: it is called the Ascendant, because when the Sun commeth to the cusp of this house, he ascends, or then ariseth, and is visible in our Horizon."
+    },
+    {
+      "number": 2,
+      "statement": "From this house is required judgment concerning the estate or fortune of him that asks the question, or his Wealth or Poverty, of all removeable Goods, Money lent, of Profit or game, losse or damage; in suits of Law, it signifies a mans Friends or Assistants; in private Duels, the Querents second; in an Eclipse or Great Conjunction, the poverty or Wealth of the people; the Sun his entrance into Aries, it represents the Ammunition, Allies and Support the Commonwealth shall have; it imports their Magazines. It represents in man the neck, and hinder parts of it towards the shoulders, of colours, the green. So that if one make demand concerning any thing specified above in this house, you must look for signification from hence: It’s a feminine house and Succedant, called in some Latin Authors Anaphora. It hath Cosignificators Jupiter and Taurus; for is Jupiter be placed in this house, or be Lord hereof, it’s an argument of an estate or fortune; Sun and Mars are never well placed in this house, either of them shew dispersion of substance, according to the capacity and quality of him that is either born or asks the questions."
+    },
+    {
+      "number": 3,
+      "statement": "Hath signification of Brethren, Sisters, Cozens and Kindred, Neighbours, small Journeys, or inland-Journeys, oft removing from one place to another, Epistles, Letters, Rumours, Messengers: It doth rule the Shoulders, Armes, Hands and Fingers. Of Colours, it governeth the Red and Yellow, or Croceall, or Sorrell colour: It hath Cosignificators, of the Signe Gemini, of the Planet Mars; which is one reason why Mars in this house, unlesse joyned with Saturn is not very unfortunate, it is a Cadent house, and is the joy of the Moon; for if she be posited therein, especially in a moveable sing, it’s an argument of much travell, trotting and trudging, or of being seldom quiet: The house is Masculine."
+    },
+    {
+      "number": 4,
+      "statement": "Giveth Judgment of Fathers in generall & ever of his Father that enquires, or that is born; of Lands, Houses, Tenements, Inheritances, Tillage of the earth, Treasures hidden, the determination or end of any thing; Towns, Cities or Castles, besieged or not besieged; all ancient Dwellings, Gardens, Fields, Pastures, Orchards; the quality and nature of the grounds one purchaseth, whether Vineyards, Cornfielfd, &c. whether the ground be Woody, Stony or barren. The Sign of the fourth denoteth the Town, the Lord thereof, the Governour: It ruleth the Brest, Lungs. Of Colours, the Red: It’s Cosignificator is Cancer, and of Planets the Sun; we call it the Angle of the Earth, or Imum Coeli; it is feminine, and the North Angle: In Nativities or Questions, this fourth house represents Fathers, so doth the Sun by day and Saturn by night; yet if the Sun be herein placed, he is not ill, but rather shews the Father to be of a noble disposition, &c."
+    },
+    {
+      "number": 5,
+      "statement": "By this house we judge of Children, of Embassadours, of the state of a Woman with child, of Banquets, of Ale-houses, Tavernes, Playes, Messengers or Agents for Republick; of the wealth of the Father, the Ammunition of a Town beseiged; if the Woman with child shall bring forth male or female; of the health or sicknesse of his Son or Daughter that asks the Question. It ruleth the Stomack, Liver, Heart, Sides and Back, and is masculine. Of Colours, Black and White, or Honey—colour, and is a Succedant house; It’s Cosignificators are Leo and Venus, who doth joy in this house, in regard it’s the house of Pleasure, Delight and Merriment; it’s wholly unfortunate by Mars or Saturn, and they therein shew disobedient children and untoward."
+    },
+    {
+      "number": 6,
+      "statement": "It concerneth Men and Mid-servants, Gallislaves, Hogges, Sheep, Goats, Hares, Connies, all manner of lesser Cattle, and profit and losse got thereby; Sicknesse, it’s quality and cause, principall humour offending, curable or not curable, whether the disease be short or long; Day—labourers, Tenants, Farmers, Shepherds, Hogheards, Neatherds, Warriners; and it signifieth Unkles, or the Fathers Brothers and Sisters. It ruleth the inferiour part of the Belly, and intestines even to The Arse: this house is a Feminine and Cadent house, unfortunate, as having no aspect to the Ascendant. Of Colours, black colour, Mars rejoyceth in this house, but his Cosignificator is of the Signes Virgo, of Planets Mercury; we usually find that Mars and Venus in Conjunction in this house, are arguments of a good Physitian."
+    },
+    {
+      "number": 7,
+      "statement": "It giveth judgment of Marriage, and describes the person inquired after, whether it be Man or Woman, all manner of Love questions, our publique enemies; the Defendant in a Law—suit, in Warre the opposing party; all quarrels, Duels, Law—suits; in Astrology the Artist himself; in Physick the Physitian; Theeves and Thefts; the person stealing, whether Man or Woman, Wives, Sweetharts; their shape, description, condition, Nobly or ignobly born: in an Annuall ingresse, whether Warre or Peace may be expected: of Victory, who over-comes, and who worsted; Fugitives or runawayes; Banished and Out—lawed—men. It hath cosignificator Libra and Moon, Saturn or Mars unfortunate herein, shew ill in Marriage. Of Colour, a dark Blacke colour. It ruleth the Haunches, and the Navill to the Buttocks; and is called the Angle of the West: and is Masculine."
+    },
+    {
+      "number": 8,
+      "statement": "The Estate of Men deceased, Death, its quality and nature; the Wills, Legacies and Testaments of Men deceased; Dowry of the Wife, Portion of the Maid, whether much or little, easie to be btained or with difficulty. In Duels it represents the Adversaries Second; in Lawsuits the Defendants friends. What kinde of Death a Man shall dye., it signifies fear and anguish of Minde. Who shall enjoy or be heir to the Deceased. It rules the Privy-Parts. Of colours, the green and Black. Of Signes it hath Scorpio for Cosignificator, and Saturn, the Hemoroids, the Stone, Strangury, Poysons, and Bladder are ruled by this house; and is a succedant House, and Feminine."
+    },
+    {
+      "number": 9,
+      "statement": "By this House we give judgment of Voyages or long journies beyond Seas of Religiousmen, or Clergy of any kinde, whether Bishops or inferiour Ministers; Dreams, Visions, forraign Countries, of Books, Learning, Church Livings, or Benef ices, Advowsions; of the kindred of ones Wife, & sic e contrario. Of colours it hath the Green and White. Of mans body it ruleth the Fundament, the Hippes and Thighes, Sagittarius and Jupiter are cosignificators of this House; for if Jupiter be herein placed, it naturally signifies a devout man in his Religion, or one modestly given; I have oft observed when the Dragons tayle, or Mars or Saturn have been infortunately placed in this House; the Querent hath either been little better then a Atheist or a desperate Sectarist: the Sun rejoyceth to be in this House, which is Masculine, and Cadent."
+    },
+    {
+      "number": 10,
+      "statement": "Commonly it personateth Kings, Princes, Dukes, Earles, Judges, prime Officers, Commanders in chief, whether in Armies or Towns; all sorts of Magistracy and Officers in Authority, Mothers, Honour, Preferment, Dignity, Office, Lawyers; the profession or Trade any one useth; it signifies Kingdoms, Empires, Dukedoms, Countries. It hath of colours Red and White, and ruleth the knees and Hammes. Its called the Medium coeli, or Mid-heaven, and is Feminine. Its cosignificators are Capricorn and Mars; either Jupiter or the Sun doe much Fortunate this House when they are posited therein, Saturn or South Node usually deny Honor, as to persons of quality, or but little esteem in the world to a vulgar person, not much joy in his Profession, Trade or Mystery, is a Mechanick."
+    },
+    {
+      "number": 11,
+      "statement": "It doth naturally repres ent Friends and Friendship, Hope, Trust, Confidence, the Praise, or Dispraise of any one; the Fidelity or falsenesse of Friends; as to Kings it personates their Favourites, Councellours, Servants, their Associates or Allyes, their Money, Exchequer or Treasure; in Warre their Ammunition and Souldiery; it represents Courtiers, &c. in a Common—wealth governed by a few of the Nobles and Commons, it personates their assistance in Councell: as in London the tenth House represents the Lord Major; the eleventh the Common-councell; the Ascendant the generality of the Commoners of the said City. Of members it ruleth the Legs to the Ancles. Of colours, it ruleth the Saffron or Yellow. It hath of the Signs Aquarius, and Sun of the Planets, for cosignificators Jupiter doth especially rejoyce in this House; it’s a succedant House, and masculine, and in vertue is equivalent either to the seventh or fourth Houses."
+    },
+    {
+      "number": 12,
+      "statement": "It hath signification of private Enemies, of Witches, great Cattle, as Horses, Oxen, Elephants, &c. Sorrow, Tribulation, Imprisonments, all manner of affliction, self—undoing, &c. and of such men as maliciously undermine their neighbours, or inform secretly against them. It hath cosignificators Pisces and Venus; Saturn doth joy in that House, For naturally Saturn is Author of mischief; and it ruleth in Mans body the Feet. In Colour it presents the Green. Its a Cadent House, Feminine, and vulgarly sometimes called Cataphora, as all Cadent Houses may be."
+    }
+  ],
+  "planets": [
+    {
+      "id": "Saturn",
+      "chapter": "VIII",
+      "statement": "He is a Diurnall Planet, Cold and Dry (being far removed from the heat of the Sun) and moyst Vapours, Melancholick, Earthly, Masculine, the greater Infortune, author of Solitarinesse, Malevolent, &c."
+    },
+    {
+      "id": "Jupiter",
+      "chapter": "IX",
+      "statement": "He is a Diurnall, Masculine Planet, Temperately Hot and Moyst, Aiery, Sanguine, the greater Fortune, author of Temperance, Modesty, Sobriety, Justice."
+    },
+    {
+      "id": "Mars",
+      "chapter": "X",
+      "statement": "He is Masculine, Nocturnall Planet, in nature hot and dry, cholerick and fiery, the lesser Infortune, author of Quarrels, Strifes, Contentions."
+    },
+    {
+      "id": "Sun",
+      "chapter": "XI",
+      "statement": "He is naturally Hot, Dry, but more temperate then Mars; is a Masculine, Diurnall Planet, Equivalent, if well dignified to a Fortune."
+    },
+    {
+      "id": "Venus",
+      "chapter": "XII",
+      "statement": "She Is a Feminine Planet, temperately Cold and Moyst, Nocturnal, the lesser Fortune, author of Mirth and Jolity; the elements, the Ayre and Water are Venerial; In the Humours, Flegme with Blood, with Spirit, and Genital seed."
+    },
+    {
+      "id": "Mercury",
+      "chapter": "XIII",
+      "statement": "We may not call him either Masculine or Feminine, for he is either the one or other as joyned to any Planet; for if in Conjunction with a Masculine Planet, he becomes Masculine; if with a Feminine, then Feminine, but of his own nature he is cold and dry, and therefore Melancholly; with the good he is good, with the evil Planets ill:"
+    },
+    {
+      "id": "Moon",
+      "chapter": "XIIII",
+      "statement": "She is Feminine, Nocturnal Planet, Cold, Moyst and Flegmatique."
+    }
+  ],
+  "considerations": []
+}
