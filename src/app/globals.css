@@ -198,3 +198,27 @@
   .qian-shake { animation: none; }
   .lot-drop { animation: fade-in 200ms ease-out both; }
 }
+
+/* 易經：銅錢 3D 翻轉、變爻微光。轉角終點由 --end / --turns 決定。 */
+@keyframes coin-flip3d {
+  0% { transform: rotateX(0deg) rotateY(0deg); }
+  50% { transform: rotateX(calc(var(--turns, 3) * 180deg)) rotateY(24deg); }
+  100% { transform: rotateX(calc(var(--turns, 3) * 360deg + var(--end, 0deg))) rotateY(0deg); }
+}
+@keyframes coin-hop {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-22px) scale(1.12); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes line-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.35); }
+}
+
+.coin-flip { animation: coin-flip3d 700ms cubic-bezier(0.3, 0.6, 0.4, 1) both; }
+.coin-hop { animation: coin-hop 700ms ease-out both; }
+.line-glow { animation: line-glow 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .coin-flip, .coin-hop, .line-glow { animation: none; }
+}
