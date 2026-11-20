@@ -12,6 +12,7 @@ import {
   createProfileService,
   followUpDivination,
   getDivinationService,
+  listDivinationsService,
   getNatalState,
   integrateDivination,
   integrateNatal,
@@ -229,6 +230,29 @@ describe('createDivinationSession', () => {
     })
     const engines = readings.map((r) => r.engine)
     expect(engines).toContain('numerology')
+  })
+
+  it('列表與詳細都帶出問事對象的名稱，沒帶命盤為 null', () => {
+    const db = openDb(':memory:')
+    const profile = makeProfile(db)
+    const deps = makeDeps(db)
+    const question = {
+      text: '問感情',
+      topic: '感情' as const,
+      timeframe: '三個月' as const,
+      askedAt: '2026-01-01T00:00:00.000Z',
+      latitude: 25.03,
+      longitude: 121.56,
+      timezone: 'Asia/Taipei',
+    }
+    const focus = { topic: '感情' as const, timeframe: '三個月' as const }
+    const withProfile = createDivinationSession(deps, { question, focus, seed: fixedSeed, profileId: profile.id })
+    const without = createDivinationSession(deps, { question, focus, seed: fixedSeed })
+
+    expect(getDivinationService(deps, withProfile.id).profileName).toBe(profile.name)
+    expect(getDivinationService(deps, without.id).profileName).toBeNull()
+    const names = Object.fromEntries(listDivinationsService(deps).map((d) => [d.id, d.profileName]))
+    expect(names).toEqual({ [withProfile.id]: profile.name, [without.id]: null })
   })
 })
 

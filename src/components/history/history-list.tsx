@@ -78,6 +78,8 @@ function Row({ item, onDelete }: { item: DivinationListItem; onDelete: () => voi
       >
         <span className="line-clamp-2 text-lg">{item.question.text}</span>
         <span className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <span className={item.profileName ? 'text-foreground' : undefined}>{item.profileName ?? '未帶命盤'}</span>
+          <span aria-hidden>・</span>
           <span>{item.question.topic}</span>
           <span aria-hidden>・</span>
           <span className="tabular-nums">{formatTime(when)}</span>

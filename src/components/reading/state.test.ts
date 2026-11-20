@@ -18,6 +18,7 @@ const reading = (engine: Reading['engine']): Reading => ({
 const detail = (engines: Reading['engine'][]): DivinationDetailResponse => ({
   id: 'x',
   profileId: null,
+  profileName: null,
   question: {
     text: 'q',
     topic: '其他',

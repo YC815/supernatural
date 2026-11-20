@@ -47,6 +47,8 @@ export type DivinationListItem = {
   createdAt: string
   question: QuestionInput
   profileId: string | null
+  /** 問事時帶入的個人檔案；沒帶或已刪除為 null */
+  profileName: string | null
 }
 export type DivinationListResponse = DivinationListItem[]
 export type CreateDivinationResponse = {
@@ -59,6 +61,7 @@ export type CreateDivinationResponse = {
 export type DivinationDetailResponse = {
   id: string
   profileId: string | null
+  profileName: string | null
   question: QuestionInput
   seed: string
   understanding: Stage0 | null

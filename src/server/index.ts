@@ -460,20 +460,33 @@ export function deleteProfileService(deps: Deps, id: string): { success: boolean
   return { success: deleteProfile(deps.db, id) }
 }
 
+/** 問事時帶入的個人檔案名稱；沒帶或檔案已刪除時為 null。 */
+function profileNames(db: Db): (id: string | null) => string | null {
+  const names = new Map(listProfiles(db).map((p) => [p.id, p.name]))
+  return (id) => (id === null ? null : (names.get(id) ?? null))
+}
+
 export function listDivinationsService(
   deps: Deps,
   opts: { profileId?: string } = {},
-): { id: string; createdAt: string; question: QuestionInput; profileId: string | null }[] {
+): { id: string; createdAt: string; question: QuestionInput; profileId: string | null; profileName: string | null }[] {
+  const nameOf = profileNames(deps.db)
   return listDivinations(deps.db, opts).map((d) => ({
     id: d.id,
     createdAt: d.createdAt,
     question: d.question,
     profileId: d.profileId,
+    profileName: nameOf(d.profileId),
   }))
 }
 
-export function getDivinationService(deps: Deps, id: string): DivinationWithFollowups {
-  return assertDivination(deps.db, id)
+export function getDivinationService(
+  deps: Deps,
+  id: string,
+): DivinationWithFollowups & { profileName: string | null } {
+  const row = assertDivination(deps.db, id)
+  const profile = row.profileId === null ? undefined : getProfile(deps.db, row.profileId)
+  return { ...row, profileName: profile?.name ?? null }
 }
 
 export function deleteDivinationService(deps: Deps, id: string): { success: boolean } {

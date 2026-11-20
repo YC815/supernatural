@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { DivinationDetailResponse } from '@/app/api/contracts'
 
 type SafetyFlag = NonNullable<DivinationDetailResponse['understanding']>['safetyFlag']
@@ -26,6 +27,19 @@ const formatTime = (iso: string, timeZone: string) => {
   }
 }
 
+function AskedFor({ id, name }: { id: string | null; name: string | null }) {
+  if (id === null || name === null) return <p className="text-sm text-muted-foreground">未帶命盤</p>
+  return (
+    <p className="text-sm text-muted-foreground">
+      以{' '}
+      <Link href={`/profiles/${id}`} className="text-foreground underline underline-offset-4">
+        {name}
+      </Link>{' '}
+      的命盤問
+    </p>
+  )
+}
+
 export function QuestionHeader({ detail }: { detail: DivinationDetailResponse }) {
   const { question, understanding } = detail
   const flag = understanding?.safetyFlag
@@ -33,6 +47,7 @@ export function QuestionHeader({ detail }: { detail: DivinationDetailResponse })
   return (
     <header className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
+        <AskedFor id={detail.profileId} name={detail.profileName} />
         <h1 className="font-serif text-4xl leading-[1.3] font-semibold whitespace-pre-line sm:text-5xl">{question.text}</h1>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
