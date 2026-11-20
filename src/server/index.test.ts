@@ -12,10 +12,12 @@ import {
   createProfileService,
   followUpDivination,
   getDivinationService,
+  getNatalState,
   integrateDivination,
   interpretDivination,
   interpretNatal,
   NotFoundError,
+  updateProfileService,
 } from './index'
 
 const rawBirth: RawBirth = {
@@ -312,6 +314,47 @@ describe('interpretNatal', () => {
     const second = await interpretNatal(makeDeps(db), { profileId: profile.id, engine: 'numerology' })
     expect(second).toEqual(first)
     expect(model.doGenerateCalls).toHaveLength(1)
+  })
+})
+
+describe('getNatalState', () => {
+  it('第一次讀時補排：成功的有盤、時辰不詳的紫微進 failures', () => {
+    const db = openDb(':memory:')
+    const profile = makeProfile(db)
+    const state = getNatalState(makeDeps(db), { profileId: profile.id })
+    expect(state.readings.map((r) => r.reading.engine)).toEqual(['bazi', 'natal', 'numerology'])
+    expect(state.readings.every((r) => r.interpretation === null)).toBe(true)
+    expect(state.failures.map((f) => f.engine)).toEqual(['ziwei'])
+  })
+
+  it('已解讀的盤原樣回傳解讀，不重排', async () => {
+    const db = openDb(':memory:')
+    const profile = makeProfile(db)
+    getNatalState(makeDeps(db), { profileId: profile.id })
+    const model = mockJsonModel([stage1(['numerology.lifepath.5'])])
+    const stage = await interpretNatal(makeDeps(db, model), { profileId: profile.id, engine: 'numerology' })
+    const state = getNatalState(makeDeps(db), { profileId: profile.id })
+    expect(state.readings.find((r) => r.reading.engine === 'numerology')?.interpretation).toEqual(stage)
+  })
+
+  it('出生資料改了就重排並清掉舊解讀', async () => {
+    const db = openDb(':memory:')
+    const profile = makeProfile(db)
+    getNatalState(makeDeps(db), { profileId: profile.id })
+    const model = mockJsonModel([stage1(['numerology.lifepath.5'])])
+    await interpretNatal(makeDeps(db, model), { profileId: profile.id, engine: 'numerology' })
+
+    updateProfileService(makeDeps(db), profile.id, {
+      birth: { ...birthTimeUnknown, instant: '1991-06-18T04:00:00.000Z', localCivil: '1991-06-18T12:00', trueSolar: '1991-06-18T11:46' },
+    })
+    const state = getNatalState(makeDeps(db), { profileId: profile.id })
+    const numerology = state.readings.find((r) => r.reading.engine === 'numerology')
+    expect(numerology?.interpretation).toBeNull()
+    expect((numerology?.reading.chart as { date: string }).date).toBe('1991-06-18')
+  })
+
+  it('找不到檔案時丟 NotFoundError', () => {
+    expect(() => getNatalState(makeDeps(openDb(':memory:')), { profileId: 'nope' })).toThrow(NotFoundError)
   })
 })
 

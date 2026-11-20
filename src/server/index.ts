@@ -262,15 +262,11 @@ export interface CastNatalOutput {
   failures: Failure[]
 }
 
-/** 對個人檔案排所有看人 engine；個別失敗進 failures。 */
-export function castNatal(deps: Deps, { profileId }: { profileId: string }): CastNatalOutput {
-  const profile = assertProfileId(deps.db, profileId)
-  if (!profile) throw new NotFoundError(`找不到個人檔案：${profileId}`)
+type NatalEngine = (typeof NATAL_ENGINES)[number]
 
-  const jobs: EngineJob[] = NATAL_ENGINES.map((engine) => ({
-    engine,
-    input: profile.birth,
-  }))
+/** 排指定的看人 engine 並存檔；個別失敗進 failures。 */
+function castEngines(deps: Deps, profileId: string, birth: BirthInput, engines: NatalEngine[]): CastNatalOutput {
+  const jobs: EngineJob[] = engines.map((engine) => ({ engine, input: birth }))
   const { readings, failures } = runAll(jobs, {
     seed: profileId,
     now: getNow(deps),
@@ -286,6 +282,64 @@ export function castNatal(deps: Deps, { profileId }: { profileId: string }): Cas
     })
   }
 
+  return { readings, failures }
+}
+
+/** 對個人檔案排所有看人 engine；個別失敗進 failures。 */
+export function castNatal(deps: Deps, { profileId }: { profileId: string }): CastNatalOutput {
+  const profile = assertProfileId(deps.db, profileId)
+  if (!profile) throw new NotFoundError(`找不到個人檔案：${profileId}`)
+  return castEngines(deps, profileId, profile.birth, NATAL_ENGINES)
+}
+
+export interface NatalReadingState {
+  reading: Reading
+  interpretation: Stage1 | null
+}
+
+export interface NatalState {
+  readings: NatalReadingState[]
+  failures: Failure[]
+}
+
+/** key 順序不同也視為相同。 */
+function canonical(value: unknown): string {
+  return JSON.stringify(value, (_key, v) =>
+    v && typeof v === 'object' && !Array.isArray(v)
+      ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1)))
+      : v,
+  )
+}
+
+/**
+ * 讀已存的命盤與解讀。版本或出生資料與現況不符的盤視為過期，連同缺的盤一起重排
+ * （重排會清掉舊解讀）；排不出來的進 failures。
+ */
+export function getNatalState(deps: Deps, { profileId }: { profileId: string }): NatalState {
+  const profile = assertProfileId(deps.db, profileId)
+  if (!profile) throw new NotFoundError(`找不到個人檔案：${profileId}`)
+
+  const birth = canonical(profile.birth)
+  const rows = listNatalReadingsByProfile(deps.db, profileId)
+  const states = new Map<string, NatalReadingState>()
+  const stale: NatalEngine[] = []
+  for (const engine of NATAL_ENGINES) {
+    const row = rows.find((r) => r.engine === engine.id && r.version === engine.version)
+    if (row && canonical(row.reading.input) === birth) {
+      states.set(engine.id, { reading: row.reading, interpretation: (row.interpretation as Stage1 | null) ?? null })
+    } else {
+      stale.push(engine)
+    }
+  }
+
+  const failures: Failure[] = []
+  if (stale.length > 0) {
+    const cast = castEngines(deps, profileId, profile.birth, stale)
+    failures.push(...cast.failures)
+    for (const reading of cast.readings) states.set(reading.engine, { reading, interpretation: null })
+  }
+
+  const readings = NATAL_ENGINES.flatMap((e) => states.get(e.id) ?? [])
   return { readings, failures }
 }
 

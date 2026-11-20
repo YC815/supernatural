@@ -73,17 +73,61 @@ export type IntegrateResponse = Stage2
 export const followupRequestSchema = z.object({ message: z.string().min(1) })
 export type FollowupRequest = z.infer<typeof followupRequestSchema>
 
+// ---------- profiles ----------
+
+const genderSchema = z.enum(['male', 'female'])
+const latitudeSchema = z.number().min(-90).max(90)
+const longitudeSchema = z.number().min(-180).max(180)
+const timezoneSchema = z.string().refine(isValidTimezone, '無效的 IANA 時區')
+const localIsoSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, '需為 YYYY-MM-DDTHH:mm')
+
+function isValidTimezone(tz: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: tz })
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** 使用者輸入原樣（對照 src/db/schema.ts 的 RawBirth）。 */
+export const rawBirthSchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, '需為 YYYY-MM-DD'),
+  time: z
+    .string()
+    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, '需為 HH:mm')
+    .nullable(),
+  city: z.string().min(1),
+  latitude: latitudeSchema,
+  longitude: longitudeSchema,
+  timezone: timezoneSchema,
+  gender: genderSchema,
+  calendar: z.enum(['solar', 'lunar']),
+})
+
+/** 正規化後的出生資料（對照 src/core/types.ts 的 BirthInput）。 */
+export const birthSchema = z.object({
+  instant: z.string().datetime(),
+  localCivil: localIsoSchema,
+  trueSolar: localIsoSchema,
+  timeKnown: z.boolean(),
+  latitude: latitudeSchema,
+  longitude: longitudeSchema,
+  timezone: timezoneSchema,
+  gender: genderSchema,
+})
+
 // GET|POST /api/profiles
 export const createProfileRequestSchema = z.object({
-  name: z.string().min(1),
-  rawBirth: z.unknown(),
-  birth: z.unknown(),
+  name: z.string().trim().min(1),
+  rawBirth: rawBirthSchema,
+  birth: birthSchema,
 })
 export type CreateProfileRequest = z.infer<typeof createProfileRequestSchema>
 export type ProfileResponse = {
   id: string
   name: string
-  rawBirth: unknown
+  rawBirth: z.infer<typeof rawBirthSchema>
   birth: BirthInput
   createdAt: string
   updatedAt: string
@@ -92,11 +136,22 @@ export type ProfileListResponse = ProfileResponse[]
 
 // GET|PATCH|DELETE /api/profiles/[id]
 export const updateProfileRequestSchema = z.object({
-  name: z.string().min(1).optional(),
-  rawBirth: z.unknown().optional(),
-  birth: z.unknown().optional(),
+  name: z.string().trim().min(1).optional(),
+  rawBirth: rawBirthSchema.optional(),
+  birth: birthSchema.optional(),
 })
 export type UpdateProfileRequest = z.infer<typeof updateProfileRequestSchema>
+
+// GET /api/profiles/[id]/natal：已存的命盤與解讀；缺的盤會順便補排
+export type NatalReadingState = {
+  reading: Reading
+  /** 尚未解讀為 null */
+  interpretation: Stage1 | null
+}
+export type NatalStateResponse = {
+  readings: NatalReadingState[]
+  failures: Failure[]
+}
 
 // POST /api/profiles/[id]/natal
 export type CastNatalResponse = {
