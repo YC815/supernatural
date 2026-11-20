@@ -29,6 +29,8 @@ export interface StageOptions {
   model?: LanguageModel
   /** 階段 0 的結果；非 none 時階段 1–3 會加上安全提醒 */
   safetyFlag?: SafetyFlag
+  /** 階段 3 串流結束時的回呼（把對話存進 db 用） */
+  onFinish?: Parameters<typeof streamText>[0]['onFinish']
 }
 
 export class CitationError extends Error {
@@ -123,5 +125,6 @@ export function followUp(
     model: opts.model ?? getModel('standard'),
     system: stage3System(question, readings, integration, opts.safetyFlag),
     messages,
+    onFinish: opts.onFinish,
   })
 }
