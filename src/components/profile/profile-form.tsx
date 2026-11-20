@@ -133,7 +133,7 @@ export function ProfileForm({ initial, onSubmit, submitLabel = '儲存個人檔�
           {submitting ? '儲存中…' : submitLabel}
         </Button>
         <p className="text-xs text-muted-foreground">
-          資料只存在這台機器上；問事時才會送給你自己設定的 LLM 供應商。
+          資料只存在這台機器上；產生解讀時才會送給你自己設定的 LLM 供應商。
         </p>
       </div>
     </form>
