@@ -75,7 +75,10 @@ export const ENGINE_ORDER: EngineId[] = [
   'chaldean',
 ]
 
-export const isDivinationEngine = (id: EngineId): boolean => ENGINE_META[id].kind === 'divination'
+/** 查不到（舊紀錄的已移除 engine、舊 bundle）就退回 id 當名稱，當命盤處理，不擋總整合。 */
+export const engineMeta = (id: string): EngineMeta =>
+  (ENGINE_META as Record<string, EngineMeta | undefined>)[id] ?? { name: id, kind: 'natal' }
 
-export const engineName = (id: string): string =>
-  (ENGINE_META as Record<string, EngineMeta | undefined>)[id]?.name ?? id
+export const isDivinationEngine = (id: EngineId): boolean => engineMeta(id).kind === 'divination'
+
+export const engineName = (id: string): string => engineMeta(id).name

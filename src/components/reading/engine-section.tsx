@@ -6,7 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import type { Reading } from '@/core/types'
 import type { Stage1 } from '@/llm/schemas'
 import { chartViewByEngine } from './chart-views'
-import { ENGINE_META, engineName } from './engines'
+import { engineMeta, engineName } from './engines'
 import { FactList } from './fact-list'
 import type { Slot } from './state'
 
@@ -57,7 +57,7 @@ export function EngineCard({
   slot: Slot<Stage1> | undefined
   onRetry: () => void
 }) {
-  const meta = ENGINE_META[reading.engine]
+  const meta = engineMeta(reading.engine)
   const ChartView = chartViewByEngine[reading.engine]
   return (
     <section aria-labelledby={`engine-${reading.engine}`} className="flex flex-col gap-4 rounded-xl border border-border p-4">
