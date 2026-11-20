@@ -33,6 +33,11 @@ describe('prompts', () => {
     expect(stage2Prompt(question, readings, {}, 'legal').system).toContain('不取代律師')
     expect(stage3System(question, readings, stage2Out, 'self-harm')).toContain('先給求助資訊')
   })
+  it('階段 1–3 都帶朋友聊天口吻規則', () => {
+    expect(stage1Prompt(question, ichingReading).system).toContain('【口吻】')
+    expect(stage2Prompt(question, readings, {}).system).toContain('【口吻】')
+    expect(stage3System(question, readings, stage2Out)).toContain('【口吻】')
+  })
   it('階段 0：說明安全旗標與不得占卜', () => {
     const { system } = stage0Prompt('x')
     expect(system).toContain('self-harm')

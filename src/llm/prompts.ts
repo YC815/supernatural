@@ -14,6 +14,16 @@ const CORE_RULES = [
   '每個論點都必須附上 factId；factId 只能取自提供的 facts，不得自創。',
 ]
 
+/** 給使用者看的文字一律像朋友聊天：白話、短句、直接。 */
+const TONE_RULES = [
+  '【口吻】寫給使用者看的每一句話，都要像懂這行的好朋友在跟他聊天：',
+  '- 用台灣日常口語的繁體中文，用「你」稱呼對方，短句，一句講一件事。',
+  '- 不要文言、不要術語堆疊；非用術語不可時，順手用一句白話解釋（例：「變爻，就是這件事正在轉變的地方」）。',
+  '- 先講結論，再講為什麼；好消息、壞消息都直說，不要打官腔、不要模稜兩可的套話。',
+  '- 不要說教、不要罐頭祝福語（例如「祝你一切順利」），也不要嚇人。',
+  '- 口吻輕鬆，但不能為了好聽而改變 facts 的意思。',
+]
+
 const SAFETY_NOTES: Record<SafetyFlag, string | null> = {
   none: null,
   health:
@@ -77,7 +87,8 @@ export function stage1Prompt(
         `你是 ${reading.engine} 術數的解讀者，把傳統斷語翻成回答使用者問題的白話。`,
         ...CORE_RULES,
         '只解讀這一套術數，不要參考或推測其他術數的結果。',
-        '輸出 verdict（一句話結論）與 points（每點附 factIds，至少一個）。',
+        '輸出 verdict（一句話結論，像朋友直接告訴你答案）與 points（每點附 factIds，至少一個）。',
+        ...TONE_RULES,
       ].join('\n') + safetyNote(safetyFlag),
     user: [
       formatQuestion(question),
@@ -103,6 +114,10 @@ export function stage2Prompt(
         '矛盾必須攤開寫進 conflicts，列出各方立場，不得抹平或強行調和。',
         '每個引用都要標明 engine 與 factIds，且 factId 必須屬於該 engine 的 facts。',
         '輸出 consensus、conflicts、answer、advice 四個欄位。',
+        'answer 是使用者最先讀到的：開頭一句就直接回答他的問題，再補兩三句原因。',
+        'advice 要具體可做（做什麼、什麼時候、注意什麼），不要空泛的心靈雞湯。',
+        'conflicts 用「易經覺得…，但塔羅覺得…」這種聊天方式講，各方都講清楚，不替誰圓場。',
+        ...TONE_RULES,
       ].join('\n') + safetyNote(safetyFlag),
     user: [
       formatQuestion(question),
@@ -126,6 +141,7 @@ export function stage3System(
       ...CORE_RULES,
       '不得重新起卦或抽牌；追問若需要新的盤，請告知使用者重新提問。',
       '引用時註明 engine 與 factId；矛盾要如實呈現，不得抹平。',
+      ...TONE_RULES,
       '',
       formatQuestion(question),
       `## 各套 facts（id｜source｜statement）\n${formatAllFacts(readings)}`,

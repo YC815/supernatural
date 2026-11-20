@@ -32,24 +32,12 @@ function useLoopTick(): number {
   return reduced ? 0 : tick
 }
 
-const faceStyle = { backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' } as const
-
+/** 2D 翻牌：每一拍壓扁再展開成下一張牌；第 0 拍（含減少動態）只顯示牌背。 */
 function FlipCard({ tick }: { tick: number }) {
   const card = TAROT_CARDS[(tick * 7) % TAROT_CARDS.length]
   return (
-    <div className="aspect-[11/19] w-14" style={{ perspective: 800 }} aria-hidden>
-      <div
-        key={tick}
-        className={cn('relative size-full', tick > 0 && 'card-flip')}
-        style={{ transformStyle: 'preserve-3d', transform: 'rotateY(180deg)' }}
-      >
-        <div className="absolute inset-0 text-lg" style={faceStyle}>
-          <CardBack />
-        </div>
-        <div className="absolute inset-0" style={{ ...faceStyle, transform: 'rotateY(180deg)' }}>
-          <CardFace cardId={card.id} reversed={tick % 3 === 2} />
-        </div>
-      </div>
+    <div key={tick} className={cn('aspect-[11/19] w-14 text-lg', tick > 0 && 'card-flip')} aria-hidden>
+      {tick > 0 ? <CardFace cardId={card.id} reversed={tick % 3 === 2} /> : <CardBack />}
     </div>
   )
 }
