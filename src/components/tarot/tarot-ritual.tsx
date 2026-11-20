@@ -80,7 +80,7 @@ function Slot({
   const card = pick ? cardById(pick.cardId) : null
   return (
     <li className={cn('flex items-center gap-4 sm:flex-col sm:gap-2', area)}>
-      <div className="aspect-[2/3] w-16 shrink-0 sm:w-20">
+      <div className="aspect-[11/19] w-16 shrink-0 sm:w-20">
         {pick ? (
           <FlipCard pick={pick} flipping={flipping} />
         ) : (

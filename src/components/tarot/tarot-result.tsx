@@ -24,7 +24,7 @@ export function TarotResult({ chart, facts }: { chart: TarotChart; facts: Fact[]
               className="fade-seq flex flex-col items-center gap-2 text-center"
               style={delay(i * 90)}
             >
-              <div className="aspect-[2/3] w-20">
+              <div className="aspect-[11/19] w-20">
                 <CardFace cardId={c.cardId} reversed={c.reversed} />
               </div>
               <span className="text-xs text-muted-foreground">

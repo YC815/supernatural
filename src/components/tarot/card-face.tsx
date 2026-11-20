@@ -46,7 +46,7 @@ export function CardFace({ cardId, reversed }: { cardId: string; reversed: boole
           alt=""
           loading="lazy"
           onError={() => setBroken(true)}
-          className={cn('absolute inset-0 size-full bg-card object-cover', reversed && 'rotate-180')}
+          className={cn('absolute inset-0 size-full bg-card object-contain', reversed && 'rotate-180')}
         />
       )}
     </div>
