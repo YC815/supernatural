@@ -152,16 +152,19 @@ export function createDivinationSession(
   input: CreateDivinationSessionInput,
 ): CreateDivinationSessionOutput {
   const { question, focus, seed, profileId, rituals } = input
-  assertProfileId(deps.db, profileId)
+  const profile = assertProfileId(deps.db, profileId)
 
   const jobs = buildDivinationJobs(question, rituals)
   const { readings, failures } = runAll(jobs, { seed, now: getNow(deps), focus })
 
-  if (profileId) {
-    const natalRows = listNatalReadingsByProfile(deps.db, profileId)
+  if (profile) {
+    const birth = canonical(profile.birth)
+    const natalRows = listNatalReadingsByProfile(deps.db, profile.id)
     for (const row of natalRows) {
       const engine = engineById(row.engine)
       if (!engine || engine.kind !== 'natal') continue
+      // 出生資料改過後留下的舊盤（例如改成時辰不詳後的紫微）不帶入
+      if (canonical(row.reading.input) !== birth) continue
       try {
         readings.push(reannotate(engine, row.reading, focus))
       } catch (err) {
