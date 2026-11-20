@@ -66,6 +66,61 @@ declare module 'lunar-javascript' {
     getDayInChinese(): string
     getSolar(): Solar
     getEightChar(): EightChar
+    static fromYmdHms(year: number, month: number, day: number, hour: number, minute: number, second: number): Lunar
+    /** 干支：無後綴以春節／月初一換；Exact 以立春、節交接時刻換 */
+    getYearInGanZhi(): string
+    getYearInGanZhiExact(): string
+    getMonthInGanZhi(): string
+    getMonthInGanZhiExact(): string
+    getDayInGanZhi(): string
+    getDayInGanZhiExact(): string
+    getTimeInGanZhi(): string
+    getYearGan(): string
+    getMonthZhi(): string
+    getDayGan(): string
+    getDayZhi(): string
+    getTimeGan(): string
+    getTimeZhi(): string
+    getYearShengXiao(): string
+    getYearShengXiaoExact(): string
+    /** 值日星宿，例：'角' */
+    getXiu(): string
+    getXiuLuck(): string
+    getXiuSong(): string
+    getZheng(): string
+    getAnimal(): string
+    getGong(): string
+    getShou(): string
+    getDayYi(): string[]
+    getDayJi(): string[]
+    /** 建除十二值星 */
+    getZhiXing(): string
+    getDayChong(): string
+    getDayChongDesc(): string
+    getDaySha(): string
+    getDayXun(): string
+    getDayXunKong(): string
+    getTimeXunKong(): string
+    getYearNineStar(): NineStar
+    getMonthNineStar(): NineStar
+    getDayNineStar(): NineStar
+    getTimeNineStar(): NineStar
+    getPrevJie(): JieQi
+    getNextJie(): JieQi
+    getPrevQi(): JieQi
+    getNextQi(): JieQi
+    getCurrentJieQi(): JieQi | null
+  }
+
+  export interface NineStar {
+    /** 中文數字 '一'–'九'（不是 number） */
+    getNumber(): string
+    toString(): string
+  }
+
+  export interface JieQi {
+    getName(): string
+    getSolar(): Solar
   }
 
   export class Solar {
@@ -82,6 +137,18 @@ declare module 'lunar-javascript' {
     getMonth(): number
     getDay(): number
     getLunar(): Lunar
+    getHour(): number
+    getMinute(): number
+    /** 0 = 星期日 */
+    getWeek(): number
+    toYmd(): string
+    toYmdHms(): string
+    getJulianDay(): number
+    static fromJulianDay(jd: number): Solar
+    isAfter(other: Solar): boolean
+    isBefore(other: Solar): boolean
+    /** 往後 days 天（負數往前） */
+    next(days: number, onlyWorkday?: boolean): Solar
   }
 
   export class LunarYear {

@@ -21,6 +21,9 @@ import {
   NotFoundError,
   updateProfileService,
 } from './index'
+import { DIVINATION_ENGINES } from '@/orchestrator/registry'
+
+const DIVINATION_IDS: string[] = DIVINATION_ENGINES.map((e) => e.id)
 
 const rawBirth: RawBirth = {
   date: '1990-05-17',
@@ -138,7 +141,7 @@ describe('createDivinationSession', () => {
       seed: fixedSeed,
     })
     const engines = readings.map((r) => r.engine).sort()
-    expect(engines).toEqual(['horary', 'iching', 'meihua', 'qian', 'tarot'])
+    expect(engines).toEqual(DIVINATION_IDS.toSorted())
     expect(failures).toEqual([])
   })
 
@@ -276,7 +279,7 @@ describe('integrateDivination', () => {
       seed: fixedSeed,
     })
 
-    const divinationEngines = readings.filter((r) => ['iching', 'meihua', 'tarot', 'qian', 'horary'].includes(r.engine))
+    const divinationEngines = readings.filter((r) => DIVINATION_IDS.includes(r.engine))
     const modelOutputs = divinationEngines.map((r) => stage1([r.facts[0].id]))
     const model = mockJsonModel([...modelOutputs, stage2(divinationEngines[0].facts[0].id)])
 
@@ -387,13 +390,25 @@ describe('integrateNatal', () => {
 })
 
 describe('getNatalState', () => {
-  it('第一次讀時補排：成功的有盤、時辰不詳的紫微進 failures', () => {
+  it('第一次讀時補排：成功的有盤；時辰不詳或沒填姓名而排不出、沒斷語的進 failures', () => {
     const db = openDb(':memory:')
     const profile = makeProfile(db)
     const state = getNatalState(makeDeps(db), { profileId: profile.id })
-    expect(state.readings.map((r) => r.reading.engine)).toEqual(['bazi', 'natal', 'numerology'])
+    expect(state.readings.map((r) => r.reading.engine)).toEqual([
+      'bazi',
+      'natal',
+      'numerology',
+      'shengxiao',
+      'huangli',
+      'jiuxing',
+      'tzolkin',
+      'xiu',
+      'celtictree',
+      'humandesign',
+      'jyotish',
+    ])
     expect(state.readings.every((r) => r.interpretation === null)).toBe(true)
-    expect(state.failures.map((f) => f.engine)).toEqual(['ziwei', 'name'])
+    expect(state.failures.map((f) => f.engine)).toEqual(['ziwei', 'name', 'chaldean', 'chenggu', 'heluo'])
     expect(state.integration).toBeNull()
   })
 
@@ -452,7 +467,7 @@ describe('followUpDivination', () => {
       focus: { topic: '事業', timeframe: '今年' },
       seed: fixedSeed,
     })
-    const divinationEngines = readings.filter((r) => ['iching', 'meihua', 'tarot', 'qian', 'horary'].includes(r.engine))
+    const divinationEngines = readings.filter((r) => DIVINATION_IDS.includes(r.engine))
     const model = mockJsonModel([
       ...divinationEngines.map((r) => stage1([r.facts[0].id])),
       stage2(divinationEngines[0].facts[0].id),

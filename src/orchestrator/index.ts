@@ -62,14 +62,19 @@ export function runAll(jobs: EngineJob[], opts: RunOptions): { readings: Reading
   const badEngines = findEnginesWithDuplicateFacts(idOwners)
 
   for (const reading of pending) {
-    if (badEngines.has(reading.engine)) {
-      failures.push({ engine: reading.engine, error: 'fact id 重複' })
-    } else {
-      readings.push(reading)
-    }
+    const error = rejectReason(reading, badEngines)
+    if (error) failures.push({ engine: reading.engine, error })
+    else readings.push(reading)
   }
 
   return { readings, failures }
+}
+
+/** 盤不能交給 LLM 的原因；可用回 null。沒有斷語的盤 LLM 無從引用，解讀會一直重試失敗。 */
+function rejectReason(reading: Reading, badEngines: Set<EngineId>): string | null {
+  if (badEngines.has(reading.engine)) return 'fact id 重複'
+  if (reading.facts.length === 0) return '沒有可引用的斷語'
+  return null
 }
 
 function collectIdOwners(readings: Reading[]): Map<string, EngineId[]> {

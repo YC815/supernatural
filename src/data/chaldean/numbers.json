@@ -1,0 +1,238 @@
+{
+  "meta": {
+    "title": "Cheiro《Cheiro's Book of Numbers》(Herbert Jenkins, London, 1926 初版)；第 II–XI 章單數 1–9 條目、第 XIII 章複合數 10–52 條目",
+    "source": "https://archive.org/download/cheirosbookofnumbers/Cheiro%27s%20Book%20of%20Numbers_djvu.txt",
+    "version": "Internet Archive 識別碼 cheirosbookofnumbers（OCR 全文）；底本為 D. B. Taraporevala 1959 年印度版「Complete Edition, Revised」；取得日期 2026-11-20",
+    "license": "Cheiro（William John Warner, 1866–1936）1936 年過世；1926 年首版英國出版，作者逝世滿 70 年、且 1926 年美國出版作品已於 2022 年進入公有領域。注意：所用底本是 1959 年印度修訂版，書中版權頁註明 1959 年印度地區版權，修訂增補部分未必公有領域。本檔只收 1926 年版即有的章節（單數與複合數條目），未逐字比對 1926 年原版，使用前請人工確認。",
+    "processing": "機械處理：(1) 單數 1–9 取各「THE NUMBER n」章標題之後、「FAMOUS PEOPLE」名單之前的敘述，超過 1800 字元時只保留到不超過的最後一個段落邊界；(2) 複合數 10–52 取「COMPOUND NUMBERS」條目，一條一則；(3) 去掉頁首（CHEIRO'S BOOK OF NUMBERS ＋頁碼）與獨立頁碼行，OCR 行尾斷字符號（¬）接回，空白折疊；(4) OCR 原樣，不改字、不校正（如 bom=born、lor=for、Unyius=Uranus、2b=26 皆保留）；(5) 書中對重複條目只寫「與某數同義」，以 sameAs 欄位記錄所指數字（33 同 24；OCR 把 46 辨成「4(1.」，依序補成 46，內容照原文「與 37 同義」）。"
+  },
+  "numbers": [
+    {
+      "number": 1,
+      "text": "THE number I stands in this symbolism lor the Sun. It is the beginning—that by which all the rest of the nine numbers were created. The basis of all numbers is one —the basis of all life is one. This number represents all that is creative, individual, and positive. Without going into further details, a person bom under the Birth number of i, or any of its series, has the underlying principles of being in his or her work creative, inventive, strongly individual, definite in his or her views, and in consequence more or less obstinate and determined in all they as individuals undertake. This relates to all mfen and women bom under the number I, such as on the ist, ioth, 19th, or 28th of any month (the addition of all these numbers making a 1), but more especially so if they happen to be bom between the 21st July and the 28th August, which is the period of the Zodiac called the \" House of the Sun,” or from the 21st March to the 28th April, when the Sun enters the Vernal Equinox and is considered elevated or all-powerful during this period. It is for this reason, which you will observe has a logical basis, that people bom under the number 1 in these particular periods must have the qualities that I have given to all number 1 people in a distinctly more marked degree.\n\nNumber 1 people are ambitious; they dislike restraint, they always rise in whatever their profession or occupation may be. They desire to become the heads of whatever their businesses are, and as departmental chiefs they keep their authority and make themselves respected and \"looked up to” by their subordinates."
+    },
+    {
+      "number": 2,
+      "text": "THE number 2 stands in symbolism for the Moon. It has the feminine attributes of the Sun, and, for this'reason alone, although number i and number 2 people are decidedly opposite in their characters, their vibrations are harmonious and they make good combinations.\n\nNumber 2 persons are gentle by nature, imaginative, artistic, and romantic. Like the number i people, they are also inventive, but they are not as forceful in carrying out their ideas. Their qualities are more on the mental than the physical plane and they are seldom as strong physically as those bom under the number i.\n\nNumber 2 people are all those who are bom on the 2nd, nth, 20th, or 29th in any month, but their characteristics are the more marked if they are born between the 20th June and the 27th July, this period being what is called the \" House of the Moon.” I have added the seven days of the \"Cusp” to the 20th July.\n\nNumber 2 persons and number 1 vibrate together, and in a lesser degree with number 7 people, such as those born on the 7th, 16th, or 25th in any month.\n\nNumber 2 persons should endeavour to carry out their chief plans and ideas on days whose numbers vibrate with their own, such as on the 2nd, nth, 20th, or 29th of any month, but more especially during the period of the 20th June to the 27th July.\n\nThe days of the week more fortunate or \"lucky” for them are Sunday, Monday, and Friday (the reason Friday is favourable in this case is that it is governed by Venus), and especially so if, like the number 1 people, one of their own numbers should fall on either of these days, such as the 2nd, nth, 20th, or 29th, and next to these their interchangeable numbers of x, 4, 7, such as the 1st, 4th, 7th, 10th, 13th, 16th, 19th, 22nd, 25th, 28th, or 31st."
+    },
+    {
+      "number": 3,
+      "text": "THE number 3 stands in symbolism for the Planet Jupiter, a Planet which plays a most important role, both in Astrology and in all systems of Numerology. It is the beginning of what may be termed one of the main lines of force that runs right through all the numbers from 3 to 9.\n\nIt has a special relation to every third in the series, such as 3, 6, 9, and all their additions. These numbers added together in any direction produce a 9 as their final digit, and the 3, 6, 9 people are all sympathetic to one another.\n\nPersons having a 3 for their Birth number are all those who are born on the 3rd, 12th, 21st, or 30th in any month, but the number 3 has still more significance if they should be bom in what is called the \"period of the 3,” from the 19th February to March 20th-27th, or from the 21st November to December 20th-27th.\n\nNumber 3 people, like the number 1 individuals, are decidedly ambitious; they are never satisfied by being in subordinate positions; their aim is to rise in the world, to have control and authority over others. They are excellent in the execution of commands; they love order and discipline in all things; they readily obey orders themselves, but they also insist on having their orders obeyed.\n\nNumber 3 people often rise to the very highest positions in any business, profession or sphere in which they may be found. They often excel in positions of authority in the army and navy, in government, and in life generally; and especially in all posts of trust and responsibility, as they are extremely conscientious in carrying out their duties.\n\nTheir faults are that they are inclined to be dictatorial, to \"lay down the law\" and to insist on carrying out their\n\nown ideas. For this reason, although they are not quarrelsome, they succeed in making many enemies."
+    },
+    {
+      "number": 4,
+      "text": "THE number 4 stands in its symbolism for the Planet Unyius. It is considered related to the Sun, number 1, and in occultism is written as 4—1.\n\nNumber 4 people have a distinct character of their own. They appear to view everything from an opposite angle to everyone else. In an argument they will always take the opposite side, and although not meaning to be quarrelsome, yet they bring about opposition and make a great number of secret enemies who constantly work against them.\n\nThey seem quite naturally to take a different view of anything that is presented to their minds. They instinctively rebel against rules and regulations, and if they can have their way they reverse the order of things, even in communities and governments. They often rebel against constitutional authority and set up new rules and regulations either in domestic or public life. They are inclined to be attracted to social questions and reforms of all kinds, and are very positive and unconventional in their views and opinions.\n\nNumber 4 people are all those who are bom on the 4th, 13th, 22nd, and 31st in any month; their individuality is still more pronounced if they are. bom in the Zodiacal period of the Sun and Moon, namely, between the 21st June and July 20th-27th (Moon period) and from the 21st July to the end of August (Sun period).\n\nNumber 4 people do not make friends easily. They seem more attracted to persons bom under the 1, 2, 7 and 8 numbers.\n\nThey are seldom as successful in worldly or material matters as people born under the other numbers, and -as a rule they are more or less indifferent as to the accumulation of wealth. If they do acquire money or have it\n\ngiven to them they generally surprise people by the way they employ it or the use they put it to."
+    },
+    {
+      "number": 5,
+      "text": "THE number 5 stands in symbolism for the Planet Mercury, and is versatile and mercurial in all its characteristics.\n\nNumber 5 people are all those who are born on the 5th, 14th, and 23rd in any month, but their characteristics are still more marked if they are bom in what is called the \"period of the 5,” which is from the 21st May to June 20th-27th, and from the 21st August to September 20th- 27th.\n\nNumber 5 people make friends easily and get on with persons bom under almost any other number, but their best friends are those who are bom under their own number, such as the 5th, 14th, and 23rd of any month.\n\nNumber 5 people are mentally very highly strung. They live on their nerves and appear to crave excitement.\n\nThey are quick in thought and decisions, and impulsive in their actions. They detest any plodding kind of work and seem naturally to drift into all methods of making money quickly. They have a keen sense of making money by inventions and new ideas. They are born speculators, prone to Stock Exchange transactions, and generally are willing and ready to run risks in all they undertake.\n\nThey have the most wonderful elasticity of character. They rebound quickly from the heaviest blow; nothing seems to affect them for very long; like their symbol, quicksilver, which Mercury represents, the blows of Fate leave no indentations on their character. If they are by nature good they remain so; if bad, not all the preaching in the world will make the slightest effect on them.\n\nNumber 5 people should endeavour to carry out their plans and aims on all days that fall under their \"own number,” such as the 5th, 14th, or 23rd of any month, but more especially when these dates fall in the \"period\n\nof the 5,” namely from the 21st May to June 2oth-27th,"
+    },
+    {
+      "number": 6,
+      "text": "THE number 6 stands in symbolism for the Planet Venus. Persons having a 6 as their Birth number are all those who are born on the 6th, 15th, or 24th of any month, but they are more, especially influenced by this number if they are born in what is called the “ House of the 6th,” which is from the 20th April to May 2oth-27th, and from the 21st September to October 20th-27th.\n\nAs a rule all number 6 people are extremely magnetic; they attract others to them, and they are loved and often worshipped by those under them.\n\nThey are very determined in carrying out their plans, and may, in fact, be deemed obstinate and unyielding, except when they themselves become deeply attached: in such a case they become devoted slaves to those they love.\n\nAlthough number 6 people are considered influenced by the Planet Venus, yet as a rule theirs is more the “mother love\" than the sensual. They lean to the romantic and ideal in all matters of the affections. In some ways they take very strongly after the supposed qualities of Venus, in that they love beautiful things, they make most artistic homes, are fond of rich colours, also paintings, statuary, and music.\n\nIf rich they are most generous to art and artists, they love to entertain their friends and make everyone happy about them, but the one thing they cannot stand is discord and jealousy.\n\nWhen roused by anger they will brook no opposition, and will fight to the death for whatever person or cause they espouse, or out of their sense of duty.\n\nThe number 6 people have got the power of making more friends than any other class, with the exception of 'the number 5, but especially so with all persons bom under the vibration of the 3, the 6, the 9, or all their series."
+    },
+    {
+      "number": 7,
+      "text": "THE number 7 stands in symbolism for the Planet Neptune, and represents all persons born under the 7, namely those who are born on the 7th, 16th, or 25th of any month, but more especially influences such persons if they were born from the 21st June to July 20th- 27th, the period of the Zodiac called the \" House of the Moon.” The Planet Neptune has always been considered as associated with the Moon, and, as the part of the Zodiac 1 have mentioned is also called the First House of Water, the connection of Neptune whose very name is always associated with Water is then logical and easily understood.\n\nNow, as the number of the Moon is always given as a 2, this explains why it is that the number 7 people have as their secondary number the 2, and get on well and make friends easily with all those born under the Moon numbers, namely, the 2nd, nth, 20th, and 29th of any month, especially so if they are also born in the “House of the Moon,” from the 21st of June to the end of July.\n\nPeople born under the number 7, namely, on the 7th, 16th, or 25th of any month, are very independent, original, and have strongly marked individuality.\n\nAt heart they love change and travel, being restless in their natures. If they have the means of gratifying their desires they visit foreign countries and become keenly interested in the affairs of far-off lands. They devour books on travel and have a wide universal knowledge of the world at large.\n\nThey often make extremely good writers, painters, or poets, but in everything they do, they sooner or later show a peculiar philosophical outlook on life that tinges all their work."
+    },
+    {
+      "number": 8,
+      "text": "THE number 8 stands in symbolism for the Planet Saturn. This number influences all persons bom on the 8th, 17th, or 26th in any month, but still more so if their birthday comes between the 21st December and the 26th January, which period is called the House of Saturn (Positive), and from the 26th January to February xgth-26th, the period called the House of Saturn (Negative).\n\nThese people are invariably much misunderstood in their lives, and perhaps for this reason they feel intensely lonely at heart.\n\nThey have deep and very intense natures, great strength of individuality; they generally play some important role on life's stage, but usually one which is fatalistic, or as the instrument of Fate for others.\n\nIf at all religious they go to extremes and are fanatics in their zeal. In any cause they take up, they attempt to carry it through in spite of all argument or opposition, and in doing so they generally make bitter and relentless enemies.\n\nThey often appear cold and undemonstrative, though in reality they have warm hearts towards the oppressed of all classes; but they hide their feelings and allow people to think just what they please.\n\nThese number 8 people are either great successes or great failures; there appears to be no happy medium in their case.\n\nIf ambitious, they generally aim for public life or government responsibility of some kind, and often hold very high positions involving great sacrifice on their part.\n\nIt is not, however, from a worldly standpoint, a fortunate number to be bom under, and such persons often are called on to face the very greatest sorrows, losses, and humiliations."
+    },
+    {
+      "number": 9,
+      "text": "THE number 9 stands in symbolism for the Planet Mars. This number influences all persons bom on the gth, i8th, and 27th of any month, but still more so if their birthday falls in the period between the 21st March and April igth-26th (called the House of Mars Positive) or in the period between the 21st October and November 20th-27th (called the House of Mars Negative).\n\nNumber 9 persons are fighters in all they attempt in life. They usually have difficult times in their early years, hut generally they are, in the end, successful by their grit, strong will, and determination.\n\nIn character, they are hasty in temper, impulsive, independent, and desire to be their own masters.\n\nWhen the number 9 is noticed to be more than usually dominant in the dates and events of their lives they will be found to make great enemies, to cause strife and opposition wherever they may be, and they are often wounded or killed either in warfare or in the battle of life.\n\nThey have great courage and make excellent soldiers or leaders in any cause they espouse.\n\nTheir greatest dangers arise from foolhardiness and impulsiveness in word and action. They are also peculiarly prone to accidents from fire and explosions and rarely get through life without injury from such causes. As a general rule they go under many operations by the surgeon’s knife.\n\nThey usually experience many quarrels and strife in their home life, either with their own relations or with the family they marry into.\n\nThey strongly resent criticism, and even when not conceited, they have always a good opinion of themselves, brooking no interference with their plans. They like to be “looked up to\" and recognised as \"the head of the house.”"
+    }
+  ],
+  "compound": [
+    {
+      "number": 10,
+      "text": "Symbolised as the \"Wheel of Fortune.\" It is a number of honour, of faith and self-confidence, of rise and fall; one’s name will be known for good or evil, according to one's desires; it is a fortunate number in the sense that one's plans are likely to be carried out."
+    },
+    {
+      "number": 11,
+      "text": "This is an ominous number to occultists. It gives warning of hidden dangers, trial, and treachery from others. It has a symbol of \"a Clenched Hand,\" and “a Lion Muzzled,” and of a person who will have great difficulties to contend against."
+    },
+    {
+      "number": 12,
+      "text": "The symbolism of this number is suffering and anxiety of mind. It is also indicated as \"the Sacrifice” or \"the Victim” and generally foreshadows one being sacrificed for the plans or intrigues of others."
+    },
+    {
+      "number": 13,
+      "text": "This is a number indicating change of plans, place, and such-like, and is not unfortunate, as is generally supposed. In some of the ancient writings it is said, \"He who understands the number 13 will be given power and dominion.\" It is symbolised by the picture of \"a Skeleton” or \"Death,” with a scythe reaping down men, in a field of new-grown grass where young faces and heads appear cropping up on every side. It is a number of upheaval and destruction. It is a symbol of \" Power” which if wrongly used will wreak destruction upon itself. It is a number of warning of the unknown or unexpected, if it becomes a “compound\" number in one's calculations."
+    },
+    {
+      "number": 14,
+      "text": "This is a number of movement, combination of people and things, and danger from natural forces, such as tempests, water, air, or fire. This number is fortunate for dealings with money, speculation, and changes in business, but there is always a strong element of risk and danger attached to it, but generally owing to the actions and foolhardiness of others. If this number comes out in calculations of future events the person should be warned to act with caution and prudence."
+    },
+    {
+      "number": 15,
+      "text": "This is a number of occult significance, of magic and mystery; but as a rule it does not represent the higher side of occul-\n\ntism, its meaning being that the persons represented by it will use every art of magic they can to carry out their purpose. If associated with a good or fortunate single number, it can be very lucky and powerful, but if associated with one of the peculiar numbers, such as a 4 o ' an 8, the person it represents will not scruple to use any sort of art, or even \" black magic,” to gain what he or she desires.\n\nIt is peculiarly associated with \"good talkers,” often with eloquence, gifts of Music and Art and a dramatic personality, combined with a certain voluptuous temperament and strong personal magnetism. For obtaining money, gifts, and favours from others it is a fortunate number."
+    },
+    {
+      "number": 16,
+      "text": "This number has a most peculiar occult symbolism. It is pictured by \"a Tower Struck by Lightning from which a man is falling with a Crown on his head.” It is also called \"the Shattered Citadel.\"\n\nIt gives warning of some strange fatality awaiting one, also danger of accidents and defeat of one’s plans. If it appears as a \"compound” number relating to the future, it is a warning sign that should be carefully noted and plans made in advance in the endeavour to avert its fatalistic tendency."
+    },
+    {
+      "number": 17,
+      "text": "This is a highly spiritual number, and is expressed in symbolism by the 8-pointed Star of Venus: a symbol of \" Peace and Love.” It is also called “the Star of the Magi” and expresses that the person it represents has risen superior in spirit to the trials and difficulties of his life or his career. It is considered a \"number of immortality\" and that the person's name “lives after him.” It is a fortunate number if it works out in relation to future events, provided it is not associated with the single numbers of fours and eights."
+    },
+    {
+      "number": 18,
+      "text": "This number has a difficult symbolism to translate. It is pictured as “a rayed moon from which drops of blood are falling; a wolf and a hungry dog are seen below catching the falling drops of blood in their opened mouths, while still lower a crab is seen hastening to join then.” It is symbolic of materialism striving to destroy the spiritual side of the nature. It generally associates a person with bitter quarrels, even family ones, also with war, social upheavals, revolutions; and in some cases it indicates making money and position through wars or by wars. It is, however, a warning of treachery, deception by others, also danger from the elements, such as storms, danger from water, fires and\n\nexplosions. When this ‘'compound” number appears in working out dates in advance, such a date should be taken with a great amount of care, caution, and circumspection."
+    },
+    {
+      "number": 19,
+      "text": "This number is regarded as fortunate and extremely favourable. It is symbolised as \"the Sun” and is called \"the Prince of Heaven.” It is a number promising happiness, success, esteem and honour, and promises success in one's plans for the future."
+    },
+    {
+      "number": 20,
+      "text": "This number is called \"the Awakening”; also \"the Judgment.” It is symbolised by the figure of a winged angel sounding a trumpet, while from below a man, a woman, and a child are seen rising from a tomb with their hands clasped in prayer.\n\nThis number has a peculiar interpretation: the awakening of new purpose, new plans, new ambitions, the call to action, but for some great purpose, cause or duty. It is not a material number and consequently is a doubtful one as far as worldly success is concerned.\n\nIf used in relation to a future event, it denotes delays, hindrances to one’s plans, which can only be conquered through the development of the spiritual side of the nature."
+    },
+    {
+      "number": 21,
+      "text": "This number is symbolised by the picture of \"the Universe,\" and it is also called “the Crown of the Magi.” It is a number of advancement, honours, elevation in life, and general success. It means victory after a long tight, for “the Crown of the Magi” is only gained after long initiation and tests of determination. It is a fortunate number of promise if it appears in any connection with future events."
+    },
+    {
+      "number": 22,
+      "text": "This number is symbolised by \"a Good Man blinded by the folly of others, with a knapsack on his back full of Errors.” In this picture he appears to offer no defence against a ferocious tiger which is attacking him. It is a warning number of illusion and delusion, a good person who lives in a fool’s paradise; a dreamer of dreams who awakens only when surrounded by danger. It is also a number of false judgment owing to the influence of others.\n\nAs a number in connection with future events its warning and meaning should be carefully noted."
+    },
+    {
+      "number": 23,
+      "text": "This number is called \"the Royal Star of the Lion.” It is a promise of success, help from superiors and protection from those in high places. In dealing with future events it is a most fortunate number and a promise of success for one's plans."
+    },
+    {
+      "number": 24,
+      "text": "This number is also fortunate; it promises the assistance and association of those of rank and position with one’s plans; it also denotes gain through love and the opposite sex; it is a favourable number when it comes out in relation to future events."
+    },
+    {
+      "number": 25,
+      "text": "This is a number denoting strength gained through experience, and benefits obtained through observation of people and things. It is not deemed exactly \"lucky,\" as its success is given through strife and trials in the earlier life. It is favourable when it appears in regard to the future."
+    },
+    {
+      "number": 26,
+      "text": "This number is full of the gravest warnings for the future. It foreshadows disasters brought about by association with others; ruin, by bad speculations, by partnerships, unions, and bad advice.\n\nIf it comes out in connection with future events one should carefully consider the path one is treading."
+    },
+    {
+      "number": 27,
+      "text": "This is a good number and is symbolised as “the Sceptre.\" It is a promise of authority, power, and command. It indicates that reward will come from the productive intellect; that the creative faculties have sown good seeds that will reap a harvest. Persons with this \"compound” number at their back should carry out their own ideas and plans. It is a fortunate number if it appears in any connection with future events."
+    },
+    {
+      "number": 28,
+      "text": "This number is full of contradictions. It indicates a person of great promise and possibilities who is likely to sec all taken away from him unless he carefully provides for the future. It indicates loss through trust in others, opposition and competition in trade, danger of loss through law, and the likelihood of having to begin life's road over and over again.\n\nIt is not a fortunate number for the indication of future events."
+    },
+    {
+      "number": 29,
+      "text": "This number indicates uncertainties, treachery, and deception of others; it foreshadows trials, tribulation, and unexpected dangers, unreliable friends, and grief and deception caused by members of the opposite sex. It gives grave warning if it comes out in anything concerning future events."
+    },
+    {
+      "number": 30,
+      "text": "This is a number of thoughtful deduction, retrospection, and mental superiority over one’s fellows, but, as it seems to belong completely to the mental plane, the persons it represents are likely to put all material things on one side —not because they have to, but because they wish to do so\n\nFor this reason it is neither fortunate nor unfortunate, for either depends on the mental outlook of the person it represents. It can be all powerful, but it is just as often indifferent according to the. will or desire of the person."
+    },
+    {
+      "number": 31,
+      "text": "This number is very similar to the preceding one, except that the person it represents is even more self-contained, lonely, and isolated from his fellows. It is not a fortunate number from a worldly or material standpoint."
+    },
+    {
+      "number": 32,
+      "text": "This number has a magical power like the single 5, or the \"compound\" numbers 14 and 23. It is usually associated with combinations of people or nations. It is a fortunate number if the person it represents holds to his own judgment and opinions; if not, his plans are likely to become wrecked by the stubbornness and stupidity of others. It is a favourable number if it appears in connection with future events."
+    },
+    {
+      "number": 33,
+      "text": "This number has no potency of its own, and consequently has the same meaning as the 24—which is also a 6— and the next to it in its own series of \"compound\" numbers.",
+      "sameAs": 24
+    },
+    {
+      "number": 34,
+      "text": "Has the same meaning as the number 25, which is the next to it in its own series of \"compound” numbers.",
+      "sameAs": 25
+    },
+    {
+      "number": 35,
+      "text": "Has the same meaning as the number 2b, which is the next to it in its own series of \"compound\" numbers.",
+      "sameAs": 26
+    },
+    {
+      "number": 36,
+      "text": "Has the same meaning as the number 27, which is the next to it in its own series of \"compound” numbers.",
+      "sameAs": 27
+    },
+    {
+      "number": 37,
+      "text": "This number has a distinct potency of its own. It is a number of good and fortunate friendships in love, and in combinations connected with the opposite sex. It is also good for partnerships of all kinds. It is a fortunate indication if it appears in connection with future events."
+    },
+    {
+      "number": 38,
+      "text": "Has the same meaning as the number 29, which is the next to it in its own series of \"compound\" numbers.",
+      "sameAs": 29
+    },
+    {
+      "number": 39,
+      "text": "Has the same meaning as the number 30, which is the next to it in its own series of \"compound\" numbers.",
+      "sameAs": 30
+    },
+    {
+      "number": 40,
+      "text": "Has the same meaning as the number 31, which is next to it in its own series of “compound” numbers.",
+      "sameAs": 31
+    },
+    {
+      "number": 41,
+      "text": "Has the same meaning as the number 32, which is next to it in its own series of \"compound” numbers.",
+      "sameAs": 32
+    },
+    {
+      "number": 42,
+      "text": "Has the same meaning as the number 24.",
+      "sameAs": 24
+    },
+    {
+      "number": 43,
+      "text": "This is an unfortunate number. It is symbolised by the signs of revolution, upheaval, strife, failure, and prevention, and is not a fortunate number if it comes out in calculations relating to future events."
+    },
+    {
+      "number": 44,
+      "text": "Has the same meaning as 26.",
+      "sameAs": 26
+    },
+    {
+      "number": 45,
+      "text": "Has the same meaning as 27.",
+      "sameAs": 27
+    },
+    {
+      "number": 46,
+      "text": "Has the same meaning as 37.",
+      "sameAs": 37
+    },
+    {
+      "number": 47,
+      "text": "Has the same meaning as 29.",
+      "sameAs": 29
+    },
+    {
+      "number": 48,
+      "text": "Has the same meaning as 30.",
+      "sameAs": 30
+    },
+    {
+      "number": 49,
+      "text": "Has the same meaning as 31.",
+      "sameAs": 31
+    },
+    {
+      "number": 50,
+      "text": "Has the same meaning as 32.",
+      "sameAs": 32
+    },
+    {
+      "number": 51,
+      "text": "This number lias a very powerful potency of its own. It represents the nature of the warrior; it promises sudden advancement in whatever one undertakes; it is especially favourable for those in military or naval life and for leaders in any cause. At the same time it threatens enemies, danger, and the likelihood of assassination."
+    },
+    {
+      "number": 52,
+      "text": "Has the same meaning as 43.",
+      "sameAs": 43
+    }
+  ]
+}

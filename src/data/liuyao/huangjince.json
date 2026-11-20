@@ -1,0 +1,461 @@
+{
+  "meta": {
+    "title": "《黃金策》（題明·劉基撰），卜筮正宗本；收總斷千金賦與婚姻、病症、醫藥、求名、仕宦、求財各章",
+    "source": "https://zh.wikisource.org/wiki/黃金策",
+    "version": "zh.wikisource revid 2452958（2024-09-11），擷取於 2026-11-20",
+    "license": "公有領域（明清古籍，著作權已屆滿）；維基文庫頁面編輯部分以 CC BY-SA 4.0 授權",
+    "processing": "以 wikitext 的「==n、章名==」切章，章內每個非空行為一段、依序編號（paragraph id = 章名.段序）；整段原樣收錄，未改字、未轉換繁簡、未斷句。維基文庫本的錄入異文（如「金穀」「暗味」「准實」）照錄。rules 的條件對應由本專案寫死，非原書內容。"
+  },
+  "paragraphs": {
+    "總斷千金賦.10": {
+      "section": "總斷千金賦",
+      "text": "用神有氣無他故，所作皆成。主象徒存更被傷，凡謀不遂。"
+    },
+    "總斷千金賦.24": {
+      "section": "總斷千金賦",
+      "text": "主象休囚，怕見刑沖剋害；用爻變動，忌遭死墓絕空。"
+    },
+    "總斷千金賦.3": {
+      "section": "總斷千金賦",
+      "text": "生扶拱合，時雨滋苗。剋害刑沖，秋霜殺草。長生帝旺，爭如金穀之園。死墓絕空，乃是泥犁之地。"
+    },
+    "總斷千金賦.15": {
+      "section": "總斷千金賦",
+      "text": "有助有扶，衰弱休囚亦吉；貪生貪合，刑沖剋害皆忘。"
+    },
+    "總斷千金賦.11": {
+      "section": "總斷千金賦",
+      "text": "有傷須救，無故勿空；空逢沖而有用，合遭破以無功。"
+    },
+    "總斷千金賦.19": {
+      "section": "總斷千金賦",
+      "text": "伏無提拔終徒爾，飛不推開亦枉然。"
+    },
+    "總斷千金賦.20": {
+      "section": "總斷千金賦",
+      "text": "空下伏神易於引拔，制中弱主難以維持。"
+    },
+    "總斷千金賦.28": {
+      "section": "總斷千金賦",
+      "text": "戒回頭之剋我，勿反德以扶人。"
+    },
+    "總斷千金賦.31": {
+      "section": "總斷千金賦",
+      "text": "卦爻發動，須看交重；動變比和，當明進退。"
+    },
+    "總斷千金賦.12": {
+      "section": "總斷千金賦",
+      "text": "自空化空，必成凶咎；刑合剋合，終見乖淫。"
+    },
+    "總斷千金賦.4": {
+      "section": "總斷千金賦",
+      "text": "日辰為六爻之主宰，喜其滅項以安劉。月建乃萬卦之提綱，豈可助桀而為虐。"
+    },
+    "總斷千金賦.52": {
+      "section": "總斷千金賦",
+      "text": "究父母推為體統，論官鬼斷作禍殃。"
+    },
+    "總斷千金賦.53": {
+      "section": "總斷千金賦",
+      "text": "財乃祿神，子為福德。"
+    },
+    "總斷千金賦.8": {
+      "section": "總斷千金賦",
+      "text": "世應俱空，人無准實。內外競發，事必翻騰。"
+    },
+    "總斷千金賦.9": {
+      "section": "總斷千金賦",
+      "text": "世或交重，兩目顧瞻於馬首。應如發動，一心似托於猿攀。"
+    },
+    "總斷千金賦.7": {
+      "section": "總斷千金賦",
+      "text": "應位遭傷，不利他人之事。世爻受制，豈宜自己之謀。"
+    },
+    "總斷千金賦.6": {
+      "section": "總斷千金賦",
+      "text": "世為己，應為人，大宜契合。動為始，變為終，最怕交爭。"
+    },
+    "總斷千金賦.54": {
+      "section": "總斷千金賦",
+      "text": "兄弟交重，必至謀為多阻滯。卦身重疊，須知事體兩交關。"
+    },
+    "總斷千金賦.56": {
+      "section": "總斷千金賦",
+      "text": "玄武主盜賊之事，亦必官爻。朱雀本口舌之神，然須兄弟。"
+    },
+    "仕宦.2": {
+      "section": "仕宦",
+      "text": "旺相妻財，必得千鐘之粟；興隆官鬼，定居一品之尊。"
+    },
+    "仕宦.3": {
+      "section": "仕宦",
+      "text": "子若交重，當慮剝官削職；兄如發動，須防減俸除糧。"
+    },
+    "仕宦.4": {
+      "section": "仕宦",
+      "text": "父母空亡，休望差除宣敕；官爻隱伏，莫思爵位升遷。"
+    },
+    "仕宦.10": {
+      "section": "仕宦",
+      "text": "卦靜世空，退休之兆；身空煞動，避禍之徵。"
+    },
+    "求名.3": {
+      "section": "求名",
+      "text": "父爻旺相。文成擲地金聲；鬼位興隆，家報泥金捷喜。"
+    },
+    "求名.4": {
+      "section": "求名",
+      "text": "財若交重，休望青錢之中選；福如發動，難期金榜之題名。"
+    },
+    "求名.7": {
+      "section": "求名",
+      "text": "月克文書，程式背而不中，世傷官克，仕路窒而不通。"
+    },
+    "求名.15": {
+      "section": "求名",
+      "text": "卦值六沖，此去難題雁塔；爻逢六合，這回必占薦頭。"
+    },
+    "求名.6": {
+      "section": "求名",
+      "text": "兩用相沖，題目生疏而不熟；六爻競發，功名恍惚以難成。"
+    },
+    "求財.4": {
+      "section": "求財",
+      "text": "財旺福興，無問公私皆稱意；財空福絕，不拘營運總違心。"
+    },
+    "求財.6": {
+      "section": "求財",
+      "text": "財福俱無，何異守株而待兔；父兄皆動，無殊緣木以求魚。"
+    },
+    "求財.7": {
+      "section": "求財",
+      "text": "月帶財神，卦雖無而月中必有；日傷妻位，財雖旺而當日應無。"
+    },
+    "婚姻.5": {
+      "section": "婚姻",
+      "text": "六合則易而且吉，六沖則難而又凶。"
+    },
+    "婚姻.6": {
+      "section": "婚姻",
+      "text": "陰而陽，陽而陰，偏利牽絲之舉；世合應，應合世，終成種玉之緣。"
+    },
+    "婚姻.8": {
+      "section": "婚姻",
+      "text": "應生世，悅服成親；世剋應，用強劫娶。"
+    },
+    "婚姻.15": {
+      "section": "婚姻",
+      "text": "如逢財鬼空亡，乃婚姻之大忌；苟遇陰陽得位，實天命之所關。"
+    },
+    "婚姻.20": {
+      "section": "婚姻",
+      "text": "世應俱空，難遂百年之連理；財官疊見，重為一度之新人。"
+    },
+    "病症.2": {
+      "section": "病症",
+      "text": "火屬心經，發熱咽乾口燥；水歸腎部，惡寒盜汗遺精。"
+    },
+    "病症.3": {
+      "section": "病症",
+      "text": "金肺木肝，土乃病侵脾胃；衰輕旺重，動則煎迫身軀。"
+    },
+    "病症.5": {
+      "section": "病症",
+      "text": "螣蛇心驚，青龍則酒色過度；勾陳腫脹，朱雀則言語顛倒。"
+    },
+    "病症.6": {
+      "section": "病症",
+      "text": "白虎損傷，女子則血崩血暈；玄武憂鬱，男人則陰症陰虛。"
+    },
+    "病症.7": {
+      "section": "病症",
+      "text": "鬼伏卦中，病來莫覺，官藏世下，病起如前。"
+    },
+    "醫藥.3": {
+      "section": "醫藥",
+      "text": "應在醫人，空則瞷亡而不遇；子為藥餌，伏則扞格以無功。"
+    },
+    "醫藥.18": {
+      "section": "醫藥",
+      "text": "福鬼俱空，當不治而自愈；子官皆動，宜內補而外修。"
+    }
+  },
+  "rules": {
+    "yongshen.有氣": {
+      "paragraph": "總斷千金賦.10",
+      "polarity": "吉"
+    },
+    "yongshen.受傷": {
+      "paragraph": "總斷千金賦.10",
+      "polarity": "凶"
+    },
+    "yongshen.休囚": {
+      "paragraph": "總斷千金賦.24",
+      "polarity": "平"
+    },
+    "yongshen.旺而受剋": {
+      "paragraph": "總斷千金賦.3",
+      "polarity": "平"
+    },
+    "yongshen.得助": {
+      "paragraph": "總斷千金賦.15",
+      "polarity": "吉"
+    },
+    "yongshen.旬空": {
+      "paragraph": "總斷千金賦.11",
+      "polarity": "平"
+    },
+    "yongshen.伏藏": {
+      "paragraph": "總斷千金賦.19",
+      "polarity": "凶"
+    },
+    "yongshen.伏於空下": {
+      "paragraph": "總斷千金賦.20",
+      "polarity": "平"
+    },
+    "yongshen.回頭剋": {
+      "paragraph": "總斷千金賦.28",
+      "polarity": "凶"
+    },
+    "yongshen.化進": {
+      "paragraph": "總斷千金賦.31",
+      "polarity": "吉"
+    },
+    "yongshen.化退": {
+      "paragraph": "總斷千金賦.31",
+      "polarity": "凶"
+    },
+    "yongshen.自空化空": {
+      "paragraph": "總斷千金賦.12",
+      "polarity": "凶"
+    },
+    "yongshen.月日剋": {
+      "paragraph": "總斷千金賦.4",
+      "polarity": "凶"
+    },
+    "yongshen.本義.父母": {
+      "paragraph": "總斷千金賦.52",
+      "polarity": null
+    },
+    "yongshen.本義.官鬼": {
+      "paragraph": "總斷千金賦.52",
+      "polarity": null
+    },
+    "yongshen.本義.妻財": {
+      "paragraph": "總斷千金賦.53",
+      "polarity": null
+    },
+    "yongshen.本義.子孫": {
+      "paragraph": "總斷千金賦.53",
+      "polarity": null
+    },
+    "shiying.俱空": {
+      "paragraph": "總斷千金賦.8",
+      "polarity": "凶"
+    },
+    "shiying.世動": {
+      "paragraph": "總斷千金賦.9",
+      "polarity": "平"
+    },
+    "shiying.應動": {
+      "paragraph": "總斷千金賦.9",
+      "polarity": "平"
+    },
+    "shiying.世受制": {
+      "paragraph": "總斷千金賦.7",
+      "polarity": "凶"
+    },
+    "shiying.應受傷": {
+      "paragraph": "總斷千金賦.7",
+      "polarity": "凶"
+    },
+    "shiying.契合": {
+      "paragraph": "總斷千金賦.6",
+      "polarity": "吉"
+    },
+    "shiying.交爭": {
+      "paragraph": "總斷千金賦.6",
+      "polarity": "凶"
+    },
+    "gua.內外競發": {
+      "paragraph": "總斷千金賦.8",
+      "polarity": "平"
+    },
+    "gua.兄動": {
+      "paragraph": "總斷千金賦.54",
+      "polarity": "凶"
+    },
+    "gua.玄武官": {
+      "paragraph": "總斷千金賦.56",
+      "polarity": "凶"
+    },
+    "gua.朱雀兄": {
+      "paragraph": "總斷千金賦.56",
+      "polarity": "凶"
+    },
+    "topic.事業.官旺": {
+      "paragraph": "仕宦.2",
+      "polarity": "吉"
+    },
+    "topic.事業.子動": {
+      "paragraph": "仕宦.3",
+      "polarity": "凶"
+    },
+    "topic.事業.兄動": {
+      "paragraph": "仕宦.3",
+      "polarity": "凶"
+    },
+    "topic.事業.官伏": {
+      "paragraph": "仕宦.4",
+      "polarity": "凶"
+    },
+    "topic.事業.父空": {
+      "paragraph": "仕宦.4",
+      "polarity": "凶"
+    },
+    "topic.事業.卦靜世空": {
+      "paragraph": "仕宦.10",
+      "polarity": "凶"
+    },
+    "topic.學業.父旺": {
+      "paragraph": "求名.3",
+      "polarity": "吉"
+    },
+    "topic.學業.財動": {
+      "paragraph": "求名.4",
+      "polarity": "凶"
+    },
+    "topic.學業.子動": {
+      "paragraph": "求名.4",
+      "polarity": "凶"
+    },
+    "topic.學業.月剋父": {
+      "paragraph": "求名.7",
+      "polarity": "凶"
+    },
+    "topic.學業.六沖": {
+      "paragraph": "求名.15",
+      "polarity": "凶"
+    },
+    "topic.學業.六合": {
+      "paragraph": "求名.15",
+      "polarity": "吉"
+    },
+    "topic.學業.六爻競發": {
+      "paragraph": "求名.6",
+      "polarity": "凶"
+    },
+    "topic.財運.財旺福興": {
+      "paragraph": "求財.4",
+      "polarity": "吉"
+    },
+    "topic.財運.財空福絕": {
+      "paragraph": "求財.4",
+      "polarity": "凶"
+    },
+    "topic.財運.財福俱無": {
+      "paragraph": "求財.6",
+      "polarity": "凶"
+    },
+    "topic.財運.父兄皆動": {
+      "paragraph": "求財.6",
+      "polarity": "凶"
+    },
+    "topic.財運.月帶財": {
+      "paragraph": "求財.7",
+      "polarity": "吉"
+    },
+    "topic.財運.日傷財": {
+      "paragraph": "求財.7",
+      "polarity": "凶"
+    },
+    "topic.感情.六合": {
+      "paragraph": "婚姻.5",
+      "polarity": "吉"
+    },
+    "topic.感情.六沖": {
+      "paragraph": "婚姻.5",
+      "polarity": "凶"
+    },
+    "topic.感情.世應合": {
+      "paragraph": "婚姻.6",
+      "polarity": "吉"
+    },
+    "topic.感情.應生世": {
+      "paragraph": "婚姻.8",
+      "polarity": "吉"
+    },
+    "topic.感情.世剋應": {
+      "paragraph": "婚姻.8",
+      "polarity": "凶"
+    },
+    "topic.感情.財鬼空": {
+      "paragraph": "婚姻.15",
+      "polarity": "凶"
+    },
+    "topic.感情.世應俱空": {
+      "paragraph": "婚姻.20",
+      "polarity": "凶"
+    },
+    "topic.健康.鬼五行.火": {
+      "paragraph": "病症.2",
+      "polarity": null
+    },
+    "topic.健康.鬼五行.水": {
+      "paragraph": "病症.2",
+      "polarity": null
+    },
+    "topic.健康.鬼五行.金": {
+      "paragraph": "病症.3",
+      "polarity": null
+    },
+    "topic.健康.鬼五行.木": {
+      "paragraph": "病症.3",
+      "polarity": null
+    },
+    "topic.健康.鬼五行.土": {
+      "paragraph": "病症.3",
+      "polarity": null
+    },
+    "topic.健康.鬼神.螣蛇": {
+      "paragraph": "病症.5",
+      "polarity": null
+    },
+    "topic.健康.鬼神.青龍": {
+      "paragraph": "病症.5",
+      "polarity": null
+    },
+    "topic.健康.鬼神.勾陳": {
+      "paragraph": "病症.5",
+      "polarity": null
+    },
+    "topic.健康.鬼神.朱雀": {
+      "paragraph": "病症.5",
+      "polarity": null
+    },
+    "topic.健康.鬼神.白虎": {
+      "paragraph": "病症.6",
+      "polarity": null
+    },
+    "topic.健康.鬼神.玄武": {
+      "paragraph": "病症.6",
+      "polarity": null
+    },
+    "topic.健康.鬼伏": {
+      "paragraph": "病症.7",
+      "polarity": "平"
+    },
+    "topic.健康.子伏": {
+      "paragraph": "醫藥.3",
+      "polarity": "凶"
+    },
+    "topic.健康.福鬼俱空": {
+      "paragraph": "醫藥.18",
+      "polarity": "吉"
+    },
+    "topic.健康.子官皆動": {
+      "paragraph": "醫藥.18",
+      "polarity": "平"
+    }
+  }
+}

@@ -117,6 +117,21 @@ describe('runAll', () => {
     expect(result.failures[0].error).toBe('cast 爆炸')
   })
 
+  it('沒有任何斷語的盤進 failures：LLM 無從引用，解讀與整合會卡住', () => {
+    const empty = makeFakeEngine('chenggu')
+    empty.engine.annotate = () => []
+    const good = makeFakeEngine('iching')
+    const result = runAll(
+      [
+        { engine: empty.engine, input: '問' },
+        { engine: good.engine, input: '問' },
+      ],
+      makeOpts(),
+    )
+    expect(result.readings.map((r) => r.engine)).toEqual(['iching'])
+    expect(result.failures).toEqual([{ engine: 'chenggu', error: '沒有可引用的斷語' }])
+  })
+
   it('fact id 重複被擋', () => {
     const opts = makeOpts()
     const a = makeFakeEngine('iching', { fixedFactId: 'dup.fact' })
