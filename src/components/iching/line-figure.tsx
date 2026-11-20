@@ -44,9 +44,10 @@ export function trigramOf(lines: (LineSpec | null)[]): Trigram | null {
   return TRIGRAM_BY_BITS[lines.map((l) => (l?.yang ? '1' : '0')).join('')] ?? null
 }
 
-/** 「上乾下坤 · 天地否」。 */
+/** 「上乾下坤 · 天地否」；八純卦作「上乾下乾 · 乾為天」。 */
 export function trigramCaption(upper: Trigram, lower: Trigram, name: string): string {
-  return `上${upper.name}下${lower.name} · ${upper.nature}${lower.nature}${name}`
+  const full = upper === lower ? `${name}為${upper.nature}` : `${upper.nature}${lower.nature}${name}`
+  return `上${upper.name}下${lower.name} · ${full}`
 }
 
 const bar = 'h-2.5 rounded-full'

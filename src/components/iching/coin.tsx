@@ -20,9 +20,9 @@ function Blank() {
 
 const CHARS: { ch: string; x: number; y: number }[] = [
   { ch: '開', x: 50, y: 25 },
-  { ch: '通', x: 50, y: 83 },
+  { ch: '元', x: 50, y: 83 },
   { ch: '寶', x: 20, y: 54 },
-  { ch: '元', x: 80, y: 54 },
+  { ch: '通', x: 80, y: 54 },
 ]
 
 /** 字面：方孔四周四個錢文。 */
