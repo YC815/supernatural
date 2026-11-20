@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { DivinationDetailResponse } from '@/app/api/contracts'
 import type { Reading } from '@/core/types'
 import { isDivinationEngine } from './engines'
-import { initialState, readyToIntegrate, reducer } from './state'
+import { initialState, integrationSlot, readyToIntegrate, reducer } from './state'
 
 const reading = (engine: Reading['engine']): Reading => ({
   engine,
@@ -60,5 +60,21 @@ describe('reading state', () => {
     s = reducer(s, { type: 'interp-failed', engine: 'tarot', status: 500, message: 'y' })
     expect(s.interp.meihua?.status).toBe('unavailable')
     expect(s.interp.tarot?.status).toBe('error')
+  })
+})
+
+describe('integrationSlot', () => {
+  it('任何一套解讀回報沒設定 LLM，總整合就視為 unavailable，不再顯示等待', () => {
+    let s = reducer(initialState, { type: 'loaded', data: detail(['iching', 'tarot']) })
+    expect(integrationSlot(s).status).toBe('idle')
+    s = reducer(s, { type: 'interp-failed', engine: 'tarot', status: 503, message: 'no llm' })
+    expect(integrationSlot(s).status).toBe('unavailable')
+  })
+
+  it('已存檔的總整合照常顯示', () => {
+    const data = { ...detail(['iching', 'tarot']), integration: { consensus: [], conflicts: [], answer: [], advice: [] } }
+    let s = reducer(initialState, { type: 'loaded', data: data as unknown as DivinationDetailResponse })
+    s = reducer(s, { type: 'interp-failed', engine: 'tarot', status: 503, message: 'no llm' })
+    expect(integrationSlot(s).status).toBe('done')
   })
 })

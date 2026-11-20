@@ -92,3 +92,9 @@ export function llmUnavailable(state: State): boolean {
   const slots = [...Object.values(state.interp), state.integ]
   return slots.some((s) => s?.status === 'unavailable')
 }
+
+/** 畫面上的總整合狀態：任何一格回報沒設定 LLM，而且沒有已存檔的整合，就是 unavailable。 */
+export function integrationSlot(state: State): Slot<Stage2> {
+  const blocked = state.integ.status !== 'done' && llmUnavailable(state)
+  return blocked ? { status: 'unavailable' } : state.integ
+}

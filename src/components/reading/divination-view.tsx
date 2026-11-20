@@ -13,7 +13,7 @@ import { factDomId } from './fact-list'
 import { FollowupChat } from './followup-chat'
 import { IntegrationView } from './integration-view'
 import { QuestionHeader } from './question-header'
-import { llmUnavailable } from './state'
+import { integrationSlot, llmUnavailable } from './state'
 import type { State } from './state'
 import { useDivination } from './use-divination'
 
@@ -126,7 +126,8 @@ function Ready({
     [facts],
   )
   const ctx = useMemo(() => ({ facts, cite }), [facts, cite])
-  const integrated = state.integ.status === 'done'
+  const integ = integrationSlot(state)
+  const integrated = integ.status === 'done'
 
   return (
     <CiteProvider value={ctx}>
@@ -137,7 +138,7 @@ function Ready({
         </p>
         <Sections state={state} detail={detail} highlight={highlight} retryInterpret={retryInterpret} />
         <IntegrationView
-          slot={state.integ}
+          slot={integ}
           pending={pendingDivination(state, detail)}
           onRetry={retryIntegrate}
         />
@@ -146,7 +147,7 @@ function Ready({
           initial={detail.followups.map((f) => ({ id: f.id, role: f.role, content: f.content }))}
           enabled={integrated}
           disabledReason={
-            state.integ.status === 'unavailable'
+            integ.status === 'unavailable'
               ? '尚未設定 LLM，無法追問。'
               : '總整合完成後才能追問。'
           }
