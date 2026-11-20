@@ -42,7 +42,7 @@
 | 易經（三錢起卦） | 自寫 | 本卦、變爻、之卦；卦辭與爻辭是公有領域 |
 | 梅花易數 | 自寫 | 用時間或數字起卦，和易經共用 64 卦資料 |
 | 塔羅 | 自寫 | 78 張牌，分正逆位，用固定牌陣；Rider-Waite 1909 年版牌圖在美國是公有領域 |
-| 籤詩加擲筊 | 自寫 | 先擲筊確認，再抽觀音一百籤 |
+| 籤詩加擲筊 | 自寫 | 觀音一百籤；請示擲到聖筊 → 抽籤 → 再擲一筊，聖筊定籤，否則重抽 |
 | 卜卦占星 | 共用占星 engine | 用提問的那一刻排盤 |
 
 ## 出生資料的坑
@@ -87,14 +87,14 @@ Next.js、shadcn/ui、Vercel AI SDK（`ai`）、SQLite + Drizzle、vitest、pnpm
 ## 發布與部署
 
 - **開源、自架自用。** 使用者 clone 下來、填自己的 API key 就能跑。不做登入、不做多租戶。
-- **個人檔案存在本機 SQLite**，可以存多份（幫朋友算）。SQLite driver 還沒決定：better-sqlite3 要在 `pnpm-workspace.yaml` 允許 native build，或改用 Node 內建的 `node:sqlite`。
+- **個人檔案存在本機 SQLite**，可以存多份（幫朋友算）。driver 用 better-sqlite3（Drizzle 沒有 `node:sqlite` 的 driver），已在 `pnpm-workspace.yaml` 允許 native build。
 - **專案授權建議 MIT。** 用到的 `lunar-javascript`、`iztro`、`astronomy-engine` 都是 MIT。Swiss Ephemeris 是 AGPL，所以不用。
 - **隱私**：出生資料會送給使用者自己設定的 LLM 供應商，README 要寫明。
 
 ## LLM 供應商
 
 - 用 Vercel AI SDK 抽象化供應商，第一批支援 Anthropic、OpenRouter，以及任何 OpenAI 相容端點（Ollama、LM Studio 等）。
-- structured output 用 `generateObject` 搭配 zod schema。模型不支援 JSON schema 時，靠 SDK 的 fallback 加上引用驗證後重試來補。
+- structured output 用 `generateText` 的 `output: Output.object({ schema })` 搭配 zod schema（ai SDK v7 的 `generateObject` 已 deprecated）。模型不支援 JSON schema 時，靠 SDK 的 fallback 加上引用驗證後重試來補。
 - 模型分三級，各階段只指定級別，不寫死模型名稱：
 
 | 級別 | 用在哪個階段 | Anthropic 預設 |
@@ -123,10 +123,12 @@ src/
   engines/
     iching/  meihua/  tarot/  qian/  horary/     ← 看事
     bazi/  ziwei/  natal/  numerology/           ← 看人
-  orchestrator/  決定跑哪些 engine、平行執行、收集結果
+  orchestrator/  engine 註冊表、執行、收集結果
+  server/        服務層：串 orchestrator、llm、db，供 API routes 呼叫
   llm/           prompts、structured output schema、引用驗證
-  app/           Next.js 頁面；每個 engine 有自己的盤面元件
-db/              個人檔案、每次占卜的完整紀錄
+  db/            個人檔案、每次占卜的完整紀錄
+  app/           Next.js 頁面與 API routes
+  components/    每個 engine 的儀式互動與盤面元件
 ```
 
 - `engines/` 不碰網路、LLM、資料庫。同樣的輸入加同樣的 seed，輸出一定相同。
@@ -186,7 +188,7 @@ interface Fact {
 | 易經 | 六爻（6/7/8/9）→ 本卦、變爻、之卦 | 朱熹變爻規則 |
 | 梅花易數 | 年月日時數 → 上下卦、動爻、互卦、變卦 | 體用生剋 |
 | 塔羅 | 洗牌 → 牌陣位置 → 牌和正逆位 | 牌義乘上位置意義 |
-| 籤詩 | 擲筊（聖筊才繼續）→ 籤號 | 籤詩、典故、解曰 |
+| 籤詩 | 請示擲筊（聖筊才繼續）→ 抽籤 → 確認擲筊（聖筊定籤，否則重抽）→ 籤號 | 籤詩、典故、解曰 |
 | 卜卦占星 | 用提問時刻和地點排盤 | 卜卦占星判斷規則 |
 | 八字 | 四柱、藏干、十神、五行力量、大運流年 | 十神含義；用神判斷標明採用哪一派 |
 | 紫微斗數 | 十二宮、主星、四化 | 依問題類別取對應宮位的星曜斷語 |
