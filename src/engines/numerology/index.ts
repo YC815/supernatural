@@ -47,9 +47,9 @@ function cast(input: BirthInput): NumerologyChart {
   return { date, steps, lifePath: steps.at(-1)!, birthday }
 }
 
-function fact(kind: 'lifepath' | 'birthday', n: number, topic: Focus['topic']): Fact {
+function fact(n: number, topic: Focus['topic']): Fact {
   return {
-    id: `numerology.${kind}.${n}`,
+    id: `numerology.lifepath.${n}`,
     statement: numberText(n).text,
     source: `${NUMBER_SOURCE.author}《${NUMBER_SOURCE.book}》·${NUMBER_SOURCE.chapter}·${n}`,
     polarity: null,
@@ -57,10 +57,9 @@ function fact(kind: 'lifepath' | 'birthday', n: number, topic: Focus['topic']): 
   }
 }
 
+/** 書中含義是給出生數（birth path）的，所以只有生命靈數出 Fact；生日數只留在 chart。 */
 function annotate(chart: NumerologyChart, focus: Focus): Fact[] {
-  const facts = [fact('lifepath', chart.lifePath, focus.topic)]
-  if (chart.birthday !== chart.lifePath) facts.push(fact('birthday', chart.birthday, focus.topic))
-  return facts
+  return [fact(chart.lifePath, focus.topic)]
 }
 
 export const numerology: Engine<BirthInput, NumerologyChart> = {
@@ -68,7 +67,7 @@ export const numerology: Engine<BirthInput, NumerologyChart> = {
   kind: 'natal',
   version: '1.0.0',
   school: {
-    system: 'Pythagorean 生日數字加總',
+    system: 'Pythagorean 生日數字加總，以生命靈數（birth path）為斷語依據',
     source: `${NUMBER_SOURCE.author}《${NUMBER_SOURCE.book}》`,
     masterNumbers: KEEP_MASTER ? '保留 11、22' : '不保留',
   },
