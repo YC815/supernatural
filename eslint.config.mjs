@@ -30,6 +30,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // agent 的 git worktree
+    ".claude/**",
   ]),
 ]);
 
