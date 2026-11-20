@@ -2,12 +2,16 @@ import { generateText, Output, streamText } from 'ai'
 import type { LanguageModel, ModelMessage } from 'ai'
 import type { z } from 'zod'
 import type { QuestionInput, Reading } from '@/core/types'
-import { validateNatalIntegration, validateStage1, validateStage2 } from './citations'
+import { validateNatalIntegration, validatePersonaCard, validateShareCard, validateStage1, validateStage2 } from './citations'
 import { getModel } from './config'
+import { finalizePersonaCard, finalizeShareCard, personaCardOverflow, shareCardOverflow } from './share'
 import {
   natalIntegrationPrompt,
+  personaPrompt,
   natalStage1Prompt,
   retryFeedback,
+  shareLengthFeedback,
+  sharePrompt,
   stage0Prompt,
   stage1Prompt,
   stage2Prompt,
@@ -17,10 +21,14 @@ import {
 } from './prompts'
 import {
   natalIntegrationSchema,
+  personaCardSchema,
+  shareCardSchema,
   stage0Schema,
   stage1Schema,
   stage2Schema,
   type NatalIntegration,
+  type PersonaCard,
+  type ShareCard,
   type Stage0,
   type Stage1,
   type Stage2,
@@ -50,6 +58,11 @@ interface CitedCall<T> {
   prompt: PromptPair
   /** 回傳無效的 factId；空陣列代表通過 */
   validate: (output: T) => string[]
+  /**
+   * 軟性問題（例如字數超標）：會回饋給模型重試，但重試用完仍有問題時照樣回傳，
+   * 由呼叫端自己收尾。
+   */
+  soft?: (output: T) => { problems: string[]; feedback: string }
 }
 
 /** 結構化輸出＋引用驗證＋重試：把壞 id 回饋給模型，最多重試 MAX_RETRIES 次。 */
@@ -64,10 +77,13 @@ async function generateCited<T>(call: CitedCall<T>): Promise<T> {
       output: Output.object({ schema: call.schema }),
     })
     invalid = call.validate(output)
-    if (invalid.length === 0) return output
+    const soft = call.soft?.(output)
+    const softOk = !soft || soft.problems.length === 0
+    if (invalid.length === 0 && (softOk || attempt === MAX_RETRIES)) return output
+    const feedback = [invalid.length > 0 ? retryFeedback(invalid) : null, softOk ? null : soft.feedback]
     messages.push(
       { role: 'assistant', content: JSON.stringify(output) },
-      { role: 'user', content: retryFeedback(invalid) },
+      { role: 'user', content: feedback.filter(Boolean).join('\n') },
     )
   }
   throw new CitationError(invalid)
@@ -139,6 +155,48 @@ export function integrateNatalReadings(
     prompt: natalIntegrationPrompt(readings, stage1Results),
     validate: (out) => validateNatalIntegration(out, readings),
   })
+}
+
+/**
+ * 分享卡摘要：把整合結果壓成圖片塞得下的短句。
+ * 字數超標會回饋重試；重試用完仍超標就由程式截斷，不讓分享整個失敗。
+ */
+export async function summarizeForShare(
+  question: QuestionInput,
+  readings: Reading[],
+  integration: Stage2,
+  opts: StageOptions = {},
+): Promise<ShareCard> {
+  const card = await generateCited({
+    model: opts.model ?? getModel('standard'),
+    schema: shareCardSchema,
+    prompt: sharePrompt(question, readings, integration),
+    validate: (out) => validateShareCard(out, readings),
+    soft: (out) => {
+      const problems = shareCardOverflow(out, question.text)
+      return { problems, feedback: shareLengthFeedback(problems) }
+    },
+  })
+  return finalizeShareCard(card, question.text)
+}
+
+/** 人物卡摘要：同分享卡，字數超標回饋重試，用完仍超標就截斷。 */
+export async function summarizePersona(
+  readings: Reading[],
+  integration: NatalIntegration,
+  opts: StageOptions = {},
+): Promise<PersonaCard> {
+  const card = await generateCited({
+    model: opts.model ?? getModel('standard'),
+    schema: personaCardSchema,
+    prompt: personaPrompt(readings, integration),
+    validate: (out) => validatePersonaCard(out, readings),
+    soft: (out) => {
+      const problems = personaCardOverflow(out)
+      return { problems, feedback: shareLengthFeedback(problems) }
+    },
+  })
+  return finalizePersonaCard(card)
 }
 
 /** 階段 3：追問，回傳 streamText 結果（用 `.textStream` 或 `.toTextStreamResponse()` 消費）。 */

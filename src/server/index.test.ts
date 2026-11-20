@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { MockLanguageModelV4 } from 'ai/test'
 import type { LanguageModel } from 'ai'
 import type { BirthInput, Gender } from '@/core/types'
-import { openDb, setNatalInterpretation, type Db, type RawBirth } from '@/db'
+import { openDb, setDivinationIntegration, setNatalInterpretation, type Db, type RawBirth } from '@/db'
 import type { IchingChart } from '@/engines/iching'
 import {
   askQuestion,
@@ -20,6 +20,8 @@ import {
   interpretDivination,
   interpretNatal,
   NotFoundError,
+  shareDivination,
+  shareProfile,
   updateProfileService,
 } from './index'
 import { DIVINATION_ENGINES } from '@/orchestrator/registry'
@@ -504,5 +506,95 @@ describe('followUpDivination', () => {
     const streamModel = mockStreamModel('可以換')
     const result = followUpDivination(makeDeps(db, streamModel), { id, message: '真的嗎' })
     expect(result.stream).toBeDefined()
+  })
+})
+
+describe('shareDivination', () => {
+  const question = {
+    text: '今年換工作順利嗎？',
+    topic: '事業' as const,
+    timeframe: '今年' as const,
+    askedAt: '2026-01-01T00:00:00.000Z',
+    latitude: 25.03,
+    longitude: 121.56,
+    timezone: 'Asia/Taipei',
+  }
+  function setup() {
+    const db = openDb(':memory:')
+    const { id, readings } = createDivinationSession(makeDeps(db), {
+      question,
+      focus: { topic: '事業', timeframe: '今年' },
+      seed: fixedSeed,
+    })
+    const factId = readings.find((r) => r.engine === 'iching')!.facts[0].id
+    const cited = [{ engine: 'iching' as const, factIds: [factId] }]
+    const card = {
+      question: '壓縮版',
+      headline: '會順利',
+      points: [
+        { text: '理由一', citations: cited },
+        { text: '理由二', citations: cited },
+      ],
+      advice: { text: '先準備', citations: cited },
+    }
+    return { db, id, factId, card }
+  }
+
+  it('總整合還沒完成 → BadRequestError', async () => {
+    const { db, id } = setup()
+    await expect(shareDivination(makeDeps(db), { id })).rejects.toBeInstanceOf(BadRequestError)
+  })
+
+  it('產生後快取；原問題夠短時用原文；重新整合後作廢重算', async () => {
+    const { db, id, factId, card } = setup()
+    setDivinationIntegration(db, id, stage2(factId))
+    const model = mockJsonModel([card])
+
+    const first = await shareDivination(makeDeps(db, model), { id })
+    expect(first.question).toBe(question.text)
+    await shareDivination(makeDeps(db, model), { id })
+    expect(model.doGenerateCalls).toHaveLength(1)
+
+    setDivinationIntegration(db, id, stage2(factId))
+    await shareDivination(makeDeps(db, model), { id })
+    expect(model.doGenerateCalls).toHaveLength(2)
+  })
+})
+
+describe('shareProfile', () => {
+  it('整體解析沒完成 → BadRequestError；完成後產生人物卡並快取', async () => {
+    const db = openDb(':memory:')
+    const profile = makeProfile(db)
+    await expect(shareProfile(makeDeps(db), { profileId: profile.id })).rejects.toBeInstanceOf(BadRequestError)
+
+    const { readings } = castNatal(makeDeps(db), { profileId: profile.id })
+    for (const r of readings) {
+      setNatalInterpretation(db, profile.id, r.engine, r.version, {
+        ...stage1([r.facts[0].id]),
+        promptVersion: NATAL_PROMPT_VERSION,
+      })
+    }
+    const cite = [{ engine: 'numerology' as const, factIds: ['numerology.lifepath.5'] }]
+    const integration = {
+      portrait: [{ text: '你是個閒不下來的人', citations: cite }],
+      topics: [{ topic: '個性' as const, text: '喜歡新鮮事', citations: cite }],
+      consensus: [],
+      conflicts: [],
+      advice: [{ text: '給自己留空白', citations: cite }],
+    }
+    await integrateNatal(makeDeps(db, mockJsonModel([integration])), { profileId: profile.id })
+
+    const card = {
+      headline: '閒不下來的人',
+      traits: [
+        { topic: '個性' as const, text: '喜歡新鮮事', citations: cite },
+        { topic: '個性' as const, text: '點子很多', citations: cite },
+      ],
+      advice: { text: '給自己留空白', citations: cite },
+    }
+    const model = mockJsonModel([card])
+    expect(await shareProfile(makeDeps(db, model), { profileId: profile.id })).toEqual(card)
+    await shareProfile(makeDeps(db, model), { profileId: profile.id })
+    expect(model.doGenerateCalls).toHaveLength(1)
   })
 })

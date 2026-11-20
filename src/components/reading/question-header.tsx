@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import type { DivinationDetailResponse } from '@/app/api/contracts'
 
 type SafetyFlag = NonNullable<DivinationDetailResponse['understanding']>['safetyFlag']
@@ -40,7 +41,7 @@ function AskedFor({ id, name }: { id: string | null; name: string | null }) {
   )
 }
 
-export function QuestionHeader({ detail }: { detail: DivinationDetailResponse }) {
+export function QuestionHeader({ detail, action }: { detail: DivinationDetailResponse; action?: ReactNode }) {
   const { question, understanding } = detail
   const flag = understanding?.safetyFlag
   const notice = flag && flag !== 'none' ? SAFETY_NOTICE[flag] : null
@@ -50,10 +51,13 @@ export function QuestionHeader({ detail }: { detail: DivinationDetailResponse })
         <AskedFor id={detail.profileId} name={detail.profileName} />
         <h1 className="font-serif text-4xl leading-[1.3] font-semibold whitespace-pre-line sm:text-5xl">{question.text}</h1>
       </div>
-      <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-        <span className="text-foreground">{question.topic}</span>
-        <span>{question.timeframe}</span>
-        <span className="tabular-nums">提問時間 {formatTime(question.askedAt, question.timezone)}</span>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <span className="text-foreground">{question.topic}</span>
+          <span>{question.timeframe}</span>
+          <span className="tabular-nums">提問時間 {formatTime(question.askedAt, question.timezone)}</span>
+        </div>
+        {action}
       </div>
       {notice && (
         <div role="note" className="rounded-sm border border-border bg-card p-4 text-base">

@@ -1,6 +1,6 @@
 import type { Fact, QuestionInput, Reading } from '@/core/types'
-import type { Stage0, Stage1, Stage2 } from './schemas'
-import { natalTopicSchema } from './schemas'
+import type { NatalIntegration, Stage0, Stage1, Stage2 } from './schemas'
+import { natalTopicSchema, PERSONA_LIMITS, SHARE_LIMITS } from './schemas'
 
 export type SafetyFlag = Stage0['safetyFlag']
 
@@ -189,6 +189,57 @@ export function stage3System(
       `## 先前的整合結果\n${JSON.stringify(integration, null, 2)}`,
     ].join('\n') + safetyNote(safetyFlag)
   )
+}
+
+/** 分享卡：把整合結果壓成圖片塞得下的短句。只能重組整合結果裡已有的意思與引用。 */
+export function sharePrompt(question: QuestionInput, readings: Reading[], integration: Stage2): PromptPair {
+  const L = SHARE_LIMITS
+  return {
+    system: [
+      '你要把一次占卜的整合結果，濃縮成一張手機分享圖上的文字。圖片很小，每個欄位都有硬性字數上限（一個中文字、標點、英數字都算 1 字），超過就會被退回重寫。',
+      ...CORE_RULES,
+      '只能重組「整合結果」裡已經有的意思，不得新增結論、不得改變吉凶輕重；矛盾的地方不要硬說成一致。',
+      'citations 只能沿用整合結果裡出現過的 engine 與 factIds 組合。',
+      `question：把使用者的問題壓縮成 ${L.question} 字以內，保留問的對象、事情與時間，用使用者自己的口吻（第一人稱），不要加引號。`,
+      `headline：${L.headline} 字以內，一句話直接回答問題，像朋友給的結論。不要句號。`,
+      `points：2 到 3 條理由，每條 ${L.point} 字以內，一條講一件事，挑最能撐住結論的；有明顯矛盾時，其中一條要講出來。`,
+      `advice：${L.advice} 字以內，一件具體可做的事。`,
+      '寧可短，不要剛好壓線。',
+      ...TONE_RULES,
+    ].join('\n'),
+    user: [
+      formatQuestion(question),
+      `## 整合結果\n${JSON.stringify(integration, null, 2)}`,
+      `## 各套 facts（id｜source｜statement）\n${formatAllFacts(readings)}`,
+    ].join('\n\n'),
+  }
+}
+
+/** 人物卡：把看人總整合壓成圖片塞得下的短句。 */
+export function personaPrompt(readings: Reading[], integration: NatalIntegration): PromptPair {
+  const L = PERSONA_LIMITS
+  return {
+    system: [
+      '你要把一個人的命盤總整合，濃縮成一張手機分享圖上的「人物卡」。圖片很小，每個欄位都有硬性字數上限（一個中文字、標點、英數字都算 1 字），超過就會被退回重寫。',
+      ...CORE_RULES,
+      '只能重組「總整合」裡已經有的意思，不得新增特質、不得美化或加重；說法不一的地方不要硬說成一致。',
+      'citations 只能沿用總整合裡出現過的 engine 與 factIds 組合。',
+      `headline：${L.headline} 字以內，一句話抓住這個人，像朋友介紹他時會說的話，用「你」開頭或直接描述。不要句號。`,
+      `traits：2 到 3 條，從 ${natalTopicSchema.options.join('、')} 裡挑最鮮明的面向（topic 填面向名），每條 ${L.trait} 字以內、講一個具體特質，不要重複 headline。`,
+      `advice：${L.advice} 字以內，一件具體可做的事。`,
+      '寧可短，不要剛好壓線。',
+      ...TONE_RULES,
+    ].join('\n'),
+    user: [
+      `## 總整合\n${JSON.stringify(integration, null, 2)}`,
+      `## 各套 facts（id｜source｜statement）\n${formatAllFacts(readings)}`,
+    ].join('\n\n'),
+  }
+}
+
+/** 分享卡：超出字數時回饋給模型的訊息。 */
+export function shareLengthFeedback(problems: string[]): string {
+  return `以下欄位超過字數上限：${problems.join('；')}。請重寫整份輸出，每個欄位都要在上限內。`
 }
 
 /** 重試時回饋給模型的訊息。 */

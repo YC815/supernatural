@@ -1,5 +1,5 @@
 import type { Fact, Reading } from '@/core/types'
-import type { Cited, NatalIntegration, Stage1, Stage2 } from './schemas'
+import type { Cited, NatalIntegration, PersonaCard, ShareCard, Stage1, Stage2 } from './schemas'
 
 /** 回傳不存在於 facts 的 factId（去重，保持出現順序）。 */
 export function validateStage1(output: Stage1, facts: Fact[]): string[] {
@@ -39,4 +39,14 @@ export function validateNatalIntegration(output: NatalIntegration, readings: Rea
     ],
     readings,
   )
+}
+
+/** 分享卡：同階段 2 的規則。 */
+export function validateShareCard(output: ShareCard, readings: Reading[]): string[] {
+  return validateRefs(citedRefs([...output.points, output.advice]), readings)
+}
+
+/** 人物卡：同階段 2 的規則。 */
+export function validatePersonaCard(output: PersonaCard, readings: Reading[]): string[] {
+  return validateRefs(citedRefs([...output.traits, output.advice]), readings)
 }

@@ -18,6 +18,8 @@ import {
   listNatalReadingsByProfile,
   listProfiles,
   setDivinationIntegration,
+  setDivinationShareCard,
+  setProfilePersonaCard,
   setDivinationInterpretation,
   setNatalIntegration,
   setNatalInterpretation,
@@ -36,9 +38,19 @@ import {
   integrateNatalReadings,
   interpretNatalReading,
   interpretReading,
+  summarizeForShare,
+  summarizePersona,
   understandQuestion,
 } from '@/llm/stages'
-import { engineIdSchema, type NatalIntegration, type Stage0, type Stage1, type Stage2 } from '@/llm/schemas'
+import {
+  engineIdSchema,
+  type NatalIntegration,
+  type PersonaCard,
+  type ShareCard,
+  type Stage0,
+  type Stage1,
+  type Stage2,
+} from '@/llm/schemas'
 
 /**
  * 看人解讀的 prompt 版本。改了看人 prompt 就升級，已存的舊解讀與總整合會自動作廢重算。
@@ -228,6 +240,34 @@ export async function integrateDivination(deps: Deps, { id }: { id: string }): P
   })
   setDivinationIntegration(deps.db, id, stage2)
   return stage2
+}
+
+/** 分享卡 prompt 版本。改了 sharePrompt 或 SHARE_LIMITS 就升級，舊快取自動作廢。 */
+export const SHARE_PROMPT_VERSION = '1'
+
+interface StoredShareCard {
+  v: string
+  data: ShareCard
+}
+
+/** 分享卡摘要。需要總整合已完成；自傷類問題不提供分享。結果快取在占卜紀錄上。 */
+export async function shareDivination(deps: Deps, { id }: { id: string }): Promise<ShareCard> {
+  const divination = assertDivination(deps.db, id)
+  if (!divination.integration) throw new BadRequestError('總整合還沒完成，不能分享')
+  if ((divination.understanding as Stage0 | undefined)?.safetyFlag === 'self-harm') {
+    throw new BadRequestError('這個問題不提供分享圖')
+  }
+  const stored = divination.shareCard as StoredShareCard | null
+  if (stored?.v === SHARE_PROMPT_VERSION) return stored.data
+
+  const card = await summarizeForShare(
+    divination.question,
+    divination.readings.filter(isDivinationReading),
+    divination.integration as Stage2,
+    { model: deps.model },
+  )
+  setDivinationShareCard(deps.db, id, { v: SHARE_PROMPT_VERSION, data: card } satisfies StoredShareCard)
+  return card
 }
 
 function followupMessages(followups: { role: 'user' | 'assistant'; content: string }[], message: string): ModelMessage[] {
@@ -431,6 +471,29 @@ export async function integrateNatal(deps: Deps, { profileId }: { profileId: str
 }
 
 // ---------- profiles（薄包裝，方便 route handler 統一錯誤處理）----------
+
+/** 人物卡 prompt 版本。改了 personaPrompt 或 PERSONA_LIMITS 就升級。 */
+export const PERSONA_PROMPT_VERSION = '1'
+
+interface StoredPersonaCard {
+  key: string
+  data: PersonaCard
+}
+
+/** 人物卡摘要。需要看人總整合已完成；總整合重算（快取鍵變了）時人物卡跟著重算。 */
+export async function shareProfile(deps: Deps, { profileId }: { profileId: string }): Promise<PersonaCard> {
+  const state = getNatalState(deps, { profileId })
+  if (!state.integration) throw new BadRequestError('整體解析還沒完成，不能做人物卡')
+  const profile = assertProfileId(deps.db, profileId)!
+  const readings = state.readings.map((r) => r.reading)
+  const key = canonical({ persona: PERSONA_PROMPT_VERSION, integration: integrationKey(profile.birth, readings) })
+  const stored = profile.personaCard as StoredPersonaCard | null
+  if (stored?.key === key) return stored.data
+
+  const card = await summarizePersona(readings, state.integration, { model: deps.model })
+  setProfilePersonaCard(deps.db, profileId, { key, data: card } satisfies StoredPersonaCard)
+  return card
+}
 
 export function createProfileService(deps: Deps, input: NewProfile): ProfileRow {
   return createProfile(deps.db, input)

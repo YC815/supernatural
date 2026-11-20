@@ -27,6 +27,8 @@ export const profiles = sqliteTable('profiles', {
   birth: json<BirthInput>('birth').notNull(),
   /** 看人總整合快取：{ key, data }；key 不符就重算（LLM 型別在別處，這裡不綁） */
   natalIntegration: json<unknown>('natal_integration'),
+  /** 人物卡摘要快取：{ key, data }；key 含總整合的快取鍵與人物卡 prompt 版本 */
+  personaCard: json<unknown>('persona_card'),
   createdAt: createdAt(),
   updatedAt: text('updated_at').notNull(),
 })
@@ -62,6 +64,8 @@ export const divinations = sqliteTable(
     failures: json<unknown>('failures').notNull(),
     interpretations: json<Record<string, unknown>>('interpretations'),
     integration: json<unknown>('integration'),
+    /** 分享卡摘要快取：{ v, data }；v 是 prompt 版本，不符就重算。重新整合時清掉。 */
+    shareCard: json<unknown>('share_card'),
     createdAt: createdAt(),
   },
   (t) => [index('divinations_profile').on(t.profileId)],

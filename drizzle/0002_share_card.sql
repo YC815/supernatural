@@ -1,0 +1,1 @@
+ALTER TABLE `divinations` ADD `share_card` text;

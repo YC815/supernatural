@@ -15,6 +15,20 @@
       "when": 1795173830021,
       "tag": "0001_natal_integration",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795186137705,
+      "tag": "0002_share_card",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795186491692,
+      "tag": "0003_persona_card",
+      "breakpoints": true
     }
   ]
 }

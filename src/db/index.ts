@@ -88,6 +88,10 @@ export function setNatalIntegration(db: Db, id: string, value: unknown): void {
   db.update(profiles).set({ natalIntegration: value }).where(eq(profiles.id, id)).run()
 }
 
+export function setProfilePersonaCard(db: Db, id: string, value: unknown): void {
+  db.update(profiles).set({ personaCard: value }).where(eq(profiles.id, id)).run()
+}
+
 export function deleteProfile(db: Db, id: string): boolean {
   return db.delete(profiles).where(eq(profiles.id, id)).returning().all().length > 0
 }
@@ -209,12 +213,17 @@ export function setDivinationIntegration(
   id: string,
   integration: unknown,
 ): DivinationRow | undefined {
+  // 分享卡是從整合結果壓出來的，整合重做就一起作廢。
   return db
     .update(divinations)
-    .set({ integration })
+    .set({ integration, shareCard: null })
     .where(eq(divinations.id, id))
     .returning()
     .get()
+}
+
+export function setDivinationShareCard(db: Db, id: string, shareCard: unknown): DivinationRow | undefined {
+  return db.update(divinations).set({ shareCard }).where(eq(divinations.id, id)).returning().get()
 }
 
 export function addFollowup(

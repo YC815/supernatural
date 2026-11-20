@@ -1,5 +1,6 @@
 /** 看人頁面用的 API client。只 import 型別與 contracts 的型別，不碰 db／server。 */
 import type {
+  PersonaResponse,
   CastNatalResponse,
   CreateProfileRequest,
   IntegrateNatalResponse,
@@ -57,6 +58,7 @@ export const profilesApi = {
     }),
   integrate: (id: string) =>
     request<IntegrateNatalResponse>(`${profileUrl(id)}/natal/integrate`, { method: 'POST' }),
+  persona: (id: string) => request<PersonaResponse>(`${profileUrl(id)}/share`, { method: 'POST' }),
 }
 
 /** 用 draft 還原表單初始值（DB 存的 rawBirth 與 birth）。 */

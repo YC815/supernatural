@@ -17,6 +17,7 @@ import type { Cited, NatalIntegration } from '@/llm/schemas'
 import { cn } from '@/lib/utils'
 import { useIntegration, type IntegrationState } from './use-integration'
 import { EmptyState } from './empty-state'
+import { PersonaButton } from '@/components/share/share-button'
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -159,9 +160,18 @@ function Me({ profile }: { profile: ProfileResponse }) {
             {birthMoment(profile)}・{birthPlace(profile)}
           </p>
         </div>
-        <Link href="/ask" className={buttonVariants({ className: 'h-11 min-h-11' })}>
-          問一件事
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <PersonaButton
+            // 整體解析重算時換 key，舊的人物卡一起丟掉
+            key={integration.status}
+            profile={profile}
+            engines={natal.status === 'ready' ? natal.data.readings.map((r) => r.reading.engine) : []}
+            integration={integration.status === 'ready' ? integration.data : null}
+          />
+          <Link href="/ask" className={buttonVariants({ className: 'h-11 min-h-11' })}>
+            問一件事
+          </Link>
+        </div>
       </header>
 
       {natal.status === 'loading' && <ListSkeleton rows={3} label="正在排你的命盤" />}

@@ -5,7 +5,7 @@
 
 import { z } from 'zod'
 import type { BirthInput, EngineId, QuestionInput, Reading } from '@/core/types'
-import type { NatalIntegration, Stage0, Stage1, Stage2 } from '@/llm/schemas'
+import type { NatalIntegration, PersonaCard, ShareCard, Stage0, Stage1, Stage2 } from '@/llm/schemas'
 import type { Failure } from '@/orchestrator'
 
 const placeSchema = z.object({
@@ -81,6 +81,9 @@ export type InterpretResponse = Stage1
 
 // POST /api/divinations/[id]/integrate
 export type IntegrateResponse = Stage2
+
+// POST /api/divinations/[id]/share
+export type ShareResponse = ShareCard
 
 // POST /api/divinations/[id]/followup
 export const followupRequestSchema = z.object({ message: z.string().min(1) })
@@ -181,3 +184,6 @@ export type InterpretNatalResponse = Stage1
 
 // POST /api/profiles/[id]/natal/integrate：缺的解讀會先補，結果有快取
 export type IntegrateNatalResponse = NatalIntegration
+
+// POST /api/profiles/[id]/share
+export type PersonaResponse = PersonaCard

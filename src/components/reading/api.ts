@@ -2,6 +2,7 @@ import type {
   DivinationDetailResponse,
   IntegrateResponse,
   InterpretResponse,
+  ShareResponse,
 } from '@/app/api/contracts'
 
 export class ApiError extends Error {
@@ -71,3 +72,6 @@ export async function streamFollowup(
   onChunk(full)
   return full
 }
+
+export const fetchShareCard = (id: string) =>
+  request<ShareResponse>(`/api/divinations/${id}/share`, post())

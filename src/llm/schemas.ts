@@ -103,3 +103,40 @@ export const natalIntegrationSchema = z.object({
   advice: z.array(citedSchema),
 })
 export type NatalIntegration = z.infer<typeof natalIntegrationSchema>
+
+/**
+ * 分享卡：把整合結果壓成塞得進 9:16 圖片的短句。
+ * 字數上限寫在 SHARE_LIMITS，由程式檢查、超過就要模型重寫（不放進 schema，避免結構化輸出直接失敗）。
+ */
+export const shareCardSchema = z.object({
+  /** 問題太長時的壓縮版；原問題夠短時程式直接用原文，不看這欄 */
+  question: z.string(),
+  /** 一句話直接回答問題 */
+  headline: z.string(),
+  points: z.array(citedSchema).min(2).max(3),
+  advice: citedSchema,
+})
+export type ShareCard = z.infer<typeof shareCardSchema>
+
+/** 以字元數計（Array.from，一個中文字算 1）。數字配合卡片版面：見 src/components/share/render.ts。 */
+export const SHARE_LIMITS = {
+  question: 36,
+  headline: 20,
+  point: 30,
+  advice: 32,
+} as const
+
+/** 人物卡：把看人總整合壓成圖片塞得下的短句。 */
+export const personaCardSchema = z.object({
+  /** 一句話的你 */
+  headline: z.string(),
+  traits: z.array(citedSchema.extend({ topic: natalTopicSchema })).min(2).max(3),
+  advice: citedSchema,
+})
+export type PersonaCard = z.infer<typeof personaCardSchema>
+
+export const PERSONA_LIMITS = {
+  headline: 20,
+  trait: 28,
+  advice: 32,
+} as const

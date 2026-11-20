@@ -14,6 +14,7 @@ import { FollowupChat } from './followup-chat'
 import { IntegrationView } from './integration-view'
 import { StarChart } from './star-chart'
 import { QuestionHeader } from './question-header'
+import { ShareButton } from '@/components/share/share-button'
 import { integrationSlot } from './state'
 import type { State } from './state'
 import { useDivination } from './use-divination'
@@ -209,7 +210,13 @@ function Ready({
   return (
     <CiteProvider value={cite}>
       <div className="flex flex-col gap-12 sm:gap-16">
-        <QuestionHeader detail={detail} />
+        <QuestionHeader
+          detail={detail}
+          action={
+            // 重新整合時 status 會先變 loading，換 key 讓舊的分享圖一起丟掉
+            <ShareButton key={integ.status} detail={detail} stage2={integ.status === 'done' ? integ.data : null} />
+          }
+        />
         <div className="grid gap-12 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-16">
           {/* DOM 先答案後星圖，讓鍵盤與螢幕報讀先讀到答案；桌面版才把星圖排到左欄。 */}
           <div className="lg:order-2">
