@@ -30,10 +30,10 @@ const ASPECT_NAME: Record<string, string> = {
 
 /** 相位線：和諧（六分、三分）用實線，緊張（四分、對分）用虛線。 */
 const ASPECT_LINE: Record<string, string> = {
-  sextile: 'stroke-sky-600/60 dark:stroke-sky-400/60',
-  trine: 'stroke-emerald-600/60 dark:stroke-emerald-400/60',
-  square: 'stroke-red-600/60 dark:stroke-red-400/60 [stroke-dasharray:4_3]',
-  opposition: 'stroke-red-600/60 dark:stroke-red-400/60 [stroke-dasharray:4_3]',
+  sextile: 'stroke-water/70',
+  trine: 'stroke-good/70',
+  square: 'stroke-bad/70 [stroke-dasharray:4_3]',
+  opposition: 'stroke-bad/70 [stroke-dasharray:4_3]',
 }
 
 const R_OUT = 176

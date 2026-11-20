@@ -3,10 +3,10 @@ import type { Mutagen, ZiweiChart, ZiweiPalace, ZiweiStar } from '@/engines/ziwe
 import { cellStyle } from './layout'
 
 const MUTAGEN_CLASS: Record<Mutagen, string> = {
-  祿: 'bg-emerald-600/15 text-emerald-800 dark:text-emerald-300',
-  權: 'bg-sky-600/15 text-sky-800 dark:text-sky-300',
-  科: 'bg-amber-600/15 text-amber-800 dark:text-amber-300',
-  忌: 'bg-red-600/15 text-red-800 dark:text-red-300',
+  祿: 'bg-good/15 text-good',
+  權: 'bg-water/15 text-water',
+  科: 'bg-neutral/15 text-neutral',
+  忌: 'bg-bad/15 text-bad',
 }
 
 function Star({ star, major }: { star: ZiweiStar; major: boolean }) {

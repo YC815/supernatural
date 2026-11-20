@@ -86,7 +86,7 @@ LLM_MODEL_STRONG=claude-opus-5-5       # 總整合
 
 ## 素材來源
 
-塔羅牌圖使用 Rider-Waite-Smith 1910 年「Pamela-A」版掃描（Pamela Colman Smith 繪，William Rider & Son 出版），在美國屬公有領域。圖檔取自 Wikimedia Commons，逐張的來源與授權見 [public/tarot/manifest.json](public/tarot/manifest.json)。
+塔羅牌面為程式繪製的幾何 SVG（見 `src/components/tarot/`），不使用外部牌圖檔案。
 
 ## 開發
 

@@ -23,6 +23,14 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  --color-wood: var(--wood);
+  --color-fire: var(--fire);
+  --color-earth: var(--earth);
+  --color-metal: var(--metal);
+  --color-water: var(--water);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-neutral: var(--neutral);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -49,72 +57,88 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: oklch(0.985 0.008 85);
+  --foreground: oklch(0.24 0.04 280);
+  --card: oklch(0.995 0.005 85);
+  --card-foreground: oklch(0.24 0.04 280);
+  --popover: oklch(0.995 0.005 85);
+  --popover-foreground: oklch(0.24 0.04 280);
+  --primary: oklch(0.50 0.17 282);
+  --primary-foreground: oklch(0.99 0.005 85);
+  --secondary: oklch(0.93 0.04 165);
+  --secondary-foreground: oklch(0.25 0.06 165);
+  --muted: oklch(0.945 0.015 85);
+  --muted-foreground: oklch(0.46 0.04 280);
+  --accent: oklch(0.92 0.06 32);
+  --accent-foreground: oklch(0.28 0.08 28);
+  --destructive: oklch(0.56 0.21 25);
+  --border: oklch(0.88 0.025 280);
+  --input: oklch(0.88 0.025 280);
+  --ring: oklch(0.58 0.16 282);
+  --chart-1: oklch(0.55 0.17 282);
+  --chart-2: oklch(0.64 0.19 28);
+  --chart-3: oklch(0.62 0.15 162);
+  --chart-4: oklch(0.75 0.15 88);
+  --chart-5: oklch(0.60 0.15 235);
+  --wood: oklch(0.52 0.15 155);
+  --fire: oklch(0.56 0.20 26);
+  --earth: oklch(0.55 0.13 78);
+  --metal: oklch(0.54 0.11 95);
+  --water: oklch(0.50 0.15 238);
+  --good: oklch(0.50 0.15 158);
+  --bad: oklch(0.54 0.20 25);
+  --neutral: oklch(0.52 0.13 80);
+  --radius: 0.875rem;
+  --sidebar: oklch(0.975 0.01 85);
+  --sidebar-foreground: oklch(0.24 0.04 280);
+  --sidebar-primary: oklch(0.50 0.17 282);
+  --sidebar-primary-foreground: oklch(0.99 0.005 85);
+  --sidebar-accent: oklch(0.93 0.04 165);
+  --sidebar-accent-foreground: oklch(0.25 0.06 165);
+  --sidebar-border: oklch(0.88 0.025 280);
+  --sidebar-ring: oklch(0.58 0.16 282);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: oklch(0.18 0.03 280);
+  --foreground: oklch(0.96 0.01 85);
+  --card: oklch(0.23 0.035 280);
+  --card-foreground: oklch(0.96 0.01 85);
+  --popover: oklch(0.23 0.035 280);
+  --popover-foreground: oklch(0.96 0.01 85);
+  --primary: oklch(0.76 0.14 282);
+  --primary-foreground: oklch(0.18 0.04 280);
+  --secondary: oklch(0.30 0.05 165);
+  --secondary-foreground: oklch(0.95 0.02 165);
+  --muted: oklch(0.27 0.03 280);
+  --muted-foreground: oklch(0.74 0.03 280);
+  --accent: oklch(0.32 0.07 28);
+  --accent-foreground: oklch(0.95 0.02 32);
+  --destructive: oklch(0.70 0.18 25);
+  --border: oklch(0.34 0.04 280);
+  --input: oklch(0.34 0.04 280);
+  --ring: oklch(0.72 0.14 282);
+  --chart-1: oklch(0.76 0.14 282);
+  --chart-2: oklch(0.74 0.17 28);
+  --chart-3: oklch(0.76 0.14 162);
+  --chart-4: oklch(0.82 0.15 88);
+  --chart-5: oklch(0.74 0.14 235);
+  --wood: oklch(0.76 0.14 155);
+  --fire: oklch(0.74 0.18 26);
+  --earth: oklch(0.78 0.13 78);
+  --metal: oklch(0.82 0.11 95);
+  --water: oklch(0.74 0.14 238);
+  --good: oklch(0.76 0.14 158);
+  --bad: oklch(0.74 0.18 25);
+  --neutral: oklch(0.78 0.13 80);
+  --sidebar: oklch(0.21 0.03 280);
+  --sidebar-foreground: oklch(0.96 0.01 85);
+  --sidebar-primary: oklch(0.76 0.14 282);
+  --sidebar-primary-foreground: oklch(0.18 0.04 280);
+  --sidebar-accent: oklch(0.30 0.05 165);
+  --sidebar-accent-foreground: oklch(0.95 0.02 165);
+  --sidebar-border: oklch(0.34 0.04 280);
+  --sidebar-ring: oklch(0.72 0.14 282);
 }
 
 @layer base {
@@ -138,9 +162,11 @@
   to { opacity: 1; }
 }
 @keyframes coin-spin {
-  0% { transform: translateY(0) rotateX(0deg); }
-  45% { transform: translateY(-18px) rotateX(720deg); }
-  100% { transform: translateY(0) rotateX(1440deg); }
+  0% { transform: translateY(0) scaleY(1); }
+  25% { transform: translateY(-14px) scaleY(0.15); }
+  50% { transform: translateY(-18px) scaleY(1); }
+  75% { transform: translateY(-10px) scaleY(0.15); }
+  100% { transform: translateY(0) scaleY(1); }
 }
 @keyframes coin-label {
   0%, 70% { opacity: 0; }
@@ -150,25 +176,33 @@
   from { opacity: 0; transform: translateY(10px) scaleX(0.7); }
   to { opacity: 1; transform: none; }
 }
+@keyframes geo-pop {
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
 
 .step-enter { animation: step-enter 320ms ease-out both; }
 .fade-seq { animation: fade-in 500ms ease-out both; }
 .coin-spin { animation: coin-spin 800ms cubic-bezier(0.3, 0.6, 0.4, 1) both; }
 .coin-label { animation: coin-label 800ms linear both; }
 .line-rise { animation: line-rise 420ms ease-out both; }
+.geo-pop { animation: geo-pop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
   .step-enter { animation: fade-in 200ms ease-out both; }
   .coin-spin { animation: none; }
   .coin-label { animation: fade-in 200ms ease-out both; }
   .line-rise { animation: fade-in 200ms ease-out both; }
+  .geo-pop { animation: none; }
 }
 
-/* 塔羅翻牌、擲筊、搖籤動畫。減少動態時只留淡入。 */
+/* 塔羅翻牌、擲筊、搖籤動畫（2D 幾何扁平翻面）。減少動態時只留淡入。 */
 @keyframes card-flip {
-  0% { transform: translateY(-14px) rotateY(0deg); }
-  60% { transform: translateY(-14px) rotateY(180deg); }
-  100% { transform: translateY(0) rotateY(180deg); }
+  0% { transform: translateY(-10px) scaleX(1); }
+  45% { transform: translateY(-14px) scaleX(0.06); }
+  80% { transform: translateY(-4px) scaleX(1.04); }
+  100% { transform: translateY(0) scaleX(1); }
 }
 @keyframes bei-toss {
   0% { transform: translateY(0) rotate(0turn); }
@@ -199,11 +233,14 @@
   .lot-drop { animation: fade-in 200ms ease-out both; }
 }
 
-/* 易經：銅錢 3D 翻轉、變爻微光。轉角終點由 --end / --turns 決定。 */
+/* 易經：銅錢 2D 壓扁翻面、變爻輕微呼吸。 */
 @keyframes coin-flip3d {
-  0% { transform: rotateX(0deg) rotateY(0deg); }
-  50% { transform: rotateX(calc(var(--turns, 3) * 180deg)) rotateY(24deg); }
-  100% { transform: rotateX(calc(var(--turns, 3) * 360deg + var(--end, 0deg))) rotateY(0deg); }
+  0% { transform: scaleY(1); }
+  25% { transform: scaleY(0.1); }
+  50% { transform: scaleY(1); }
+  75% { transform: scaleY(0.1); }
+  90% { transform: scaleY(1.06); }
+  100% { transform: scaleY(1); }
 }
 @keyframes coin-hop {
   0% { transform: translateY(0) scale(1); }
@@ -211,8 +248,8 @@
   100% { transform: translateY(0) scale(1); }
 }
 @keyframes line-glow {
-  0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(1.35); }
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(1.015); }
 }
 
 .coin-flip { animation: coin-flip3d 700ms cubic-bezier(0.3, 0.6, 0.4, 1) both; }

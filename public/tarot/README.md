@@ -1,12 +1,6 @@
-# Rider-Waite-Smith 塔羅牌圖（1909/1910 原版）
+# 塔羅牌面圖形
 
-- 繪者：Pamela Colman Smith（指導：Arthur Edward Waite）
-- 版本：William Rider & Son, London 1909 年初版（Commons 標為 1910 "Pamela-A" 掃描）。
-- 授權：美國公有領域（Commons 授權欄位皆為 `Public domain`）。**不是** 1971 年 U.S. Games 重新上色的版本。
-- 來源：Wikimedia Commons，分類 <https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck>，檔名 `RWS Tarot 1910 - *.png`。
-- 取得日期：2026-11-20
-- 每張圖的 Commons 頁面連結、授權、繪者、說明：見 `manifest.json`。
-- 處理：取 Commons 縮圖後以 `sips` 轉成寬 600px 的 JPEG。
-- 重新取得：`node scripts/tarot/fetch-images.mjs`（需 macOS `sips`；已存在的檔案會略過）。
+本專案的 78 張塔羅牌面與牌背皆由程式以幾何 SVG 即時繪製（見 `src/components/tarot/card-face.tsx` 與 `src/components/tarot/geo/`），不使用外部掃描圖或靜態圖片檔。
 
-檔名：大牌 `major-<00..21>-<slug>.jpg`（Strength = `major-08-fortitude`，Justice = `major-11-justice`）；小牌 `<wands|cups|swords|pentacles>-<01..10|page|knight|queen|king>.jpg`。
+- 大阿爾克那 22 張：上方羅馬數字、中央專屬幾何圖騰、下方中文名（取自 `src/data/tarot`）。
+- 小阿爾克那 56 張：四花色幾何符號（權杖、聖杯、寶劍、錢幣）與專屬配色；數字牌 1–10 依點陣排列，宮廷牌（侍者、騎士、王后、國王）搭配幾何徽章。
