@@ -1,0 +1,626 @@
+[
+  {
+    "file": "major-00-fool.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 00 The Fool.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_00_The_Fool.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Fool (0) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 00 The Fool"
+  },
+  {
+    "file": "major-01-magician.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 01 The Magician.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_01_The_Magician.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Magician (I) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 01 The Magician"
+  },
+  {
+    "file": "major-02-high-priestess.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 02 The High Priestess.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_02_The_High_Priestess.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The High Priestess (II) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 02 The H"
+  },
+  {
+    "file": "major-03-empress.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 03 The Empress.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_03_The_Empress.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Empress (III) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 03 The Empress"
+  },
+  {
+    "file": "major-04-emperor.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 04 The Emperor.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_04_The_Emperor.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Emperor (IV) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 04 The Emperor"
+  },
+  {
+    "file": "major-05-hierophant.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 05 The Hierophant.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_05_The_Hierophant.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Hierophant (V) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 05 The Hierop"
+  },
+  {
+    "file": "major-06-lovers.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 06 The Lovers.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_06_The_Lovers.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Lovers (VI) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 06 The Lovers"
+  },
+  {
+    "file": "major-07-chariot.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 07 The Chariot.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_07_The_Chariot.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Chariot (VII) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 07 The Chariot"
+  },
+  {
+    "file": "major-08-fortitude.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 08 Strength.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_08_Strength.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Strength (VIII) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 08 Strength"
+  },
+  {
+    "file": "major-09-hermit.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 09 The Hermit.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_09_The_Hermit.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Hermit (IX) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 09 The Hermit"
+  },
+  {
+    "file": "major-10-wheel-of-fortune.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 10 Wheel of Fortune.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_10_Wheel_of_Fortune.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Wheel of Fortune (X) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 10 Wheel of"
+  },
+  {
+    "file": "major-11-justice.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 11 Justice.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_11_Justice.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Justice (XI) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 11 Justice"
+  },
+  {
+    "file": "major-12-hanged-man.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 12 The Hanged Man.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_12_The_Hanged_Man.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Hanged Man (XII) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 12 The Hang"
+  },
+  {
+    "file": "major-13-death.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 13 Death.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_13_Death.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Death (XIII) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 13 Death"
+  },
+  {
+    "file": "major-14-temperance.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 14 Temperance.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_14_Temperance.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Temperance (XIV) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 14 Temperance"
+  },
+  {
+    "file": "major-15-devil.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 15 The Devil.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_15_The_Devil.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Devil (XV) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 15 The Devil"
+  },
+  {
+    "file": "major-16-tower.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 16 The Tower.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_16_The_Tower.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Tower (XVI) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 16 The Tower"
+  },
+  {
+    "file": "major-17-star.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 17 The Star.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_17_The_Star.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Star (XVII) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 17 The Star"
+  },
+  {
+    "file": "major-18-moon.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 18 The Moon.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_18_The_Moon.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Moon (XVIII) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 18 The Moon"
+  },
+  {
+    "file": "major-19-sun.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 19 The Sun.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_19_The_Sun.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The Sun (XIX) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 19 The Sun"
+  },
+  {
+    "file": "major-20-last-judgment.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 20 Judgement.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_20_Judgement.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Judgement (XX) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 20 Judgement"
+  },
+  {
+    "file": "major-21-world.jpg",
+    "commonsTitle": "RWS Tarot 1910 - 21 The World.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_21_The_World.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "The World (XXI) from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - 21 The World"
+  },
+  {
+    "file": "wands-01.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 01 (Ace).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_01_(Ace).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Ace of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 01 (Ace)"
+  },
+  {
+    "file": "wands-02.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 02.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_02.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Two of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 02"
+  },
+  {
+    "file": "wands-03.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 03.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_03.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Three of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 03"
+  },
+  {
+    "file": "wands-04.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 04.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_04.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Four of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 04"
+  },
+  {
+    "file": "wands-05.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 05.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_05.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Five of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 05"
+  },
+  {
+    "file": "wands-06.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 06.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_06.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Six of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 06"
+  },
+  {
+    "file": "wands-07.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 07.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_07.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Seven of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 07"
+  },
+  {
+    "file": "wands-08.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 08.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_08.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Eight of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 08"
+  },
+  {
+    "file": "wands-09.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 09.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_09.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Nine of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 09"
+  },
+  {
+    "file": "wands-10.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 10.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_10.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Ten of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 10"
+  },
+  {
+    "file": "wands-page.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 11 (Page).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_11_(Page).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Page of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 11 (Page)"
+  },
+  {
+    "file": "wands-knight.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 12 (Knight).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_12_(Knight).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Knight of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 12 (Knight"
+  },
+  {
+    "file": "wands-queen.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 13 (Queen).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_13_(Queen).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Queen of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 13 (Queen)"
+  },
+  {
+    "file": "wands-king.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Wands 14 (King).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_14_(King).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "King of Wands from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Wands 14 (King)"
+  },
+  {
+    "file": "cups-01.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 01 (Ace).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_01_(Ace).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Ace of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 01 (Ace)"
+  },
+  {
+    "file": "cups-02.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 02.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_02.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Two of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 02"
+  },
+  {
+    "file": "cups-03.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 03.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_03.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Three of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 03"
+  },
+  {
+    "file": "cups-04.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 04.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_04.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Four of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 04"
+  },
+  {
+    "file": "cups-05.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 05.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_05.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Five of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 05"
+  },
+  {
+    "file": "cups-06.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 06.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_06.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Six of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 06"
+  },
+  {
+    "file": "cups-07.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 07.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_07.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Seven of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 07"
+  },
+  {
+    "file": "cups-08.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 08.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_08.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Eight of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 08"
+  },
+  {
+    "file": "cups-09.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 09.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_09.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Nine of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 09"
+  },
+  {
+    "file": "cups-10.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 10.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_10.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Ten of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 10"
+  },
+  {
+    "file": "cups-page.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 11 (Page).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_11_(Page).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Page of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 11 (Page)"
+  },
+  {
+    "file": "cups-knight.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 12 (Knight).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_12_(Knight).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Knight of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 12 (Knight)"
+  },
+  {
+    "file": "cups-queen.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 13 (Queen).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_13_(Queen).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Queen of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 13 (Queen)"
+  },
+  {
+    "file": "cups-king.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Cups 14 (King).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_14_(King).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "King of Cups from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Cups 14 (King)"
+  },
+  {
+    "file": "swords-01.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 01 (Ace).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_01_(Ace).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Ace of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 01 (Ace)"
+  },
+  {
+    "file": "swords-02.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 02.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_02.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Two of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 02"
+  },
+  {
+    "file": "swords-03.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 03.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_03.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Three of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 03"
+  },
+  {
+    "file": "swords-04.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 04.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_04.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Four of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 04"
+  },
+  {
+    "file": "swords-05.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 05.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_05.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Five of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 05"
+  },
+  {
+    "file": "swords-06.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 06.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_06.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Six of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 06"
+  },
+  {
+    "file": "swords-07.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 07.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_07.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Seven of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 07"
+  },
+  {
+    "file": "swords-08.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 08.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_08.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Eight of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 08"
+  },
+  {
+    "file": "swords-09.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 09.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_09.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Nine of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 09"
+  },
+  {
+    "file": "swords-10.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 10.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_10.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Ten of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 10"
+  },
+  {
+    "file": "swords-page.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 11 (Page).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_11_(Page).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Page of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 11 (Page)"
+  },
+  {
+    "file": "swords-knight.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 12 (Knight).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_12_(Knight).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Knight of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 12 (Knig"
+  },
+  {
+    "file": "swords-queen.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 13 (Queen).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_13_(Queen).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Queen of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 13 (Queen"
+  },
+  {
+    "file": "swords-king.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Swords 14 (King).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_14_(King).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "King of Swords from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Swords 14 (King)"
+  },
+  {
+    "file": "pentacles-01.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 01 (Ace).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_01_(Ace).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Ace of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 01 (A"
+  },
+  {
+    "file": "pentacles-02.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 02.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_02.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Two of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 02"
+  },
+  {
+    "file": "pentacles-03.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 03.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_03.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Three of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 03"
+  },
+  {
+    "file": "pentacles-04.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 04.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_04.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Four of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 04"
+  },
+  {
+    "file": "pentacles-05.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 05.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_05.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Five of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 05"
+  },
+  {
+    "file": "pentacles-06.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 06.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_06.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Six of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 06"
+  },
+  {
+    "file": "pentacles-07.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 07.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_07.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Seven of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 07"
+  },
+  {
+    "file": "pentacles-08.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 08.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_08.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Eight of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 08"
+  },
+  {
+    "file": "pentacles-09.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 09.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_09.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Nine of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 09"
+  },
+  {
+    "file": "pentacles-10.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 10.png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_10.png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Ten of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 10"
+  },
+  {
+    "file": "pentacles-page.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 11 (Page).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_11_(Page).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Page of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 11 ("
+  },
+  {
+    "file": "pentacles-knight.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 12 (Knight).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_12_(Knight).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Knight of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 12"
+  },
+  {
+    "file": "pentacles-queen.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 13 (Queen).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_13_(Queen).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "Queen of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 13 "
+  },
+  {
+    "file": "pentacles-king.jpg",
+    "commonsTitle": "RWS Tarot 1910 - Pentacles 14 (King).png",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_14_(King).png",
+    "license": "Public domain",
+    "artist": "Pamela Colman Smith",
+    "description": "King of Pentacles from the 1910 Rider-Waite-Smith tarot deck ('Pamela-A' edition, published by William Rider &amp; Son, London). Illustrated by Pamela Colman Smith under the direction of Arthur Edward Waite. Scanned from 1910 Rider-Waite-Smith tarot deck ('Pamela-A'). RWS Tarot 1910 - Pentacles 14 ("
+  }
+]
