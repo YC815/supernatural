@@ -1,0 +1,64 @@
+import { Badge } from '@/components/ui/badge'
+import type { Fact } from '@/core/types'
+import { cardById } from '@/data/tarot'
+import { spreadPositions } from '@/engines/tarot'
+import type { TarotChart } from '@/engines/tarot'
+import { CardFace, sideLabel } from './card-face'
+
+const delay = (ms: number) => ({ animationDelay: `${ms}ms` })
+
+export function TarotResult({ chart, facts }: { chart: TarotChart; facts: Fact[] }) {
+  const labels = new Map(spreadPositions(chart.spread).map((p) => [p.key, p.labelZh]))
+
+  return (
+    <div className="flex flex-col gap-10">
+      <ol
+        aria-label="牌陣"
+        className="grid grid-cols-2 justify-items-center gap-x-3 gap-y-6 sm:grid-cols-3"
+      >
+        {chart.cards.map((c, i) => {
+          const card = cardById(c.cardId)
+          return (
+            <li
+              key={c.position}
+              className="fade-seq flex flex-col items-center gap-2 text-center"
+              style={delay(i * 90)}
+            >
+              <div className="aspect-[2/3] w-20">
+                <CardFace cardId={c.cardId} reversed={c.reversed} />
+              </div>
+              <span className="text-xs text-muted-foreground">
+                {i + 1}．{labels.get(c.position) ?? c.position}
+              </span>
+              <span className="text-sm">
+                <span className="font-medium">{card.nameZh}</span>
+                <span className="ml-1 text-muted-foreground">{sideLabel(c.reversed)}</span>
+                <span className="block text-xs text-muted-foreground">{card.nameEn}</span>
+              </span>
+            </li>
+          )
+        })}
+      </ol>
+
+      <section
+        className="fade-seq flex flex-col gap-6"
+        style={delay(chart.cards.length * 90 + 200)}
+      >
+        <h3 className="text-sm font-medium text-muted-foreground">原典斷語</h3>
+        <ol className="flex flex-col gap-7">
+          {facts.map((fact) => (
+            <li key={fact.id} className="flex flex-col gap-2">
+              <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                <span>{fact.source}</span>
+                {fact.polarity && <Badge variant="outline">{fact.polarity}</Badge>}
+              </div>
+              <p className="font-serif text-lg leading-8 tracking-wide text-foreground/90">
+                {fact.statement}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  )
+}

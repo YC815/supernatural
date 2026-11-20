@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createRng } from '@/core/rng'
 import type { CastContext, Focus, Rng } from '@/core/types'
 import { CELTIC_CROSS_POSITIONS, cardById } from '@/data/tarot'
-import { tarot } from './index'
+import { chartFromPicks, shuffleDeck, spreadPositions, tarot } from './index'
 
 const NOW = new Date('2026-01-01T00:00:00Z')
 const focus: Focus = { topic: '感情', timeframe: '不限' }
@@ -144,5 +144,30 @@ describe('塔羅 engine：中繼資料', () => {
       reversals: '採用',
       shuffle: 'Fisher-Yates',
     })
+  })
+})
+
+describe('塔羅 engine：逐步 API', () => {
+  it('shuffleDeck 回傳 78 張不重複，且與 cast 的牌序一致', () => {
+    const deck = shuffleDeck(createRng('step-1'))
+    expect(deck).toHaveLength(78)
+    expect(new Set(deck).size).toBe(78)
+    const chart = tarot.cast({ spread: 'three' }, ctxOf('step-1'))
+    expect(chart.cards.map((c) => c.cardId)).toEqual(deck.slice(0, 3))
+  })
+
+  it('spreadPositions 與 chartFromPicks 對得上', () => {
+    expect(spreadPositions('three').map((p) => p.labelZh)).toEqual(['過去', '現在', '未來'])
+    expect(spreadPositions('celtic-cross')).toHaveLength(10)
+    const picks = shuffleDeck(createRng('x'))
+      .slice(0, 3)
+      .map((cardId, i) => ({ cardId, reversed: i === 1 }))
+    const chart = chartFromPicks('three', picks)
+    expect(chart.cards.map((c) => c.position)).toEqual(spreadPositions('three').map((p) => p.key))
+    expect(chart.cards[1].reversed).toBe(true)
+  })
+
+  it('張數不符丟錯', () => {
+    expect(() => chartFromPicks('three', [{ cardId: 'major-00-fool', reversed: false }])).toThrow()
   })
 })

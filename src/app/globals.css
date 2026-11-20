@@ -163,3 +163,38 @@
   .coin-label { animation: fade-in 200ms ease-out both; }
   .line-rise { animation: fade-in 200ms ease-out both; }
 }
+
+/* 塔羅翻牌、擲筊、搖籤動畫。減少動態時只留淡入。 */
+@keyframes card-flip {
+  0% { transform: translateY(-14px) rotateY(0deg); }
+  60% { transform: translateY(-14px) rotateY(180deg); }
+  100% { transform: translateY(0) rotateY(180deg); }
+}
+@keyframes bei-toss {
+  0% { transform: translateY(0) rotate(0turn); }
+  45% { transform: translateY(-34px) rotate(calc(var(--spin, 2) * 0.5turn)); }
+  100% { transform: translateY(0) rotate(calc(var(--spin, 2) * 1turn)); }
+}
+@keyframes qian-shake {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-9deg); }
+  35% { transform: rotate(8deg); }
+  55% { transform: rotate(-6deg); }
+  75% { transform: rotate(5deg); }
+}
+@keyframes lot-drop {
+  from { opacity: 0; transform: translateY(-36px); }
+  to { opacity: 1; transform: none; }
+}
+
+.card-flip { animation: card-flip 800ms cubic-bezier(0.3, 0.6, 0.4, 1) both; }
+.bei-toss { animation: bei-toss 900ms cubic-bezier(0.3, 0.6, 0.4, 1) both; }
+.qian-shake { animation: qian-shake 1000ms ease-in-out both; }
+.lot-drop { animation: lot-drop 500ms ease-in 1000ms both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-flip { animation: fade-in 200ms ease-out both; }
+  .bei-toss { animation: fade-in 200ms ease-out both; }
+  .qian-shake { animation: none; }
+  .lot-drop { animation: fade-in 200ms ease-out both; }
+}

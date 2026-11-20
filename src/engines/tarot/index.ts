@@ -70,6 +70,38 @@ function cardFact(position: string, cardId: string, reversed: boolean, topic: Fo
   }
 }
 
+/** 洗牌：回傳 78 個 cardId，沿用 Fisher-Yates（rng 呼叫 77 次）。 */
+export function shuffleDeck(rng: Rng): string[] {
+  return shuffle(TAROT_CARDS, rng).map((c) => c.id)
+}
+
+/** 牌陣各位置的 key 與中文標籤，依抽牌順序。 */
+export function spreadPositions(spread: SpreadId): { key: string; labelZh: string }[] {
+  if (spread === 'three') {
+    return [
+      { key: 'past', labelZh: '過去' },
+      { key: 'present', labelZh: '現在' },
+      { key: 'future', labelZh: '未來' },
+    ]
+  }
+  return CELTIC_CROSS_POSITIONS.map((p) => ({ key: p.key, labelZh: p.labelZh }))
+}
+
+/** 依逐張點選的結果組盤；張數必須等於牌陣位置數。 */
+export function chartFromPicks(
+  spread: SpreadId,
+  picks: { cardId: string; reversed: boolean }[],
+): TarotChart {
+  const positions = SPREADS[spread]
+  if (picks.length !== positions.length) {
+    throw new Error(`牌陣 ${spread} 需要 ${positions.length} 張牌，收到 ${picks.length} 張`)
+  }
+  return {
+    spread,
+    cards: picks.map((p, i) => ({ position: positions[i].key, cardId: p.cardId, reversed: p.reversed })),
+  }
+}
+
 export const tarot: Engine<TarotInput, TarotChart> = {
   id: 'tarot',
   kind: 'divination',
@@ -83,15 +115,11 @@ export const tarot: Engine<TarotInput, TarotChart> = {
 
   cast(input: TarotInput, ctx: CastContext): TarotChart {
     const positions = SPREADS[input.spread]
-    const drawn = shuffle(TAROT_CARDS, ctx.rng).slice(0, positions.length)
-    return {
-      spread: input.spread,
-      cards: drawn.map((card, i) => ({
-        position: positions[i].key,
-        cardId: card.id,
-        reversed: ctx.rng() < 0.5,
-      })),
-    }
+    const drawn = shuffleDeck(ctx.rng).slice(0, positions.length)
+    return chartFromPicks(
+      input.spread,
+      drawn.map((cardId) => ({ cardId, reversed: ctx.rng() < 0.5 })),
+    )
   },
 
   annotate(chart: TarotChart, focus: Focus): Fact[] {
