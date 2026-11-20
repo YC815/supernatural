@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createRng } from '@/core/rng'
 import type { Focus, Rng } from '@/core/types'
 import { lotByNumber } from '@/data/qian'
-import { qian, type Bei } from './index'
+import { chartFromRitual, drawLot, qian, throwBei, type Bei } from './index'
 
 const focus: Focus = { topic: '事業', timeframe: '不限' }
 const ctxOf = (rng: Rng) => ({ rng, now: new Date('2026-01-01T00:00:00Z') })
@@ -163,5 +163,22 @@ describe('annotate', () => {
     expect(polarityOf(5)).toBe('平') // 中籤
     expect(polarityOf(3)).toBe('凶') // 下籤
     expect(polarityOf(2)).toBe('凶') // 下籤（中籤）→ 取字首
+  })
+})
+
+describe('qian engine：逐步 API', () => {
+  it('throwBei 與 drawLot 各自吃對應的 rng', () => {
+    expect(throwBei(scripted(SHENG).rng)).toBe('聖筊')
+    expect(throwBei(scripted(XIAO).rng)).toBe('笑筊')
+    expect(throwBei(scripted(YIN).rng)).toBe('陰筊')
+    expect(drawLot(scripted([LOT_AT(37)]).rng)).toBe(37)
+  })
+
+  it('chartFromRitual 組盤並驗證聖筊', () => {
+    const chart = chartFromRitual(['陰筊', '聖筊'], [{ lot: 5, confirm: '笑筊' }, { lot: 9, confirm: '聖筊' }])
+    expect(chart.lot).toBe(9)
+    expect(() => chartFromRitual(['陰筊'], [{ lot: 9, confirm: '聖筊' }])).toThrow()
+    expect(() => chartFromRitual(['聖筊'], [{ lot: 9, confirm: '笑筊' }])).toThrow()
+    expect(() => chartFromRitual(['聖筊'], [])).toThrow()
   })
 })

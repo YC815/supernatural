@@ -17,7 +17,7 @@ export interface QianChart {
 const MAX_DRAWS = 50
 
 /** 兩片筊各自 rng < 0.5 為平面朝上。一平一凸聖筊、兩平笑筊、兩凸陰筊。 */
-function throwBei(rng: Rng): Bei {
+export function throwBei(rng: Rng): Bei {
   const flatCount = Number(rng() < 0.5) + Number(rng() < 0.5)
   return (['陰筊', '聖筊', '笑筊'] as const)[flatCount]
 }
@@ -25,7 +25,7 @@ function throwBei(rng: Rng): Bei {
 /** 籤詩等級字首 → 吉凶 */
 const GRADE_POLARITY: Record<string, Polarity> = { 上: '吉', 中: '平', 下: '凶' }
 
-function drawLot(rng: Rng): number {
+export function drawLot(rng: Rng): number {
   return Math.floor(rng() * 100) + 1
 }
 
@@ -50,6 +50,17 @@ function draw(rng: Rng): QianChart['draws'] {
   throw new Error(`重抽超過 ${MAX_DRAWS} 輪仍未得聖筊`)
 }
 
+/** 依儀式實際過程組盤；請示與定籤的最後一筊都必須是聖筊。 */
+export function chartFromRitual(askThrows: Bei[], draws: QianChart['draws']): QianChart {
+  if (askThrows.length === 0 || askThrows[askThrows.length - 1] !== '聖筊') {
+    throw new Error('請示的最後一擲必須是聖筊')
+  }
+  if (draws.length === 0 || draws[draws.length - 1].confirm !== '聖筊') {
+    throw new Error('定籤的最後一筊必須是聖筊')
+  }
+  return { ask: askThrows, draws, lot: draws[draws.length - 1].lot }
+}
+
 export const qian: Engine<QianInput, QianChart> = {
   id: 'qian',
   kind: 'divination',
@@ -63,7 +74,7 @@ export const qian: Engine<QianInput, QianChart> = {
   cast(_input: QianInput, ctx: CastContext): QianChart {
     const askThrows = ask(ctx.rng)
     const draws = draw(ctx.rng)
-    return { ask: askThrows, draws, lot: draws[draws.length - 1].lot }
+    return chartFromRitual(askThrows, draws)
   },
 
   annotate(chart: QianChart, focus: Focus): Fact[] {
