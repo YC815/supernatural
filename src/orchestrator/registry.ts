@@ -1,8 +1,11 @@
-/** Engine 註冊表。只匯入已實作的 engine，未實作的留註解標明擴充位置。 */
+/** Engine 註冊表：design.md 的 9 套術數、7+2 個 engine。 */
 
 import type { Engine, EngineId } from '@/core/types'
+import { bazi } from '@/engines/bazi'
+import { horary } from '@/engines/horary'
 import { iching } from '@/engines/iching'
 import { meihua } from '@/engines/meihua'
+import { natal } from '@/engines/natal'
 import { numerology } from '@/engines/numerology'
 import { qian } from '@/engines/qian'
 import { tarot } from '@/engines/tarot'
@@ -16,15 +19,15 @@ export const DIVINATION_ENGINES: Engine<unknown, unknown>[] = [
   asEngine(meihua),
   asEngine(tarot),
   asEngine(qian),
-  // TODO: 在此加入 horary（與 natal 共用占星 engine，需等西洋占星卜卦分支合併）
+  asEngine(horary),
 ]
 
 /** 看人 engine。 */
 export const NATAL_ENGINES: Engine<unknown, unknown>[] = [
+  asEngine(bazi),
   asEngine(ziwei),
+  asEngine(natal),
   asEngine(numerology),
-  // TODO: 在此加入 bazi（四柱命理，目前仍在別分支實作中）
-  // TODO: 在此加入 natal（西洋占星本命盤，目前仍在別分支實作中）
 ]
 
 const ALL_ENGINES = [...DIVINATION_ENGINES, ...NATAL_ENGINES]

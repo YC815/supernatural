@@ -1,4 +1,3 @@
-export const runtime = 'nodejs'
 
 import { castNatal } from '@/server'
 import { errorResponse, makeDeps } from '../../../shared'

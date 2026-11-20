@@ -1,4 +1,3 @@
-export const runtime = 'nodejs'
 
 import { createTextStreamResponse, toTextStream } from 'ai'
 import { followUpDivination } from '@/server'

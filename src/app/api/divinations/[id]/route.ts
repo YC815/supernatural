@@ -1,4 +1,3 @@
-export const runtime = 'nodejs'
 
 import { deleteDivinationService, getDivinationService } from '@/server'
 import type { DivinationDetailResponse } from '../../contracts'

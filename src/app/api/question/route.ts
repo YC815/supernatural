@@ -1,4 +1,3 @@
-export const runtime = 'nodejs'
 
 import { askQuestion } from '@/server'
 import { askQuestionRequestSchema, type AskQuestionResponse } from '../contracts'

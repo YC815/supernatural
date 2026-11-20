@@ -1,4 +1,3 @@
-export const runtime = 'nodejs'
 
 import { integrateDivination } from '@/server'
 import { errorResponse, makeDeps } from '../../../shared'

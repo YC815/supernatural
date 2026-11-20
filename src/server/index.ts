@@ -83,17 +83,15 @@ function assertEngine(engineId: string): EngineId {
 type Ritual = { input?: unknown; chart?: unknown }
 export type Rituals = Partial<Record<EngineId, Ritual>>
 
+/** 儀式 engine 沒帶 input 時的預設；不在表內的 engine（梅花、卜卦占星）用提問資料起盤。 */
+const DEFAULT_RITUAL_INPUT: Partial<Record<EngineId, unknown>> = {
+  iching: {},
+  tarot: { spread: 'celtic-cross' },
+  qian: {},
+}
+
 function buildDivinationInput(engineId: EngineId, question: QuestionInput, ritual?: Ritual): unknown {
-  const builders: Record<
-    'iching' | 'meihua' | 'tarot' | 'qian',
-    (q: QuestionInput, r?: Ritual) => unknown
-  > = {
-    iching: (_, r) => r?.input ?? {},
-    meihua: (q) => q,
-    tarot: (_, r) => r?.input ?? { spread: 'celtic-cross' },
-    qian: (_, r) => r?.input ?? {},
-  }
-  return builders[engineId as 'iching' | 'meihua' | 'tarot' | 'qian'](question, ritual)
+  return ritual?.input ?? DEFAULT_RITUAL_INPUT[engineId] ?? question
 }
 
 function buildDivinationJobs(question: QuestionInput, rituals: Rituals = {}): EngineJob[] {

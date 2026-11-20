@@ -134,7 +134,7 @@ describe('createDivinationSession', () => {
       seed: fixedSeed,
     })
     const engines = readings.map((r) => r.engine).sort()
-    expect(engines).toEqual(['iching', 'meihua', 'qian', 'tarot'])
+    expect(engines).toEqual(['horary', 'iching', 'meihua', 'qian', 'tarot'])
     expect(failures).toEqual([])
   })
 
@@ -249,7 +249,7 @@ describe('integrateDivination', () => {
       seed: fixedSeed,
     })
 
-    const divinationEngines = readings.filter((r) => ['iching', 'meihua', 'tarot', 'qian'].includes(r.engine))
+    const divinationEngines = readings.filter((r) => ['iching', 'meihua', 'tarot', 'qian', 'horary'].includes(r.engine))
     const modelOutputs = divinationEngines.map((r) => stage1([r.facts[0].id]))
     const model = mockJsonModel([...modelOutputs, stage2(divinationEngines[0].facts[0].id)])
 
@@ -339,7 +339,7 @@ describe('followUpDivination', () => {
       focus: { topic: '事業', timeframe: '今年' },
       seed: fixedSeed,
     })
-    const divinationEngines = readings.filter((r) => ['iching', 'meihua', 'tarot', 'qian'].includes(r.engine))
+    const divinationEngines = readings.filter((r) => ['iching', 'meihua', 'tarot', 'qian', 'horary'].includes(r.engine))
     const model = mockJsonModel([
       ...divinationEngines.map((r) => stage1([r.facts[0].id])),
       stage2(divinationEngines[0].facts[0].id),

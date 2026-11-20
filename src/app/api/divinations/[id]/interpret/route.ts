@@ -1,4 +1,3 @@
-export const runtime = 'nodejs'
 
 import { interpretDivination } from '@/server'
 import { interpretRequestSchema, type InterpretResponse } from '../../../contracts'
