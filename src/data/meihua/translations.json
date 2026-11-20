@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "translator": "llm",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-11-20",
+    "source": "src/data/meihua/tiyong.json（《梅花易數》卷二「體用總訣」體用五種關係斷語）",
+    "license": "譯文由 LLM 產生，未經人工校訂，非原典。原書為公有領域，來源授權見 tiyong.json 的 meta.license。",
+    "note": "entries 以體用關係為 key：meihua.tiyong.<關係>。engine 的 Fact id 為 meihua.tiyong.<scope>.<關係>，translateFact 會略去 scope 對應。動爻爻辭的 Fact id（meihua.hex.<卦名>.yao.<位>）沿用 iching 譯文，不在此重複。"
+  },
+  "entries": {
+    "meihua.tiyong.比和": "體用比和，那麼各種事情都順利如意。",
+    "meihua.tiyong.用生體": "用生體，有進益的喜事。",
+    "meihua.tiyong.體生用": "體生用，有耗損、損失的禍患。",
+    "meihua.tiyong.用剋體": "用剋體，各種事情都凶。",
+    "meihua.tiyong.體剋用": "體剋用，各種事情都吉。"
+  }
+}
