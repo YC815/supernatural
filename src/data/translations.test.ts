@@ -6,7 +6,7 @@ describe('translateFact 總入口', () => {
     'iching.hex.乾.judgment',
     'tarot.pos.covers.card.major-00-fool.upright',
     'qian.lot.1.poem',
-    'meihua.tiyong.比和',
+    'meihua.tiyong.primary.比和',
     'bazi.daymaster.甲',
     'ziwei.star.紫微',
     'natal.house.1',
