@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useEffect, useReducer, useRef } from 'react'
+import { useEffect, useLayoutEffect, useReducer, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { newSeed } from '@/core/rng'
 import { createDivination } from './api'
@@ -80,6 +80,12 @@ export function AskFlow() {
         dispatch({ type: 'failed', message: err instanceof Error ? err.message : '這次沒排成功，再試一次看看。' })
       })
   }, [state])
+
+  // Cache Components 會用 Activity 保留這頁；藏起來時若停在 done，回來會再跳一次結果頁。
+  useLayoutEffect(() => {
+    if (state.phase !== 'done') return
+    return () => dispatch({ type: 'hidden' })
+  }, [state.phase])
 
   // 成功後先讓人看到「好了」，減少動態時直接跳。
   useEffect(() => {

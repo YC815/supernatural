@@ -35,6 +35,8 @@ export type Action =
   | { type: 'cancel' }
   | { type: 'retry' }
   | { type: 'restart' }
+  /** 頁面被 Activity 藏起來（導到別頁） */
+  | { type: 'hidden' }
 
 export const initialState: State = {
   phase: 'form',
@@ -64,6 +66,14 @@ export function reducer(state: State, action: Action): State {
       return { ...state, phase: 'submitting', attempt: state.attempt + 1, error: null }
     case 'restart':
       return { ...state, phase: 'form', error: null }
+    case 'hidden':
+      // done 已經跳到結果頁；保留 attempt 讓送出 effect 的去重仍有效，保留牌陣與個人檔案偏好。
+      if (state.phase !== 'done') return state
+      return {
+        ...initialState,
+        attempt: state.attempt,
+        form: { ...initialState.form, spread: state.form.spread, profileId: state.form.profileId },
+      }
   }
 }
 

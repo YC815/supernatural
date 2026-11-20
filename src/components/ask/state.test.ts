@@ -79,3 +79,37 @@ describe('buildRequest', () => {
     expect(createDivinationRequestSchema.safeParse(req).success).toBe(true)
   })
 })
+
+// Cache Components 用 Activity 保留 /ask：離開時若還停在 done，回來時跳轉 effect 會再跑一次，把人推回結果頁。
+describe('離開頁面（hidden）', () => {
+  const done: State = {
+    ...initialState,
+    phase: 'done',
+    doneId: 'abc',
+    attempt: 3,
+    seed: 's',
+    form: { ...initialState.form, text: '問題', spread: 'celtic-cross', profileId: 'p1' },
+  }
+
+  it('done 離開後回到空白表單，不再帶 doneId', () => {
+    const next = reducer(done, { type: 'hidden' })
+    expect(next.phase).toBe('form')
+    expect(next.doneId).toBeNull()
+    expect(next.form.text).toBe('')
+  })
+
+  it('保留 attempt，避免下一次送出被當成重複而略過', () => {
+    expect(reducer(done, { type: 'hidden' }).attempt).toBe(3)
+  })
+
+  it('保留牌陣與個人檔案偏好', () => {
+    const next = reducer(done, { type: 'hidden' })
+    expect(next.form.spread).toBe('celtic-cross')
+    expect(next.form.profileId).toBe('p1')
+  })
+
+  it('其他階段離開時不動（保留草稿）', () => {
+    const draft: State = { ...initialState, form: { ...initialState.form, text: '草稿' } }
+    expect(reducer(draft, { type: 'hidden' })).toBe(draft)
+  })
+})
