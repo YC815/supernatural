@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useReducer, useRef } from 'react'
 import type { KeyboardEvent, RefObject } from 'react'
+import type { RitualProps } from '@/components/ritual'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { createRng } from '@/core/rng'
@@ -13,11 +14,6 @@ import { CardBack, CardFace, sideLabel } from './card-face'
 import { DECK_SIZE, init, isComplete, isFlipping, reducer, stepFree } from './state'
 import type { Pick, State } from './state'
 
-export interface RitualProps<C> {
-  /** 上層給的本次占卜 seed；seed 或 spread 改變時，上層要用 key 重掛元件 */
-  seed: string
-  onComplete(result: { chart: C; ritual: { clickTimes: number[] } }): void
-}
 
 const FLIP_MS = 800
 const FLIP_MS_REDUCED = 250

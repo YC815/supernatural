@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useReducer, useRef } from 'react'
+import type { RitualProps } from '@/components/ritual'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { createRng } from '@/core/rng'
@@ -11,11 +12,6 @@ import { BeiPair, LotStick, LotTube } from './props'
 import { initialState, progressOf, reducer, STAGES } from './state'
 import type { Phase, State } from './state'
 
-export interface RitualProps<C> {
-  /** 上層給的本次占卜 seed；seed 改變時，上層要用 key 重掛元件 */
-  seed: string
-  onComplete(result: { chart: C; ritual: { clickTimes: number[] } }): void
-}
 
 const BEI_MS = 900
 const SHAKE_MS = 1500
