@@ -33,6 +33,22 @@ describe('ask reducer', () => {
   })
 })
 
+describe('取消與成功', () => {
+  it('等待中取消會回到提問並保留文字，其他階段不受影響', () => {
+    const s = reducer(filled(), { type: 'begin', seed: 'a' })
+    const back = reducer(s, { type: 'cancel' })
+    expect(back.phase).toBe('form')
+    expect(back.form.text).toContain('今年換工作')
+    expect(reducer(back, { type: 'cancel' })).toBe(back)
+  })
+
+  it('成功後進入 done 並記下 id', () => {
+    const s = reducer(reducer(filled(), { type: 'begin', seed: 'a' }), { type: 'succeeded', id: 'x' })
+    expect(s.phase).toBe('done')
+    expect(s.doneId).toBe('x')
+  })
+})
+
 describe('buildRequest', () => {
   it('預設不帶類別與時間範圍，牌陣明確送三張，並通過 API schema', () => {
     const s = reducer(filled(), { type: 'begin', seed: 'seed-1' })

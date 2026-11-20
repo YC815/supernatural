@@ -1,10 +1,12 @@
 'use client'
 
 import type { ReactNode } from 'react'
+import { Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 import type { Cited, Stage2 } from '@/llm/schemas'
+import { CiteMarks } from './citations'
 import { engineName } from './engines'
 import { LlmNotice } from './llm-notice'
 import type { Slot } from './state'
@@ -13,11 +15,12 @@ function CitedList({ title, items, lead = false }: { title: string; items: Cited
   if (items.length === 0) return null
   return (
     <section className="flex flex-col gap-3">
-      <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
+      <h3 className="font-serif text-lg font-semibold">{title}</h3>
       <ul className="flex flex-col gap-4">
         {items.map((item, i) => (
-          <li key={i} className={cn(lead ? 'text-xl leading-9 font-medium' : 'leading-8')}>
+          <li key={i} className={cn(lead ? 'font-serif text-xl leading-9 font-medium sm:text-2xl sm:leading-10' : 'reading')}>
             {item.text}
+            <CiteMarks factIds={item.citations.flatMap((c) => c.factIds)} />
           </li>
         ))}
       </ul>
@@ -30,16 +33,19 @@ function Conflicts({ items }: { items: Stage2['conflicts'] }) {
   if (items.length === 0) return null
   return (
     <section className="flex flex-col gap-3">
-      <h3 className="text-sm font-medium text-muted-foreground">矛盾之處</h3>
-      <ul className="flex flex-col gap-5">
+      <h3 className="font-serif text-lg font-semibold">矛盾之處</h3>
+      <ul className="flex flex-col divide-y divide-border">
         {items.map((conflict, i) => (
-          <li key={i} className="flex flex-col gap-3 rounded-lg border border-border p-4">
-            <p className="leading-8 font-medium">{conflict.text}</p>
-            <div className="grid gap-3 sm:grid-cols-2">
+          <li key={i} className="flex flex-col gap-4 py-5 first:pt-0 last:pb-0">
+            <p className="reading font-medium">{conflict.text}</p>
+            <div className="grid divide-y divide-border sm:grid-flow-col sm:auto-cols-fr sm:divide-x sm:divide-y-0">
               {conflict.sides.map((side, j) => (
-                <div key={j} className="flex flex-col gap-2 rounded-md bg-muted/40 p-3">
-                  <p className="text-sm font-medium">{engineName(side.engine)}</p>
-                  <p className="text-sm leading-7">{side.position}</p>
+                <div key={j} className="flex flex-col gap-1 py-3 sm:px-5 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                  <p className="text-base font-medium">{engineName(side.engine)}</p>
+                  <p className="text-base leading-relaxed">
+                    {side.position}
+                    <CiteMarks factIds={side.factIds} />
+                  </p>
                 </div>
               ))}
             </div>
@@ -52,11 +58,8 @@ function Conflicts({ items }: { items: Stage2['conflicts'] }) {
 
 function Shell({ children }: { children: ReactNode }) {
   return (
-    <section
-      aria-labelledby="integration-heading"
-      className="flex flex-col gap-6 rounded-2xl border-2 border-primary/30 bg-card p-6 sm:p-8"
-    >
-      <h2 id="integration-heading" className="text-sm font-medium tracking-widest text-muted-foreground">
+    <section aria-labelledby="integration-heading" className="flex flex-col gap-6 border-t-2 border-primary/30 pt-8">
+      <h2 id="integration-heading" className="font-serif text-2xl font-semibold">
         總整合
       </h2>
       <div className="min-h-32">{children}</div>
@@ -73,15 +76,17 @@ function Waiting({ done, total }: { done: number; total: number }) {
         {Array.from({ length: total }, (_, i) => (
           <li
             key={i}
-            aria-current={i < done ? 'step' : undefined}
             className={cn(
-              'size-3 rounded-full border border-primary transition-colors',
-              i < done ? 'bg-primary' : 'bg-transparent',
+              'flex size-6 items-center justify-center rounded-full border border-primary transition-colors',
+              i < done ? 'bg-primary text-primary-foreground' : 'bg-transparent',
             )}
-          />
+          >
+            {i < done ? <Check aria-hidden className="size-4" /> : null}
+            <span className="sr-only">{i < done ? `第 ${i + 1} 套看完了` : i === done ? `第 ${i + 1} 套正在看` : `第 ${i + 1} 套還沒看`}</span>
+          </li>
         ))}
       </ol>
-      <p className="text-sm text-muted-foreground">{text}</p>
+      <p role="status" className="text-base text-muted-foreground">{text}</p>
       <Skeleton className="h-6 w-2/3" />
       <Skeleton className="h-4 w-full" />
       <Skeleton className="h-4 w-4/5" />
@@ -109,10 +114,10 @@ export function IntegrationView({
   if (slot.status === 'error') {
     return (
       <Shell>
-        <div role="alert" className="flex flex-col items-start gap-2 text-sm">
-          <p className="text-destructive">整合失敗：{slot.message}</p>
-          <Button type="button" variant="outline" className="h-10 min-h-10" onClick={onRetry}>
-            重新整合
+        <div role="alert" className="flex flex-col items-start gap-2">
+          <p className="text-base text-destructive">總整合沒做出來，各套的解讀還在，可以再試一次。</p>
+          <Button type="button" variant="outline" className="h-11 min-h-11" onClick={onRetry}>
+            再整合一次
           </Button>
         </div>
       </Shell>

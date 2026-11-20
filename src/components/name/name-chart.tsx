@@ -1,12 +1,13 @@
 import { Badge } from '@/components/ui/badge'
 import { GRID_LABEL, GRID_ORDER, type NameChart } from '@/engines/name'
 
+// 資料只有 level 字串（吉／凶等），沒有獨立吉凶欄位，故以文字判斷。
 const levelVariant = (level: string) => (level.includes('凶') ? 'destructive' : 'outline')
 
 function Characters({ chart }: { chart: NameChart }) {
   const chars = [...chart.surname, ...chart.given]
   return (
-    <div className="flex flex-wrap justify-center gap-6 rounded-lg border border-border py-8">
+    <div className="flex flex-wrap justify-center gap-6 py-4">
       {chars.map((c, i) => (
         <div key={`${c.char}${i}`} className="flex flex-col items-center gap-1">
           <span className="font-serif text-6xl leading-none">{c.char}</span>
@@ -27,7 +28,7 @@ export function NameChartView({ chart }: { chart: NameChart }) {
         <h3 id="name-wuge" className="text-sm font-medium">
           五格
         </h3>
-        <dl className="divide-y divide-border rounded-lg border border-border">
+        <dl className="divide-y divide-border rounded-md border border-border">
           {GRID_ORDER.map((k) => (
             <div key={k} className="grid grid-cols-[4rem_1fr_3rem] items-baseline gap-2 px-4 py-2">
               <dt className="text-sm text-muted-foreground">{GRID_LABEL[k]}</dt>

@@ -5,7 +5,7 @@ import type { Dispatch, RefObject } from 'react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { FieldGroup, describedBy, hintId } from './field'
+import { FieldGroup, describedBy } from './field'
 import { resolveDate } from './logic'
 import type { Calendar, FieldKey, FormFields } from './logic'
 import type { Action } from './state'
@@ -35,6 +35,7 @@ function Digits({
   invalid,
   describedById,
   disabled,
+  required,
   inputRef,
   onValue,
   onBlur,
@@ -48,6 +49,7 @@ function Digits({
   invalid: boolean
   describedById: string | undefined
   disabled?: boolean
+  required?: boolean
   inputRef?: RefObject<HTMLInputElement | null>
   onValue: (next: string, grew: boolean) => void
   onBlur: () => void
@@ -61,6 +63,7 @@ function Digits({
         autoComplete="off"
         aria-label={label}
         aria-invalid={invalid || undefined}
+        aria-required={required || undefined}
         aria-describedby={describedById}
         maxLength={maxLength}
         disabled={disabled}
@@ -112,6 +115,7 @@ export function DateField({ fields, dispatch, error }: FieldProps) {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <Digits
           id="profile-year"
+          required
           label="出生年"
           suffix="年"
           width="w-20"
@@ -127,6 +131,7 @@ export function DateField({ fields, dispatch, error }: FieldProps) {
         />
         <Digits
           id="profile-month"
+          required
           label="出生月"
           suffix="月"
           width="w-14"
@@ -143,6 +148,7 @@ export function DateField({ fields, dispatch, error }: FieldProps) {
         />
         <Digits
           id="profile-day"
+          required
           label="出生日"
           suffix="日"
           width="w-14"
@@ -179,7 +185,7 @@ export function DateField({ fields, dispatch, error }: FieldProps) {
   )
 }
 
-const UNKNOWN_NOTE = '時辰不詳的影響：八字只排年月日三柱、紫微斗數不排盤、占星不算宮位（上升星座也不排）。'
+const UNKNOWN_NOTE = '勾了時辰不詳的影響：八字只排年月日三柱、紫微斗數不排盤、占星不算宮位（上升星座也不排）。'
 
 export function TimeField({ fields, dispatch, error }: FieldProps) {
   const minuteRef = useRef<HTMLInputElement>(null)
@@ -194,12 +200,13 @@ export function TimeField({ fields, dispatch, error }: FieldProps) {
       name="time"
       legend="出生時間"
       required={!unknown}
-      hint={unknown ? UNKNOWN_NOTE : '24 小時制，填當時的鐘面時間；若當時有夏令時，照鐘面填就好，下方會自動扣回。'}
+      hint="24 小時制，填當時的鐘面時間；若當時有夏令時，照鐘面填就好，下方會自動扣回。"
       error={err}
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <Digits
           id="profile-hour"
+          required={!unknown}
           label="出生時（0–23）"
           suffix="時"
           width="w-14"
@@ -216,6 +223,7 @@ export function TimeField({ fields, dispatch, error }: FieldProps) {
         />
         <Digits
           id="profile-minute"
+          required={!unknown}
           label="出生分（0–59）"
           suffix="分"
           width="w-14"
@@ -229,14 +237,19 @@ export function TimeField({ fields, dispatch, error }: FieldProps) {
           onValue={(minute) => set({ minute })}
         />
       </div>
-      <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2.5 text-sm">
-        <Checkbox
-          checked={unknown}
-          aria-describedby={hintId('time')}
-          onCheckedChange={(timeUnknown) => set({ timeUnknown })}
-        />
-        時辰不詳
-      </label>
+      <div className="flex flex-col">
+        <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2.5 text-sm">
+          <Checkbox
+            checked={unknown}
+            aria-describedby="profile-time-unknown-note"
+            onCheckedChange={(timeUnknown) => set({ timeUnknown })}
+          />
+          時辰不詳
+        </label>
+        <p id="profile-time-unknown-note" className="text-sm text-muted-foreground">
+          {UNKNOWN_NOTE}
+        </p>
+      </div>
     </FieldGroup>
   )
 }

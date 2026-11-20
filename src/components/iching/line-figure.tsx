@@ -147,7 +147,7 @@ function TrigramLabel({ role, trigram }: { role: string; trigram: Trigram | null
   return (
     <div
       className={cn(
-        'flex h-[68px] w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border-2 border-border bg-card text-center transition-opacity',
+        'flex h-[68px] w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-md border-2 border-border bg-card text-center transition-opacity',
         !trigram && 'opacity-0',
       )}
     >

@@ -34,8 +34,7 @@ export function QuestionHeader({ detail }: { detail: DivinationDetailResponse })
   return (
     <header className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <p className="text-xs tracking-widest text-muted-foreground">問事</p>
-        <h1 className="text-2xl leading-snug font-semibold whitespace-pre-line">{question.text}</h1>
+        <h1 className="font-serif text-2xl leading-relaxed font-semibold whitespace-pre-line">{question.text}</h1>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         <Badge variant="outline">{question.topic}</Badge>

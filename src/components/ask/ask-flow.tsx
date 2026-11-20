@@ -7,29 +7,40 @@ import { newSeed } from '@/core/rng'
 import { createDivination } from './api'
 import { QuestionForm } from './question-form'
 import { buildRequest, initialState, reducer } from './state'
-import { Waiting } from './waiting'
+import { useReducedMotion, useWaitingText, Waiting } from './waiting'
+
+const DONE_MS = 500
 
 function SubmitError({
   message,
+  question,
   onRetry,
   onBack,
 }: {
   message: string
+  question: string
   onRetry: () => void
   onBack: () => void
 }) {
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => title.current?.focus(), [])
   return (
-    <div className="flex flex-col gap-4">
-      <div role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm">
-        <p className="font-medium">排盤沒成功</p>
-        <p className="mt-1 text-muted-foreground">{message}</p>
+    <div className="flex flex-col gap-5">
+      <div role="alert" className="flex flex-col gap-2">
+        <h1 ref={title} tabIndex={-1} className="text-2xl font-semibold outline-none">
+          排盤沒成功
+        </h1>
+        <p>{message}</p>
+        <p className="line-clamp-2 text-sm text-muted-foreground">你問：{question}</p>
       </div>
-      <Button type="button" className="h-11 min-h-11 text-base" onClick={onRetry}>
-        再試一次
-      </Button>
-      <Button type="button" variant="outline" className="h-11 min-h-11 text-base" onClick={onBack}>
-        回去改問題
-      </Button>
+      <div className="flex flex-col gap-3">
+        <Button type="button" className="h-12 text-base" onClick={onRetry}>
+          再試一次
+        </Button>
+        <Button type="button" variant="outline" className="h-12 text-base" onClick={onBack}>
+          回去改（問題會保留）
+        </Button>
+      </div>
     </div>
   )
 }
@@ -37,38 +48,82 @@ function SubmitError({
 export function AskFlow() {
   const router = useRouter()
   const [state, dispatch] = useReducer(reducer, initialState)
+  const reduced = useReducedMotion()
   const posted = useRef(0)
+  const controller = useRef<AbortController | null>(null)
+  const mounted = useRef(false)
+  const waitingText = useWaitingText(state.phase === 'submitting', state.attempt)
+
+  // 卸載時中止進行中的請求。StrictMode 會立刻重掛，所以延後一拍再判斷。
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+      setTimeout(() => {
+        if (!mounted.current) controller.current?.abort()
+      }, 0)
+    }
+  }, [])
 
   // 按開始就送出；attempt 擋掉 StrictMode 的重複觸發。
   useEffect(() => {
     if (state.phase !== 'submitting' || posted.current === state.attempt) return
     posted.current = state.attempt
-    createDivination(buildRequest(state))
-      .then((id) => router.push(`/divinations/${id}`))
-      .catch((err: unknown) =>
-        dispatch({ type: 'failed', message: err instanceof Error ? err.message : '未知錯誤' }),
-      )
-  }, [state, router])
+    const ctrl = new AbortController()
+    controller.current = ctrl
+    createDivination(buildRequest(state), ctrl.signal)
+      .then((id) => {
+        if (!ctrl.signal.aborted) dispatch({ type: 'succeeded', id })
+      })
+      .catch((err: unknown) => {
+        if (ctrl.signal.aborted) return
+        dispatch({ type: 'failed', message: err instanceof Error ? err.message : '這次沒排成功，再試一次看看。' })
+      })
+  }, [state])
+
+  // 成功後先讓人看到「好了」，減少動態時直接跳。
+  useEffect(() => {
+    if (state.phase !== 'done') return
+    const go = () => router.push(`/divinations/${state.doneId}`)
+    if (reduced) return go()
+    const timer = setTimeout(go, DONE_MS)
+    return () => clearTimeout(timer)
+  }, [state.phase, state.doneId, reduced, router])
+
+  const cancel = () => {
+    controller.current?.abort()
+    dispatch({ type: 'cancel' })
+  }
+
+  const live = state.phase === 'submitting' ? waitingText : state.phase === 'done' ? '好了' : ''
+  const stepKey = state.phase === 'done' ? 'submitting' : state.phase
+  const question = state.form.text.trim()
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-5 py-10 sm:py-16">
-      <div key={state.phase} className="step-enter">
+    <main id="main" className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-5 py-10 sm:py-16">
+      <p role="status" aria-live="polite" className="sr-only">
+        {live}
+      </p>
+      <div key={stepKey} className="step-enter">
         {state.phase === 'form' && (
-          <div className="flex flex-col gap-6">
-            <QuestionForm
-              form={state.form}
-              dispatch={dispatch}
-              onBegin={() => dispatch({ type: 'begin', seed: newSeed() })}
-            />
-            <p className="text-xs leading-6 text-muted-foreground">
-              易經、梅花、塔羅、籤詩、卜卦占星一起算，再整合成一個答案。
-            </p>
-          </div>
+          <QuestionForm
+            form={state.form}
+            dispatch={dispatch}
+            onBegin={() => dispatch({ type: 'begin', seed: newSeed() })}
+          />
         )}
-        {state.phase === 'submitting' && <Waiting message="在幫你排盤，等我一下" />}
+        {(state.phase === 'submitting' || state.phase === 'done') && (
+          <Waiting
+            question={question}
+            message={waitingText}
+            done={state.phase === 'done'}
+            onCancel={cancel}
+          />
+        )}
         {state.phase === 'error' && (
           <SubmitError
             message={state.error ?? ''}
+            question={question}
             onRetry={() => dispatch({ type: 'retry' })}
             onBack={() => dispatch({ type: 'restart' })}
           />

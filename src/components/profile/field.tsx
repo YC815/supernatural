@@ -10,14 +10,28 @@ export function describedBy(name: string, hasHint: boolean, error: string | null
   return ids.length ? ids.join(' ') : undefined
 }
 
-export function FieldError({ name, error }: { name: string; error: string | null }) {
+function FieldError({ name, error }: { name: string; error: string | null }) {
   if (!error) return null
+  return <p id={errorId(name)} className="text-sm text-destructive">{error}</p>
+}
+
+/** 錯誤出現前就要存在的 live region，錯誤才會被播報。 */
+function ErrorSlot({ name, error }: { name: string; error: string | null }) {
   return (
-    <p id={errorId(name)} className="text-sm text-destructive">
-      {error}
-    </p>
+    <div aria-live="polite" className="-mt-2 has-[p]:mt-0">
+      <FieldError name={name} error={error} />
+    </div>
   )
 }
+
+const REQUIRED_MARK = (
+  <>
+    <span aria-hidden className="text-muted-foreground">
+      *
+    </span>
+    <span className="sr-only">必填</span>
+  </>
+)
 
 export function FieldHint({ name, children }: { name: string; children: ReactNode }) {
   return (
@@ -33,6 +47,7 @@ export function Field({
   label,
   htmlFor,
   required,
+  optional,
   hint,
   error,
   children,
@@ -41,6 +56,8 @@ export function Field({
   label: string
   htmlFor: string
   required?: boolean
+  /** 明確標示「選填」；沒傳就什麼都不加。 */
+  optional?: boolean
   hint?: ReactNode
   error: string | null
   children: ReactNode
@@ -49,17 +66,12 @@ export function Field({
     <div className="flex flex-col gap-2">
       <Label htmlFor={htmlFor} className="text-sm font-medium">
         {label}
-        {required ? (
-          <span aria-hidden className="text-muted-foreground">
-            *
-          </span>
-        ) : (
-          <span className="text-xs font-normal text-muted-foreground">選填</span>
-        )}
+        {required && REQUIRED_MARK}
+        {optional && <span className="ml-1 text-xs font-normal text-muted-foreground">選填</span>}
       </Label>
       {children}
       {hint && <FieldHint name={name}>{hint}</FieldHint>}
-      <FieldError name={name} error={error} />
+      <ErrorSlot name={name} error={error} />
     </div>
   )
 }
@@ -81,18 +93,17 @@ export function FieldGroup({
   children: ReactNode
 }) {
   return (
-    <fieldset className="flex min-w-0 flex-col gap-2">
+    <fieldset
+      aria-describedby={describedBy(name, !!hint, error)}
+      className="flex min-w-0 flex-col gap-2"
+    >
       <legend className="mb-2 text-sm font-medium">
         {legend}
-        {required && (
-          <span aria-hidden className="text-muted-foreground">
-            *
-          </span>
-        )}
+        {required && REQUIRED_MARK}
       </legend>
       {children}
       {hint && <FieldHint name={name}>{hint}</FieldHint>}
-      <FieldError name={name} error={error} />
+      <ErrorSlot name={name} error={error} />
     </fieldset>
   )
 }

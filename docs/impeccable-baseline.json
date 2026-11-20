@@ -1,0 +1,614 @@
+{
+  "generated": "2026-11-20T13:33:25.460Z",
+  "targets": {
+    "src": [
+      {
+        "antipattern": "bounce-easing",
+        "name": "Bounce or elastic easing",
+        "description": "Bounce and elastic easing feel dated and tacky. Real objects decelerate smoothly — use exponential easing (ease-out-quart/quint/expo) instead.",
+        "severity": "advisory",
+        "category": "slop",
+        "file": "/Users/yushunchen/.z/pr/supernatural/src/app/globals.css",
+        "line": 190,
+        "snippet": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "advisory": true,
+        "importedBy": [
+          "layout.tsx"
+        ]
+      }
+    ],
+    "url_": [
+      {
+        "antipattern": "nested-cards",
+        "name": "Nested cards",
+        "description": "Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://localhost:3000/",
+        "line": 0,
+        "snippet": "Card inside card (and 3 more)",
+        "selector": "section.flex.flex-col:nth-of-type(7) > div.flex.flex-col:nth-of-type(1)"
+      },
+      {
+        "antipattern": "cream-palette",
+        "name": "Cream / beige palette",
+        "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://localhost:3000/",
+        "line": 0,
+        "snippet": "cream/beige page background rgb(253, 250, 244)",
+        "selector": "body"
+      }
+    ],
+    "url_ask": [
+      {
+        "antipattern": "cream-palette",
+        "name": "Cream / beige palette",
+        "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://localhost:3000/ask",
+        "line": 0,
+        "snippet": "cream/beige page background rgb(253, 250, 244)",
+        "selector": "body"
+      }
+    ],
+    "url_divinations_cfd568fe-e3c0-42f2-be26-d56b8d50846c": [
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "3.9:1 (need 4.5:1) — text #d02c2e on #f6dbd6 (and 1 more)",
+        "advisory": true,
+        "selector": "p.text-sm.text-muted-foreground > span.inline-flex.size-6"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "3.9:1 (need 4.5:1) — text #008140 on #d7e8d9",
+        "advisory": true,
+        "selector": "td.px-2.py-3:nth-of-type(1) > ul.flex.flex-col > li.flex.items-center:nth-of-type(1) > span.inline-flex.size-6"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "3.9:1 (need 4.5:1) — text #9a6500 on #eee4cf (and 1 more)",
+        "advisory": true,
+        "selector": "td.px-2.py-3:nth-of-type(1) > ul.flex.flex-col > li.flex.items-center:nth-of-type(3) > span.inline-flex.size-6"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "4.0:1 (need 4.5:1) — text #836d03 on #ebe5d0",
+        "advisory": true,
+        "selector": "td.px-2.py-3:nth-of-type(2) > ul.flex.flex-col > li.flex.items-center:nth-of-type(1) > span.inline-flex.size-6"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "4.4:1 (need 4.5:1) — text #006bad on #d7e5e9 (and 2 more)",
+        "advisory": true,
+        "selector": "td.px-2.py-3:nth-of-type(2) > ul.flex.flex-col > li.flex.items-center:nth-of-type(2) > span.inline-flex.size-6"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "3.8:1 (need 4.5:1) — text #836d03 on #e6dfc8",
+        "advisory": true,
+        "selector": "td.px-2.py-3:nth-of-type(3) > ul.flex.flex-col > li.flex.items-center > span.inline-flex.size-6"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "4.0:1 (need 4.5:1) — text #008140 on #d9eade (and 3 more)",
+        "advisory": true,
+        "selector": "li.flex.flex-col:nth-of-type(1) > span.inline-flex.size-8"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "4.0:1 (need 4.5:1) — text #d02c2e on #f8dedb (and 2 more)",
+        "advisory": true,
+        "selector": "li.flex.flex-col:nth-of-type(2) > span.inline-flex.size-8"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "4.0:1 (need 4.5:1) — text #9a6500 on #f0e6d5 (and 4 more)",
+        "advisory": true,
+        "selector": "li.flex.flex-col:nth-of-type(3) > span.inline-flex.size-8"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "4.1:1 (need 4.5:1) — text #836d03 on #ece7d5 (and 3 more)",
+        "advisory": true,
+        "selector": "li.flex.flex-col:nth-of-type(4) > span.inline-flex.size-8"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "4.48:1 (need 4.5:1) — text #006bad on #d9e7ee (and 2 more)",
+        "advisory": true,
+        "selector": "li.flex.flex-col:nth-of-type(5) > span.inline-flex.size-8"
+      },
+      {
+        "antipattern": "undersized-ui-text",
+        "name": "Undersized functional text",
+        "description": "Interactive and content-bearing UI text (links, buttons, nav items, labels, table cells, meta rows, timecodes) below 11px is a legibility failure, not a style choice. WCAG sets no absolute pixel floor, but functional text under 11px is a defensible quality bar: it fails on high-DPI and small viewports and it degrades tap and read targets. The 11px floor holds even inside a footer; only non-interactive legal smallprint gets the softer 10px floor. Being ON the DESIGN.md size ramp does not exempt a value here: adding 8px to the ramp launders the token but not the legibility problem, and that is exactly the escape hatch this rule closes. Exempts sup/sub, visually-hidden (sr-only) text, and code/terminal contexts. Decorative letterspaced micro-labels are still functional and stay in scope.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "10.4px functional text \"命宮\" (below 11px floor)",
+        "selector": "span.rounded-sm.bg-primary"
+      },
+      {
+        "antipattern": "undersized-ui-text",
+        "name": "Undersized functional text",
+        "description": "Interactive and content-bearing UI text (links, buttons, nav items, labels, table cells, meta rows, timecodes) below 11px is a legibility failure, not a style choice. WCAG sets no absolute pixel floor, but functional text under 11px is a defensible quality bar: it fails on high-DPI and small viewports and it degrades tap and read targets. The 11px floor holds even inside a footer; only non-interactive legal smallprint gets the softer 10px floor. Being ON the DESIGN.md size ramp does not exempt a value here: adding 8px to the ramp launders the token but not the legibility problem, and that is exactly the escape hatch this rule closes. Exempts sup/sub, visually-hidden (sr-only) text, and code/terminal contexts. Decorative letterspaced micro-labels are still functional and stay in scope.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "10.4px functional text \"身宮\" (below 11px floor)",
+        "selector": "span.rounded-sm.bg-foreground\\/80"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "4.2:1 (need 4.5:1) — text #c9222b on #f5dad6",
+        "advisory": true,
+        "selector": "section.flex.min-h-32:nth-of-type(10) > ul.flex.flex-wrap:nth-of-type(1) > li.flex.items-center > span.rounded-sm.px-0\\.5"
+      },
+      {
+        "antipattern": "undersized-ui-text",
+        "name": "Undersized functional text",
+        "description": "Interactive and content-bearing UI text (links, buttons, nav items, labels, table cells, meta rows, timecodes) below 11px is a legibility failure, not a style choice. WCAG sets no absolute pixel floor, but functional text under 11px is a defensible quality bar: it fails on high-DPI and small viewports and it degrades tap and read targets. The 11px floor holds even inside a footer; only non-interactive legal smallprint gets the softer 10px floor. Being ON the DESIGN.md size ramp does not exempt a value here: adding 8px to the ramp launders the token but not the legibility problem, and that is exactly the escape hatch this rule closes. Exempts sup/sub, visually-hidden (sr-only) text, and code/terminal contexts. Decorative letterspaced micro-labels are still functional and stay in scope.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "10.4px functional text \"化忌\" (below 11px floor)",
+        "selector": "section.flex.min-h-32:nth-of-type(10) > ul.flex.flex-wrap:nth-of-type(1) > li.flex.items-center > span.rounded-sm.px-0\\.5"
+      },
+      {
+        "antipattern": "undersized-ui-text",
+        "name": "Undersized functional text",
+        "description": "Interactive and content-bearing UI text (links, buttons, nav items, labels, table cells, meta rows, timecodes) below 11px is a legibility failure, not a style choice. WCAG sets no absolute pixel floor, but functional text under 11px is a defensible quality bar: it fails on high-DPI and small viewports and it degrades tap and read targets. The 11px floor holds even inside a footer; only non-interactive legal smallprint gets the softer 10px floor. Being ON the DESIGN.md size ramp does not exempt a value here: adding 8px to the ramp launders the token but not the legibility problem, and that is exactly the escape hatch this rule closes. Exempts sup/sub, visually-hidden (sr-only) text, and code/terminal contexts. Decorative letterspaced micro-labels are still functional and stay in scope.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "10.4px functional text \"化權\" (below 11px floor)",
+        "selector": "section.flex.min-h-32:nth-of-type(11) > ul.flex.flex-wrap:nth-of-type(1) > li.flex.items-center:nth-of-type(1) > span.rounded-sm.px-0\\.5"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "4.2:1 (need 4.5:1) — text #007b40 on #d7e7d9",
+        "advisory": true,
+        "selector": "section.flex.min-h-32:nth-of-type(12) > ul.flex.flex-wrap:nth-of-type(1) > li.flex.items-center:nth-of-type(1) > span.rounded-sm.px-0\\.5"
+      },
+      {
+        "antipattern": "undersized-ui-text",
+        "name": "Undersized functional text",
+        "description": "Interactive and content-bearing UI text (links, buttons, nav items, labels, table cells, meta rows, timecodes) below 11px is a legibility failure, not a style choice. WCAG sets no absolute pixel floor, but functional text under 11px is a defensible quality bar: it fails on high-DPI and small viewports and it degrades tap and read targets. The 11px floor holds even inside a footer; only non-interactive legal smallprint gets the softer 10px floor. Being ON the DESIGN.md size ramp does not exempt a value here: adding 8px to the ramp launders the token but not the legibility problem, and that is exactly the escape hatch this rule closes. Exempts sup/sub, visually-hidden (sr-only) text, and code/terminal contexts. Decorative letterspaced micro-labels are still functional and stay in scope.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "10.4px functional text \"化祿\" (below 11px floor)",
+        "selector": "section.flex.min-h-32:nth-of-type(12) > ul.flex.flex-wrap:nth-of-type(1) > li.flex.items-center:nth-of-type(1) > span.rounded-sm.px-0\\.5"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "4.4:1 (need 4.5:1) — text #8f5e00 on #ece3cf",
+        "advisory": true,
+        "selector": "li.flex.items-center:nth-of-type(2) > span.rounded-sm.px-0\\.5"
+      },
+      {
+        "antipattern": "undersized-ui-text",
+        "name": "Undersized functional text",
+        "description": "Interactive and content-bearing UI text (links, buttons, nav items, labels, table cells, meta rows, timecodes) below 11px is a legibility failure, not a style choice. WCAG sets no absolute pixel floor, but functional text under 11px is a defensible quality bar: it fails on high-DPI and small viewports and it degrades tap and read targets. The 11px floor holds even inside a footer; only non-interactive legal smallprint gets the softer 10px floor. Being ON the DESIGN.md size ramp does not exempt a value here: adding 8px to the ramp launders the token but not the legibility problem, and that is exactly the escape hatch this rule closes. Exempts sup/sub, visually-hidden (sr-only) text, and code/terminal contexts. Decorative letterspaced micro-labels are still functional and stay in scope.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "10.4px functional text \"化科\" (below 11px floor)",
+        "selector": "li.flex.items-center:nth-of-type(2) > span.rounded-sm.px-0\\.5"
+      },
+      {
+        "antipattern": "line-length",
+        "name": "Line length too long",
+        "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "~86 chars on 2 of 7 rendered lines (aim for <80)",
+        "selector": "#fact-jyotish\\.graha\\.Moon\\.sign\\.Libra > p.font-serif.text-lg"
+      },
+      {
+        "antipattern": "line-length",
+        "name": "Line length too long",
+        "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "~86 chars on 3 of 7 rendered lines (aim for <80)",
+        "selector": "#fact-jyotish\\.lagna\\.Gemini > p.font-serif.text-lg"
+      },
+      {
+        "antipattern": "line-length",
+        "name": "Line length too long",
+        "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "~87 chars on 3 of 5 rendered lines (aim for <80)",
+        "selector": "#fact-jyotish\\.graha\\.Jupiter\\.house\\.10 > p.font-serif.text-lg"
+      },
+      {
+        "antipattern": "nested-cards",
+        "name": "Nested cards",
+        "description": "Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "Card inside card",
+        "selector": "section.flex.min-h-32:nth-of-type(7)"
+      },
+      {
+        "antipattern": "nested-cards",
+        "name": "Nested cards",
+        "description": "Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "Card inside card (and 1 more)",
+        "selector": "div.flex.flex-col:nth-of-type(1) > div.flex.flex-wrap"
+      },
+      {
+        "antipattern": "cream-palette",
+        "name": "Cream / beige palette",
+        "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://localhost:3000/divinations/cfd568fe-e3c0-42f2-be26-d56b8d50846c",
+        "line": 0,
+        "snippet": "cream/beige page background rgb(253, 250, 244)",
+        "selector": "body"
+      }
+    ],
+    "url_history": [
+      {
+        "antipattern": "cream-palette",
+        "name": "Cream / beige palette",
+        "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://localhost:3000/history",
+        "line": 0,
+        "snippet": "cream/beige page background rgb(253, 250, 244)",
+        "selector": "body"
+      }
+    ],
+    "url_profiles": [
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles",
+        "line": 0,
+        "snippet": "4.2:1 (need 4.5:1) — text #d4212d on #f9e4e0",
+        "advisory": true,
+        "selector": "button.group\\/button.inline-flex"
+      },
+      {
+        "antipattern": "cream-palette",
+        "name": "Cream / beige palette",
+        "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://localhost:3000/profiles",
+        "line": 0,
+        "snippet": "cream/beige page background rgb(253, 250, 244)",
+        "selector": "body"
+      }
+    ],
+    "url_profiles_df6c7da0-6ef0-410d-9295-7d4c8587b820": [
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "4.2:1 (need 4.5:1) — text #717078 on #f1ece2 (and 3 more)",
+        "advisory": true,
+        "selector": "#base-ui-_r_1_"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "3.9:1 (need 4.5:1) — text #d02c2e on #f6dbd6 (and 1 more)",
+        "advisory": true,
+        "selector": "p.text-sm.text-muted-foreground > span.inline-flex.size-6"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "3.9:1 (need 4.5:1) — text #008140 on #d7e8d9",
+        "advisory": true,
+        "selector": "td.px-2.py-3:nth-of-type(1) > ul.flex.flex-col > li.flex.items-center:nth-of-type(1) > span.inline-flex.size-6"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "3.9:1 (need 4.5:1) — text #9a6500 on #eee4cf (and 1 more)",
+        "advisory": true,
+        "selector": "td.px-2.py-3:nth-of-type(1) > ul.flex.flex-col > li.flex.items-center:nth-of-type(3) > span.inline-flex.size-6"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "4.0:1 (need 4.5:1) — text #836d03 on #ebe5d0",
+        "advisory": true,
+        "selector": "td.px-2.py-3:nth-of-type(2) > ul.flex.flex-col > li.flex.items-center:nth-of-type(1) > span.inline-flex.size-6"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "4.4:1 (need 4.5:1) — text #006bad on #d7e5e9 (and 1 more)",
+        "advisory": true,
+        "selector": "td.px-2.py-3:nth-of-type(2) > ul.flex.flex-col > li.flex.items-center:nth-of-type(2) > span.inline-flex.size-6"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "3.8:1 (need 4.5:1) — text #836d03 on #e6dfc8",
+        "advisory": true,
+        "selector": "td.px-2.py-3:nth-of-type(3) > ul.flex.flex-col > li.flex.items-center > span.inline-flex.size-6"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "4.0:1 (need 4.5:1) — text #008140 on #d9eade (and 3 more)",
+        "advisory": true,
+        "selector": "li.flex.flex-col:nth-of-type(1) > span.inline-flex.size-8"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "4.0:1 (need 4.5:1) — text #d02c2e on #f8dedb (and 2 more)",
+        "advisory": true,
+        "selector": "li.flex.flex-col:nth-of-type(2) > span.inline-flex.size-8"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "4.0:1 (need 4.5:1) — text #9a6500 on #f0e6d5 (and 4 more)",
+        "advisory": true,
+        "selector": "li.flex.flex-col:nth-of-type(3) > span.inline-flex.size-8"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "4.1:1 (need 4.5:1) — text #836d03 on #ece7d5 (and 3 more)",
+        "advisory": true,
+        "selector": "li.flex.flex-col:nth-of-type(4) > span.inline-flex.size-8"
+      },
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "advisory",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "4.48:1 (need 4.5:1) — text #006bad on #d9e7ee (and 2 more)",
+        "advisory": true,
+        "selector": "li.flex.flex-col:nth-of-type(5) > span.inline-flex.size-8"
+      },
+      {
+        "antipattern": "edge-flush-cards",
+        "name": "Cards flush against the scroller edge",
+        "description": "Cards inside a horizontal scroller or tab panel sit flush against the container edge at rest while keeping a gutter on the other side, so their edges and rounded corners get cut off. Usually the panel is sized wider than its clip box. Keep a consistent inset on both sides.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "2 cards flush against the left edge of ol.flex.gap-2.overflow-x-auto.pb-2 at rest (0px gap, e.g. li.flex.w-24.shrink-0.flex-col.items-center.gap-1.5.rounded-lg.border.border-border.bg-card.px-2.py-3)",
+        "selector": "ol.flex.gap-2"
+      },
+      {
+        "antipattern": "cream-palette",
+        "name": "Cream / beige palette",
+        "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820",
+        "line": 0,
+        "snippet": "cream/beige page background rgb(253, 250, 244)",
+        "selector": "body"
+      }
+    ],
+    "url_profiles_df6c7da0-6ef0-410d-9295-7d4c8587b820_edit": [
+      {
+        "antipattern": "skipped-heading",
+        "name": "Skipped heading level",
+        "description": "Heading levels should not skip (e.g. h1 then h3 with no h2). Screen readers use heading hierarchy for navigation. Skipping levels breaks the document outline.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820/edit",
+        "line": 0,
+        "snippet": "<h1> \"編輯個人檔案\" followed by <h3> \"換算結果\" (missing h2)",
+        "selector": "body"
+      },
+      {
+        "antipattern": "cream-palette",
+        "name": "Cream / beige palette",
+        "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://localhost:3000/profiles/df6c7da0-6ef0-410d-9295-7d4c8587b820/edit",
+        "line": 0,
+        "snippet": "cream/beige page background rgb(253, 250, 244)",
+        "selector": "body"
+      }
+    ],
+    "url_profiles_new": [
+      {
+        "antipattern": "skipped-heading",
+        "name": "Skipped heading level",
+        "description": "Heading levels should not skip (e.g. h1 then h3 with no h2). Screen readers use heading hierarchy for navigation. Skipping levels breaks the document outline.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "http://localhost:3000/profiles/new",
+        "line": 0,
+        "snippet": "<h1> \"新增個人檔案\" followed by <h3> \"換算結果\" (missing h2)",
+        "selector": "body"
+      },
+      {
+        "antipattern": "cream-palette",
+        "name": "Cream / beige palette",
+        "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+        "severity": "warning",
+        "category": "slop",
+        "file": "http://localhost:3000/profiles/new",
+        "line": 0,
+        "snippet": "cream/beige page background rgb(253, 250, 244)",
+        "selector": "body"
+      }
+    ]
+  }
+}

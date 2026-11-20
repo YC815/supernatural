@@ -1,3 +1,4 @@
+import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
@@ -14,13 +15,17 @@ export function PageShell({
   children: ReactNode
 }) {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
+    <main id="main" className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
       <header className="flex flex-col gap-3">
-        <Link href={back.href} className="w-fit text-sm text-muted-foreground underline-offset-4 hover:underline">
-          ← {back.label}
+        <Link
+          href={back.href}
+          className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:underline"
+        >
+          <ChevronLeft aria-hidden className="size-4" />
+          {back.label}
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h1 className="min-w-0 text-2xl font-semibold break-words">{title}</h1>
+          <h1 id="page-title" tabIndex={-1} className="min-w-0 text-2xl font-semibold break-words outline-none">{title}</h1>
           {actions}
         </div>
       </header>

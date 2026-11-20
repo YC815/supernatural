@@ -1,8 +1,10 @@
 'use client'
 
+import { ChevronDown } from 'lucide-react'
 import { useReducer } from 'react'
 import type { FormEvent } from 'react'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Input } from '@/components/ui/input'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { CalendarSwitch, DateField, TimeField } from './date-time-fields'
@@ -43,6 +45,7 @@ export function ProfileForm({ initial, onSubmit, submitLabel = '儲存個人檔�
   const errors = validate(fields)
   const error = (key: FieldKey) => visibleError(fields, key, errors, submitted, !!state.touched[key])
   const genderErr = error('gender')
+  const errorCount = Object.values(errors).filter(Boolean).length
 
   async function submit(event: FormEvent) {
     event.preventDefault()
@@ -69,7 +72,7 @@ export function ProfileForm({ initial, onSubmit, submitLabel = '儲存個人檔�
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-8">
-      <Field name="name" label="姓名" htmlFor="profile-name" hint="只用來辨識這份檔案；之後的姓名學也會用到。" error={null}>
+      <Field name="name" label="怎麼稱呼你" htmlFor="profile-name" optional hint="只用來在清單裡認出這份檔案，暱稱也可以。" error={null}>
         <Input
           id="profile-name"
           autoComplete="off"
@@ -112,7 +115,6 @@ export function ProfileForm({ initial, onSubmit, submitLabel = '儲存個人檔�
               key={g.value}
               id={g.id}
               value={g.value}
-              aria-describedby={describedBy('gender', true, genderErr)}
               className="h-11 min-w-20 px-4 text-base"
             >
               {g.label}
@@ -121,27 +123,40 @@ export function ProfileForm({ initial, onSubmit, submitLabel = '儲存個人檔�
         </ToggleGroup>
       </FieldGroup>
 
-      <Field
-        name="fullName"
-        label="姓名（選填，算姓名學用）"
-        htmlFor="profile-fullname"
-        hint="填本名的一到兩字名、單姓或複姓皆可；不填就沒有姓名學。"
-        error={null}
-      >
-        <Input
-          id="profile-fullname"
-          autoComplete="off"
-          maxLength={10}
-          value={fields.fullName}
-          aria-describedby={describedBy('fullName', true, null)}
-          onChange={(e) => dispatch({ type: 'set', patch: { fullName: e.target.value } })}
-          className="h-11 text-base"
-        />
-      </Field>
+      <Collapsible defaultOpen={fields.fullName !== ''} className="flex flex-col gap-3">
+        <CollapsibleTrigger className={`group w-fit ${buttonVariants({ variant: 'ghost' })}`}>
+          姓名學（選填）
+          <ChevronDown aria-hidden className="size-4 transition-transform group-data-[panel-open]:rotate-180" />
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <Field
+            name="fullName"
+            label="戶籍全名"
+            htmlFor="profile-fullname"
+            hint="要算姓名學才填，請填戶籍上的全名"
+            error={null}
+          >
+            <Input
+              id="profile-fullname"
+              autoComplete="off"
+              maxLength={10}
+              value={fields.fullName}
+              aria-describedby={describedBy('fullName', true, null)}
+              onChange={(e) => dispatch({ type: 'set', patch: { fullName: e.target.value } })}
+              className="h-11 text-base"
+            />
+          </Field>
+        </CollapsibleContent>
+      </Collapsible>
 
       <NormalizePreview fields={fields} />
 
       <div className="flex flex-col gap-3">
+        {submitted && errorCount > 0 && (
+          <p role="alert" className="text-sm text-destructive">
+            有 {errorCount} 個欄位要修，已經幫你跳到第一個。
+          </p>
+        )}
         {submitError && (
           <p role="alert" className="text-sm text-destructive">
             {submitError}
@@ -150,8 +165,8 @@ export function ProfileForm({ initial, onSubmit, submitLabel = '儲存個人檔�
         <Button type="submit" disabled={submitting} className="h-11 min-h-11 text-base">
           {submitting ? '儲存中…' : submitLabel}
         </Button>
-        <p className="text-xs text-muted-foreground">
-          資料只存在這台機器上；產生解讀時才會送給你自己設定的 LLM 供應商。
+        <p className="text-sm text-muted-foreground">
+          資料只存在這台機器上；產生解讀時，才會送給你自己設定的 LLM 供應商。
         </p>
       </div>
     </form>

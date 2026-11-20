@@ -13,7 +13,7 @@ export function CardBack({ className }: { className?: string }) {
     <div
       aria-hidden
       className={cn(
-        'flex size-full items-center justify-center overflow-hidden rounded-lg bg-primary',
+        'flex size-full items-center justify-center overflow-hidden rounded-md bg-primary',
         className,
       )}
     >
@@ -178,8 +178,9 @@ export function CardFace({ cardId, reversed }: { cardId: string; reversed: boole
   const card = cardById(cardId)
   return (
     <div
+      role="img"
       aria-label={`${card.nameZh}（${sideLabel(reversed)}）`}
-      className={cn('relative size-full overflow-hidden rounded-lg', reversed && 'rotate-180')}
+      className={cn('relative size-full overflow-hidden rounded-md', reversed && 'rotate-180')}
     >
       <CardArtwork card={card} />
     </div>

@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Button } from '@/components/ui/button'
 import { CoinFace } from '@/components/iching/coin'
 import { BeiPair } from '@/components/qian/props'
 import { CardBack, CardFace } from '@/components/tarot/card-face'
@@ -18,11 +19,45 @@ function subscribeReduced(onChange: () => void) {
   return () => mq.removeEventListener('change', onChange)
 }
 
-const reducedNow = () => window.matchMedia(REDUCED_QUERY).matches
+export const reducedNow = () => window.matchMedia(REDUCED_QUERY).matches
 
-/** 每隔一段時間加一；減少動態時固定為 0，畫面不動。 */
+export function useReducedMotion(): boolean {
+  return useSyncExternalStore(subscribeReduced, reducedNow, () => true)
+}
+
+/** 依等待秒數分段的說明文字。 */
+const STAGES: { from: number; text: string }[] = [
+  { from: 0, text: '收到你的問題了' },
+  { from: 3, text: '起卦、抽牌中' },
+  { from: 8, text: '翻原典對照' },
+  { from: 15, text: '把各家說法合起來' },
+  { from: 40, text: '這次比較久，還在寫，快好了' },
+]
+
+export const stageText = (secs: number): string =>
+  STAGES.reduce((acc, s) => (secs >= s.from ? s.text : acc), STAGES[0].text)
+
+/**
+ * active 期間每秒更新，回傳目前階段文字。以 key 區分每次等待，
+ * 換 key 時秒數自動視為 0，不必在 effect 裡同步 setState。
+ */
+export function useWaitingText(active: boolean, key: number): string {
+  const [rec, setRec] = useState({ key: -1, secs: 0 })
+  useEffect(() => {
+    if (!active) return
+    const start = Date.now()
+    const timer = setInterval(
+      () => setRec({ key, secs: Math.floor((Date.now() - start) / 1000) }),
+      1000,
+    )
+    return () => clearInterval(timer)
+  }, [active, key])
+  return stageText(rec.key === key ? rec.secs : 0)
+}
+
+/** 每隔一段時間加一；減少動態時固定為 0，圖像靜止（文字仍照時間更新）。 */
 function useLoopTick(): number {
-  const reduced = useSyncExternalStore(subscribeReduced, reducedNow, () => true)
+  const reduced = useReducedMotion()
   const [tick, setTick] = useState(0)
   useEffect(() => {
     if (reduced) return
@@ -42,20 +77,43 @@ function FlipCard({ tick }: { tick: number }) {
   )
 }
 
-/** 排盤等待畫面：銅錢、塔羅牌、筊杯各自循環一個動作。 */
-export function Waiting({ message }: { message: string }) {
+/** 排盤等待畫面：回顯問題、顯示進度文字；銅錢、塔羅牌、筊杯各自循環一個動作。 */
+export function Waiting({
+  question,
+  message,
+  done,
+  onCancel,
+}: {
+  question: string
+  message: string
+  done: boolean
+  onCancel: () => void
+}) {
   const tick = useLoopTick()
   const moving = tick > 0
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => box.current?.focus(), [])
   return (
-    <div className="flex min-h-80 flex-col items-center justify-center gap-10 text-center">
+    <div
+      ref={box}
+      tabIndex={-1}
+      className="flex min-h-80 flex-col items-center justify-center gap-8 text-center outline-none"
+    >
       <div className="flex items-end justify-center gap-10" aria-hidden>
         <CoinFace key={`coin-${tick}`} value={tick % 2 === 0 ? 2 : 3} rolling={moving} index={0} />
         <FlipCard tick={tick} />
         <BeiPair key={`bei-${tick}`} value={BEI_CYCLE[tick % BEI_CYCLE.length]} rolling={moving} />
       </div>
-      <p role="status" aria-live="polite" className="font-medium">
-        {message}
-      </p>
+      <div className="flex max-w-full flex-col gap-2">
+        <h1 className="text-xl font-semibold">{done ? '好了' : '在幫你排盤'}</h1>
+        <p className="text-base">{done ? '帶你去看結果' : message}</p>
+        <p className="truncate text-sm text-muted-foreground">你問：{question}</p>
+      </div>
+      {!done && (
+        <Button type="button" variant="outline" onClick={onCancel}>
+          取消
+        </Button>
+      )}
     </div>
   )
 }

@@ -20,11 +20,11 @@ export function NormalizePreview({ fields }: { fields: FormFields }) {
   return (
     <section
       aria-labelledby="profile-preview-title"
-      className="flex flex-col gap-3 rounded-lg border border-border bg-muted/40 p-4"
+      className="flex flex-col gap-4 border-t border-border pt-6"
     >
-      <h3 id="profile-preview-title" className="text-sm font-medium">
+      <h2 id="profile-preview-title" className="text-lg font-semibold">
         換算結果
-      </h3>
+      </h2>
       <div aria-live="polite" className="flex flex-col gap-3">
         {!raw && (
           <p className="text-sm text-muted-foreground">填好日期、時間與出生地後，這裡會顯示排盤實際採用的時間。</p>

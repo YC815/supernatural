@@ -23,7 +23,7 @@ function Message({ message }: { message: ChatMessage }) {
       <span className="text-xs text-muted-foreground">{ROLE_LABEL[message.role]}</span>
       <p
         className={cn(
-          'max-w-[92%] rounded-lg px-3 py-2 text-sm leading-7 whitespace-pre-wrap',
+          'max-w-[92%] rounded-lg px-3 py-2 text-base leading-relaxed whitespace-pre-wrap',
           mine ? 'bg-primary text-primary-foreground' : 'bg-muted',
         )}
       >
@@ -35,7 +35,7 @@ function Message({ message }: { message: ChatMessage }) {
 
 function errorText(err: unknown): string {
   if (err instanceof ApiError && err.status === LLM_UNAVAILABLE) {
-    return '還沒設定 LLM，沒辦法追問。請見 README「設定 LLM」。'
+    return '這次沒辦法追問，盤面和原典都還在。'
   }
   return err instanceof Error ? err.message : '追問失敗'
 }
@@ -91,15 +91,15 @@ export function FollowupChat({
   }
 
   return (
-    <section aria-labelledby="followup-heading" className="flex flex-col gap-4 rounded-xl border border-border bg-muted/30 p-5">
-      <h2 id="followup-heading" className="text-xl font-semibold">
+    <section id="followup" aria-labelledby="followup-heading" className="flex scroll-mt-6 flex-col gap-4 border-t border-border pt-8">
+      <h2 id="followup-heading" tabIndex={-1} className="font-serif text-xl font-semibold outline-none">
         追問
       </h2>
       <ul
         role="log"
         aria-busy={busy}
         aria-label="追問對話"
-        className="flex max-h-[28rem] min-h-24 flex-col gap-4 overflow-y-auto"
+        className="flex min-h-24 flex-col gap-4 sm:max-h-[28rem] sm:overflow-y-auto"
       >
         {messages.length === 0 && (
           <li className="text-sm text-muted-foreground">
@@ -118,6 +118,7 @@ export function FollowupChat({
       {!enabled && <p className="text-sm text-muted-foreground">{disabledReason}</p>}
       <form onSubmit={onSubmit} className="flex flex-col gap-2">
         <Textarea
+          id="followup-input"
           rows={3}
           value={draft}
           disabled={!enabled}

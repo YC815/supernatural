@@ -26,12 +26,11 @@ function HexColumn({
   return (
     <figure className="flex flex-col items-center gap-2 text-center">
       <figcaption className="flex flex-col items-center gap-1">
-        <span className="text-xs tracking-widest text-muted-foreground">{title}</span>
         <span className="text-4xl leading-none text-primary" aria-hidden>
           {h.symbol}
         </span>
         <span className="text-lg font-medium">{h.name}</span>
-        <span className="text-xs text-muted-foreground">第 {h.number} 卦</span>
+        <span className="text-xs text-muted-foreground">{title} · 第 {h.number} 卦</span>
       </figcaption>
       <HexagramFigure lines={linesOf(hex, moving)} />
       <span className="min-h-5 text-xs text-muted-foreground">{note}</span>

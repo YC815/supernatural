@@ -16,6 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import type { Cited, NatalIntegration } from '@/llm/schemas'
 import { cn } from '@/lib/utils'
 import { useIntegration, type IntegrationState } from './use-integration'
+import { EmptyState } from './empty-state'
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -54,17 +55,19 @@ function Portrait({ data }: { data: NatalIntegration }) {
       )}
       {data.conflicts.length > 0 && (
         <Block title="說法不一樣的地方">
-          {data.conflicts.map((c, i) => (
-            <div key={i} className="flex flex-col gap-3 rounded-lg border border-border p-4">
-              <p className="leading-8 font-medium">{c.text}</p>
-              {c.sides.map((side, j) => (
-                <p key={j} className="text-sm leading-7">
-                  <span className="font-medium">{engineName(side.engine)}：</span>
-                  {side.position}
-                </p>
-              ))}
-            </div>
-          ))}
+          <div className="flex flex-col divide-y divide-border">
+            {data.conflicts.map((c, i) => (
+              <div key={i} className="flex flex-col gap-3 py-4 pl-4">
+                <p className="leading-8 font-medium">{c.text}</p>
+                {c.sides.map((side, j) => (
+                  <p key={j} className="text-sm leading-7">
+                    <span className="font-medium">{engineName(side.engine)}：</span>
+                    {side.position}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </div>
         </Block>
       )}
       {data.advice.length > 0 && (
@@ -89,16 +92,16 @@ function IntegrationPanel({ state }: { state: IntegrationState & { retry(): void
     case 'error':
       return (
         <div role="alert" className="flex flex-col items-start gap-2 text-sm">
-          <p className="text-destructive">整合失敗：{state.message}</p>
+          <p className="text-destructive">這次沒整理成功，再試一次？</p>
           <Button type="button" variant="outline" onClick={state.retry}>
-            重新整合
+            再試一次
           </Button>
         </div>
       )
     default: {
       const text =
         state.status === 'waiting' && state.done < state.total
-          ? `${state.done} / ${state.total} 張命盤看完了，全部看完就合起來講`
+          ? `還在看你的命盤，快好了（${state.done}/${state.total}）`
           : '都看完了，正在合起來講你是怎樣的人…'
       return (
         <div className="flex flex-col gap-3" aria-busy="true">
@@ -116,7 +119,7 @@ function IntegrationPanel({ state }: { state: IntegrationState & { retry(): void
 
 function EngineSummary({ engine, state, profileId }: { engine: string; state: InterpretState; profileId: string }) {
   return (
-    <section className="flex flex-col gap-3 rounded-xl border border-border p-4">
+    <div className="flex flex-col gap-2 py-4">
       <h3 className="text-base font-semibold">{engineName(engine)}</h3>
       {state.status === 'ready' && (
         <>
@@ -132,14 +135,14 @@ function EngineSummary({ engine, state, profileId }: { engine: string; state: In
       )}
       {state.status === 'loading' && <Skeleton className="h-5 w-3/4" />}
       {state.status === 'error' && <p className="text-sm text-destructive">{state.message}</p>}
-      {state.status === 'unconfigured' && <p className="text-sm text-muted-foreground">還沒設定 LLM，只有排盤。</p>}
+      {state.status === 'unconfigured' && <p className="text-sm text-muted-foreground">還沒設定好，只有排盤。</p>}
       <Link
         href={`/profiles/${profileId}`}
         className="w-fit text-sm text-muted-foreground underline-offset-4 hover:underline"
       >
         看完整命盤 →
       </Link>
-    </section>
+    </div>
   )
 }
 
@@ -149,26 +152,28 @@ function Me({ profile }: { profile: ProfileResponse }) {
 
   return (
     <div className="flex flex-col gap-10">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold">{profile.name}，這是你</h1>
-        <p className="text-sm text-muted-foreground tabular-nums">
-          {birthMoment(profile)}・{birthPlace(profile)}
-        </p>
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-2xl font-semibold">{profile.name}，這是你</h1>
+          <p className="text-sm text-muted-foreground tabular-nums">
+            {birthMoment(profile)}・{birthPlace(profile)}
+          </p>
+        </div>
+        <Link href="/ask" className={buttonVariants({ className: 'h-11 min-h-11' })}>
+          問一件事
+        </Link>
       </header>
 
-      {natal.status === 'loading' && <ListSkeleton rows={3} label="排盤中" />}
+      {natal.status === 'loading' && <ListSkeleton rows={3} label="正在排你的命盤" />}
       {natal.status === 'error' && <LoadError error={natal.error} onRetry={reload} title="載入命盤失敗" />}
       {natal.status === 'ready' && (
         <>
-          <section
-            aria-label="整體解析"
-            className="flex flex-col gap-6 rounded-2xl border-2 border-primary/30 bg-card p-6 sm:p-8"
-          >
+          <section aria-label="整體解析" className="flex flex-col gap-6">
             <IntegrationPanel state={integration} />
           </section>
 
           <Block title="每一套命盤各自怎麼說">
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col divide-y divide-border">
               {natal.data.readings.map(({ reading }) => (
                 <EngineSummary
                   key={reading.engine}
@@ -178,25 +183,21 @@ function Me({ profile }: { profile: ProfileResponse }) {
                 />
               ))}
               {natal.data.failures.map((f) => (
-                <section key={f.engine} className="flex flex-col gap-2 rounded-xl border border-dashed border-border p-4">
+                <div key={f.engine} className="flex flex-col gap-2 py-4">
                   <h3 className="text-base font-semibold">{engineName(f.engine)}</h3>
-                  <p className="text-sm text-muted-foreground">這套沒排出來：{f.error}</p>
+                  <p className="text-sm text-muted-foreground">這套這次沒排出來：{f.error}</p>
                   <Link
                     href={`/profiles/${profile.id}/edit`}
                     className="w-fit text-sm text-muted-foreground underline-offset-4 hover:underline"
                   >
                     補資料 →
                   </Link>
-                </section>
+                </div>
               ))}
             </div>
           </Block>
         </>
       )}
-
-      <Link href="/ask" className={buttonVariants({ className: 'h-12 min-h-12 text-base' })}>
-        想問一件具體的事？去問事
-      </Link>
     </div>
   )
 }
@@ -204,7 +205,8 @@ function Me({ profile }: { profile: ProfileResponse }) {
 function Picker({ profiles, onPick }: { profiles: ProfileListResponse; onPick(id: string): void }) {
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">要看誰？</h1>
+      <h1 className="text-2xl font-semibold">要看誰的命盤？</h1>
+      <p className="text-muted-foreground">選一位，看這個人的整體解析。</p>
       <div className="flex flex-col gap-2">
         {profiles.map((p) => (
           <Button key={p.id} variant="outline" className="h-12 justify-start text-base" onClick={() => onPick(p.id)}>
@@ -212,20 +214,6 @@ function Picker({ profiles, onPick }: { profiles: ProfileListResponse; onPick(id
           </Button>
         ))}
       </div>
-    </div>
-  )
-}
-
-function Empty() {
-  return (
-    <div className="flex flex-col items-start gap-4">
-      <h1 className="text-2xl font-semibold">先認識你</h1>
-      <p className="leading-8 text-muted-foreground">
-        填一次出生資料，八字、紫微、占星、生命靈數（有填姓名再加姓名學）會一起排好，合成一份講你是怎樣的人的解析。
-      </p>
-      <Link href="/profiles/new" className={buttonVariants({ className: 'h-12 min-h-12 text-base' })}>
-        填出生資料
-      </Link>
       <Link href="/ask" className="text-sm text-muted-foreground underline-offset-4 hover:underline">
         或直接問一件事 →
       </Link>
@@ -249,10 +237,22 @@ export function MeView() {
   const profile = profiles.find((p) => p.id === picked)
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10 sm:py-14">
+    <main id="main" className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10 sm:py-14">
       {state.status === 'loading' && <ListSkeleton rows={3} label="載入中" />}
       {state.status === 'error' && <LoadError error={state.error} onRetry={reload} />}
-      {state.status === 'ready' && profiles.length === 0 && <Empty />}
+      {state.status === 'ready' && profiles.length === 0 && (
+        <EmptyState
+          heading={<h1 className="text-2xl font-semibold">先認識你</h1>}
+          description="填一次出生資料，就能看到一份講你是怎樣的人的解析；不填也能直接問事。"
+        >
+          <Link href="/ask" className={buttonVariants({ variant: 'outline', className: 'h-12 min-h-12 text-base' })}>
+            問一件事
+          </Link>
+          <Link href="/profiles/new" className={buttonVariants({ className: 'h-12 min-h-12 text-base' })}>
+            建立我的命盤
+          </Link>
+        </EmptyState>
+      )}
       {state.status === 'ready' && profiles.length > 0 && picked === '' && <Picker profiles={profiles} onPick={pick} />}
       {profile && <Me key={profile.id} profile={profile} />}
       {profile && profiles.length > 1 && (
@@ -261,7 +261,7 @@ export function MeView() {
           {profiles
             .filter((p) => p.id !== profile.id)
             .map((p) => (
-              <Button key={p.id} variant="outline" size="sm" onClick={() => pick(p.id)}>
+              <Button key={p.id} variant="outline" onClick={() => pick(p.id)}>
                 {p.name}
               </Button>
             ))}

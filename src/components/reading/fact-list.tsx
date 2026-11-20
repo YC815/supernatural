@@ -16,8 +16,9 @@ export function FactList({ facts, highlight }: { facts: Fact[]; highlight?: stri
           <li
             key={fact.id}
             id={factDomId(fact.id)}
+            tabIndex={-1}
             className={cn(
-              'flex scroll-mt-24 flex-col gap-2 rounded-md transition-colors',
+              'flex scroll-mt-24 flex-col gap-2 rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-primary',
               highlight === fact.id && 'bg-primary/10 outline-2 outline-offset-8 outline-primary/40',
             )}
           >
@@ -25,12 +26,12 @@ export function FactList({ facts, highlight }: { facts: Fact[]; highlight?: stri
               <span>{fact.source}</span>
               {fact.polarity && <Badge variant="outline">{fact.polarity}</Badge>}
             </div>
-            <p className="font-serif text-lg leading-8 tracking-wide whitespace-pre-line text-foreground/90">
+            <p className="font-serif max-w-prose text-lg leading-8 tracking-wide whitespace-pre-line text-foreground/90">
               {fact.statement}
             </p>
             {translation && (
-              <p className="text-sm leading-7 whitespace-pre-line text-muted-foreground">
-                <span className="mr-2 text-xs">白話（LLM 譯）</span>
+              <p className="max-w-prose text-sm leading-7 whitespace-pre-line text-muted-foreground">
+                <span className="mr-2 text-xs">白話譯文</span>
                 {translation}
               </p>
             )}

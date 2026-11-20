@@ -3,10 +3,10 @@ import type { Mutagen, ZiweiChart, ZiweiPalace, ZiweiStar } from '@/engines/ziwe
 import { cellStyle } from './layout'
 
 const MUTAGEN_CLASS: Record<Mutagen, string> = {
-  祿: 'bg-good/15 text-good',
-  權: 'bg-water/15 text-water',
-  科: 'bg-neutral/15 text-neutral',
-  忌: 'bg-bad/15 text-bad',
+  祿: 'bg-good/10 text-good',
+  權: 'bg-water/10 text-water',
+  科: 'bg-neutral/10 text-neutral',
+  忌: 'bg-bad/10 text-bad',
 }
 
 function Star({ star, major }: { star: ZiweiStar; major: boolean }) {
@@ -15,10 +15,10 @@ function Star({ star, major }: { star: ZiweiStar; major: boolean }) {
       <span className={major ? 'font-serif text-sm font-semibold sm:text-base' : 'text-xs text-muted-foreground'}>
         {star.name}
       </span>
-      {star.brightness && <span className="text-[0.65rem] text-muted-foreground">{star.brightness}</span>}
+      {star.brightness && <span className="text-xs text-muted-foreground">{star.brightness}</span>}
       {star.mutagen && (
         <span
-          className={cn('rounded-sm px-0.5 text-[0.65rem] leading-4 font-medium', MUTAGEN_CLASS[star.mutagen])}
+          className={cn('rounded-sm px-0.5 text-xs leading-4 font-medium', MUTAGEN_CLASS[star.mutagen])}
           aria-label={`化${star.mutagen}`}
         >
           化{star.mutagen}
@@ -54,9 +54,9 @@ function PalaceCell({ palace, isSoul }: { palace: ZiweiPalace; isSoul: boolean }
         </span>
         <span className="flex flex-col items-end">
           <span className="flex gap-1">
-            {isSoul && <span className="rounded-sm bg-primary px-1 text-[0.65rem] text-primary-foreground">命宮</span>}
+            {isSoul && <span className="rounded-sm bg-primary px-1 text-xs text-primary-foreground">命宮</span>}
             {palace.isBody && (
-              <span className="rounded-sm bg-foreground/80 px-1 text-[0.65rem] text-background">身宮</span>
+              <span className="rounded-sm bg-foreground/80 px-1 text-xs text-background">身宮</span>
             )}
           </span>
           <span className="font-medium">{palace.name}</span>
@@ -104,13 +104,36 @@ function Center({ chart }: { chart: ZiweiChart }) {
 
 /** 寬度不足時盤面在容器內橫向捲動，頁面本身不會被撐寬。 */
 export function ZiweiChartView({ chart }: { chart: ZiweiChart }) {
+  const soulPalace = chart.palaces.find((p) => p.branch === chart.soulBranch)
+  const summary = `紫微斗數命盤：命宮在${chart.soulBranch}，主星${
+    soulPalace && soulPalace.majorStars.length > 0
+      ? soulPalace.majorStars.map((s) => s.name).join('、')
+      : '無主星'
+  }。`
+  const ordered = [...chart.palaces].sort((a, b) => {
+    if (a.branch === chart.soulBranch) return -1
+    if (b.branch === chart.soulBranch) return 1
+    return 0
+  })
+
   return (
-    <div className="max-w-full overflow-x-auto" tabIndex={0} role="group" aria-label="紫微斗數命盤（可橫向捲動）">
-      <div className="grid min-w-[40rem] grid-cols-4 grid-rows-4">
-        {chart.palaces.map((p) => (
+    <div className="max-w-full" role="group" aria-label="紫微斗數命盤">
+      <p className="sr-only">{summary}</p>
+      {/* 手機：十二宮清單，命宮排第一 */}
+      <div className="flex flex-col gap-2 sm:hidden">
+        <Center chart={chart} />
+        {ordered.map((p) => (
           <PalaceCell key={p.branch} palace={p} isSoul={p.branch === chart.soulBranch} />
         ))}
-        <Center chart={chart} />
+      </div>
+      {/* 平板以上：4×4 盤 */}
+      <div className="hidden overflow-x-auto sm:block" tabIndex={0} aria-label="紫微斗數命盤（可橫向捲動）">
+        <div className="grid min-w-[40rem] grid-cols-4 grid-rows-4">
+          {chart.palaces.map((p) => (
+            <PalaceCell key={p.branch} palace={p} isSoul={p.branch === chart.soulBranch} />
+          ))}
+          <Center chart={chart} />
+        </div>
       </div>
     </div>
   )

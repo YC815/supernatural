@@ -11,8 +11,8 @@ export function QianChartView({ chart }: { chart: QianChart }) {
   const redraws = chart.draws.length - 1
   return (
       <section className="fade-seq flex flex-col items-center gap-3 text-center" style={delay(0)}>
-        <span className="text-xs tracking-widest text-muted-foreground">觀音一百籤</span>
         <h3 className="text-4xl font-semibold">第 {chart.lot} 籤</h3>
+        <span className="text-xs text-muted-foreground">觀音一百籤</span>
         {lot?.grade && <Badge variant="outline">{lot.grade}</Badge>}
         {lot?.story && <p className="text-sm text-muted-foreground">{lot.story}</p>}
         <p className="text-sm text-muted-foreground">

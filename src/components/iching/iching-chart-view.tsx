@@ -19,12 +19,13 @@ function captionOf(hexagram: Hexagram, lines: LineSpec[]): string {
 function HexagramTitle({ title, hexagram, lines }: { title: string; hexagram: Hexagram; lines: LineSpec[] }) {
   return (
     <div className="flex flex-col items-center gap-1 text-center">
-      <span className="text-xs tracking-widest text-muted-foreground">{title}</span>
       <span className="text-5xl leading-none text-primary" aria-hidden>
         {hexagram.symbol}
       </span>
       <h3 className="text-xl font-medium">{hexagram.name}</h3>
-      <span className="text-xs text-muted-foreground">第 {hexagram.number} 卦</span>
+      <span className="text-xs text-muted-foreground">
+        {title} · 第 {hexagram.number} 卦
+      </span>
       <span className="text-sm">{captionOf(hexagram, lines)}</span>
     </div>
   )

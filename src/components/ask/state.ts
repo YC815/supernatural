@@ -14,7 +14,7 @@ export interface FormState {
   profileId: string
 }
 
-export type Phase = 'form' | 'submitting' | 'error'
+export type Phase = 'form' | 'submitting' | 'done' | 'error'
 
 export interface State {
   phase: Phase
@@ -23,12 +23,16 @@ export interface State {
   /** 每次送出遞增，讓 effect 不會重複送 */
   attempt: number
   error: string | null
+  /** 成功後的紀錄 id，done 階段用 */
+  doneId: string | null
 }
 
 export type Action =
   | { type: 'form'; patch: Partial<FormState> }
   | { type: 'begin'; seed: string }
+  | { type: 'succeeded'; id: string }
   | { type: 'failed'; message: string }
+  | { type: 'cancel' }
   | { type: 'retry' }
   | { type: 'restart' }
 
@@ -38,6 +42,7 @@ export const initialState: State = {
   seed: '',
   attempt: 0,
   error: null,
+  doneId: null,
 }
 
 export const canBegin = (form: FormState): boolean => form.text.trim().length > 0
@@ -49,6 +54,10 @@ export function reducer(state: State, action: Action): State {
     case 'begin':
       if (!canBegin(state.form)) return state
       return { ...state, phase: 'submitting', seed: action.seed, attempt: state.attempt + 1, error: null }
+    case 'succeeded':
+      return { ...state, phase: 'done', doneId: action.id }
+    case 'cancel':
+      return state.phase === 'submitting' ? { ...state, phase: 'form' } : state
     case 'failed':
       return { ...state, phase: 'error', error: action.message }
     case 'retry':

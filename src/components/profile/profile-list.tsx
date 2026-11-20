@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ProfileResponse } from '@/app/api/contracts'
 import {
   AlertDialog,
@@ -37,6 +37,7 @@ function ProfileItem({ profile, onDelete }: { profile: ProfileResponse; onDelete
   return (
     <li className="flex flex-col gap-3 rounded-lg border border-border p-4 sm:flex-row sm:items-center sm:justify-between">
       <Link
+        id={`profile-link-${profile.id}`}
         href={`/profiles/${profile.id}`}
         className="flex min-w-0 flex-1 flex-col gap-1 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
@@ -46,14 +47,11 @@ function ProfileItem({ profile, onDelete }: { profile: ProfileResponse; onDelete
         </span>
         <span className="text-xs text-muted-foreground">{birthPlace(profile)}</span>
       </Link>
-      <div className="flex shrink-0 gap-2">
-        <Link href={`/profiles/${profile.id}`} className={buttonVariants({ variant: 'outline' })}>
-          看命盤
-        </Link>
-        <Link href={`/profiles/${profile.id}/edit`} className={buttonVariants({ variant: 'ghost' })}>
+      <div className="flex shrink-0 gap-3">
+        <Link href={`/profiles/${profile.id}/edit`} className={buttonVariants({ variant: 'outline' })}>
           編輯
         </Link>
-        <Button variant="destructive" onClick={() => onDelete(profile)}>
+        <Button variant="ghost" className="text-destructive hover:text-destructive" onClick={() => onDelete(profile)}>
           刪除
         </Button>
       </div>
@@ -119,7 +117,24 @@ export function ProfileList() {
   const [target, setTarget] = useState<ProfileResponse | null>(null)
   const [notice, setNotice] = useState('')
 
+  const [focusTarget, setFocusTarget] = useState<string | null>(null)
+
+  // 刪除後 dialog 會把焦點還給已消失的按鈕，等它還完再移。
+  useEffect(() => {
+    if (focusTarget === null) return
+    const timer = setTimeout(() => {
+      const el = document.getElementById(focusTarget) ?? document.getElementById('page-title')
+      el?.focus()
+      setFocusTarget(null)
+    }, 150)
+    return () => clearTimeout(timer)
+  }, [focusTarget])
+
   function deleted(profile: ProfileResponse) {
+    if (state.status === 'ready') {
+      const next = state.data[state.data.findIndex((p) => p.id === profile.id) + 1]
+      setFocusTarget(next ? `profile-link-${next.id}` : 'page-title')
+    }
     update((list) => list.filter((p) => p.id !== profile.id))
     setNotice(`已刪除「${profile.name}」`)
     setTarget(null)

@@ -1,9 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import type { ProfileResponse } from '@/app/api/contracts'
-import { buttonVariants } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { EngineId } from '@/core/types'
 import { profilesApi } from './api'
@@ -13,6 +13,7 @@ import { ListSkeleton, LoadError } from './status'
 import { birthMoment, birthPlace, genderLabel } from './summary'
 import { useLoad } from './use-load'
 import { useNatal } from './use-natal'
+import type { InterpretState } from './use-natal'
 
 const TABS: { engine: EngineId; label: string }[] = [
   { engine: 'bazi', label: '八字' },
@@ -30,14 +31,56 @@ function Summary({ profile }: { profile: ProfileResponse }) {
   )
 }
 
+/** 跨術數總覽：每套一行，只用已載入的解讀結論，不另外打 LLM。 */
+function Overview({
+  readings,
+  interpretation,
+  onPick,
+}: {
+  readings: { reading: { engine: string } }[]
+  interpretation: (engine: string) => InterpretState
+  onPick(engine: EngineId): void
+}) {
+  return (
+    <section aria-labelledby="natal-overview-title" className="flex flex-col gap-2">
+      <h2 id="natal-overview-title" className="text-lg font-semibold">
+        一眼看完
+      </h2>
+      <ul className="flex flex-col divide-y divide-border">
+        {TABS.map((t) => {
+          const has = readings.some((r) => r.reading.engine === t.engine)
+          const state = interpretation(t.engine)
+          return (
+            <li key={t.engine} className="flex flex-col items-start gap-1 py-3 sm:flex-row sm:gap-4">
+              <Button variant="link" className="w-20 shrink-0 justify-start px-0" onClick={() => onPick(t.engine)}>
+                {t.label}
+              </Button>
+              <p className="reading">
+                {!has && <span className="text-muted-foreground">這套沒有排出來</span>}
+                {has && state.status === 'ready' && state.stage.verdict}
+                {has && state.status === 'loading' && <span className="text-muted-foreground">解讀產生中…</span>}
+                {has && state.status === 'error' && <span className="text-muted-foreground">解讀失敗，點左邊進去可重試</span>}
+                {has && state.status === 'unconfigured' && <span className="text-muted-foreground">這套先看盤面與原典</span>}
+              </p>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
 function Charts({ profileId }: { profileId: string }) {
   const { natal, reload, interpretation, retry } = useNatal(profileId)
+  const [tab, setTab] = useState<EngineId>('bazi')
   if (natal.status === 'loading') return <ListSkeleton rows={4} label="載入命盤中" />
   if (natal.status === 'error') return <LoadError error={natal.error} onRetry={reload} title="載入命盤失敗" />
   const { readings, failures } = natal.data
 
   return (
-    <Tabs defaultValue="bazi">
+    <div className="flex flex-col gap-8">
+    <Overview readings={readings} interpretation={interpretation} onPick={setTab} />
+    <Tabs value={tab} onValueChange={(v) => setTab(v as EngineId)}>
       <TabsList className="h-auto w-full" aria-label="選擇術數">
         {TABS.map((t) => (
           <TabsTrigger key={t.engine} value={t.engine} className="min-h-9">
@@ -64,6 +107,7 @@ function Charts({ profileId }: { profileId: string }) {
         )
       })}
     </Tabs>
+    </div>
   )
 }
 

@@ -25,7 +25,7 @@ function ReductionPath({ chart }: { chart: NumerologyChart }) {
 export function NumerologyChartView({ chart }: { chart: NumerologyChart }) {
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col items-center gap-2 rounded-lg border border-border py-8">
+      <div className="flex flex-col items-center gap-2 py-4">
         <span className="text-xs text-muted-foreground">生命靈數</span>
         <span className="font-serif text-8xl leading-none tabular-nums" aria-label={`生命靈數 ${chart.lifePath}`}>
           {chart.lifePath}

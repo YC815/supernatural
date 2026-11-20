@@ -26,8 +26,10 @@ function NavLinks({ pathname }: { pathname: string | null }) {
               href={link.href}
               aria-current={current ? 'page' : undefined}
               className={cn(
-                'inline-flex h-11 min-h-11 items-center rounded-md px-3 text-sm outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50',
-                current ? 'font-medium text-foreground' : 'text-muted-foreground',
+                'inline-flex h-11 min-h-11 items-center rounded-md px-3 text-sm outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring',
+                current
+                  ? 'bg-muted font-medium text-foreground underline decoration-2 underline-offset-8'
+                  : 'text-muted-foreground',
               )}
             >
               {link.label}
@@ -52,7 +54,7 @@ export function SiteNav() {
       >
         <Link
           href="/"
-          className="inline-flex h-11 min-h-11 items-center rounded-md px-2 font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="inline-flex h-11 min-h-11 items-center rounded-md px-2 font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring"
         >
           Supernatural
         </Link>

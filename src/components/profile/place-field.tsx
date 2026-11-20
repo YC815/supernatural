@@ -68,6 +68,7 @@ function CitySearch({
           autoComplete="off"
           showClear={!!picked || !empty}
           aria-invalid={!!err || undefined}
+          aria-required="true"
           aria-describedby={describedBy('city', true, err)}
           className="h-11 [&_input]:text-base"
         />
@@ -111,6 +112,7 @@ function ManualPlace({ fields, dispatch, error }: FieldProps) {
             placeholder="25.04"
             value={fields.latitude}
             aria-invalid={!!latErr || undefined}
+            aria-required="true"
             aria-describedby={describedBy('latitude', true, latErr)}
             onChange={(e) => set({ latitude: e.target.value })}
             onBlur={touch('latitude')}
@@ -125,6 +127,7 @@ function ManualPlace({ fields, dispatch, error }: FieldProps) {
             placeholder="121.56"
             value={fields.longitude}
             aria-invalid={!!lonErr || undefined}
+            aria-required="true"
             aria-describedby={describedBy('longitude', true, lonErr)}
             onChange={(e) => set({ longitude: e.target.value })}
             onBlur={touch('longitude')}
@@ -134,10 +137,10 @@ function ManualPlace({ fields, dispatch, error }: FieldProps) {
       </div>
       <Field
         name="timezone"
-        label="時區（IANA）"
+        label="時區"
         htmlFor="profile-timezone"
         required
-        hint="輸入城市或地區名搜尋，例如 Taipei、New_York。歷史上的夏令時由時區資料自動處理。"
+        hint="用英文搜尋地區名，例如 Taipei、New_York。當年有沒有夏令時，我們會自動處理。"
         error={tzErr}
       >
         <Combobox<string>
@@ -154,6 +157,7 @@ function ManualPlace({ fields, dispatch, error }: FieldProps) {
             placeholder="搜尋時區"
             autoComplete="off"
             aria-invalid={!!tzErr || undefined}
+            aria-required="true"
             aria-describedby={describedBy('timezone', true, tzErr)}
             className="h-11 [&_input]:text-base"
           />

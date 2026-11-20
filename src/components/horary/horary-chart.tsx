@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import type { PointId } from '@/core/astro'
+import type { NatalChart } from '@/engines/natal'
+import { Wheel as NatalWheel } from '@/components/natal/natal-chart'
 import type { ConsiderationSlug, HoraryChart } from '@/engines/horary'
 
 const SIGN_NAMES = [
@@ -165,7 +167,7 @@ function Significators({ chart }: { chart: HoraryChart }) {
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
-      <h4 className="text-xs tracking-widest text-muted-foreground">{title}</h4>
+      <h4 className="text-sm font-medium text-muted-foreground">{title}</h4>
       {children}
     </section>
   )
@@ -173,8 +175,23 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 
 /** 卜卦占星盤面：徵象星、七星位置、上升與宮頭、判斷前考量。不含斷語。 */
 export function HoraryChartView({ chart }: { chart: HoraryChart }) {
+  const natalChart: NatalChart = {
+    instant: chart.chart.instant,
+    latitude: chart.chart.latitude,
+    longitude: chart.chart.longitude,
+    timeKnown: true,
+    houseSystem: chart.chart.houseSystem,
+    asc: chart.chart.asc,
+    mc: chart.chart.mc,
+    cusps: chart.chart.cusps,
+    bodies: chart.chart.bodies as NatalChart['bodies'],
+    aspects: chart.chart.aspects,
+  }
   return (
     <div className="flex flex-col gap-6">
+      <Block title="星盤輪">
+        <NatalWheel chart={natalChart} />
+      </Block>
       <Block title="徵象星">
         <Significators chart={chart} />
       </Block>

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { DivinationListItem, DivinationListResponse } from '@/app/api/contracts'
 import {
   AlertDialog,
@@ -13,10 +13,10 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
-import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
-import { Skeleton } from '@/components/ui/skeleton'
 import { deleteDivination } from '@/components/reading/api'
+import { LoadError, ListSkeleton } from '@/components/profile/status'
+import { EmptyState } from '@/components/home/empty-state'
 
 type ListState =
   | { status: 'loading' }
@@ -25,38 +25,62 @@ type ListState =
 
 async function fetchList(): Promise<DivinationListItem[]> {
   const res = await fetch('/api/divinations')
-  if (!res.ok) throw new Error(`伺服器回應 ${res.status}`)
+  if (!res.ok) throw new Error('讀不到紀錄，再試一次？')
   return (await res.json()) as DivinationListResponse
 }
 
-const formatTime = (item: DivinationListItem) =>
-  new Date(item.question.askedAt || item.createdAt).toLocaleString('zh-TW', { hour12: false })
+function dayKey(iso: string): string {
+  const d = new Date(iso)
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
+}
 
-function Empty() {
-  return (
-    <div className="flex flex-col items-start gap-4 rounded-xl border border-dashed border-border p-6">
-      <p className="font-medium">還沒有問過任何事</p>
-      <p className="text-sm text-muted-foreground">
-        每次問事都會存在這裡，之後可以回頭看當時的盤面、原典與解讀。
-      </p>
-      <Link href="/ask" className={buttonVariants({ className: 'h-11 min-h-11 px-6 text-base' })}>
-        問第一件事
-      </Link>
-    </div>
-  )
+function relativeDay(iso: string): string {
+  const d = new Date(iso)
+  const now = new Date()
+  const start = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime()
+  const diff = Math.round((start(now) - start(d)) / 86400000)
+  if (diff === 0) return '今天'
+  if (diff === 1) return '昨天'
+  if (diff > 1 && diff < 7) return `${diff} 天前`
+  return d.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' })
+}
+
+function formatTime(iso: string): string {
+  const d = new Date(iso)
+  const rel = relativeDay(iso)
+  if (rel === '今天' || rel === '昨天') {
+    return `${rel} ${d.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false })}`
+  }
+  return rel
+}
+
+function groupByDay(items: DivinationListItem[]): { key: string; label: string; items: DivinationListItem[] }[] {
+  const groups: { key: string; label: string; items: DivinationListItem[] }[] = []
+  const map = new Map<string, DivinationListItem[]>()
+  for (const it of items) {
+    const k = dayKey(it.question.askedAt || it.createdAt)
+    if (!map.has(k)) map.set(k, [])
+    map.get(k)!.push(it)
+  }
+  for (const [k, v] of map) {
+    groups.push({ key: k, label: relativeDay(v[0].question.askedAt || v[0].createdAt), items: v })
+  }
+  return groups
 }
 
 function Row({ item, onDelete }: { item: DivinationListItem; onDelete: () => void }) {
+  const when = item.question.askedAt || item.createdAt
   return (
-    <li className="flex items-stretch gap-2 rounded-xl border border-border">
+    <li className="flex items-stretch gap-3 py-4">
       <Link
         href={`/divinations/${item.id}`}
-        className="flex min-w-0 flex-1 flex-col gap-2 rounded-xl p-4 outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="-mx-2 flex min-w-0 flex-1 flex-col gap-2 rounded-md px-2 py-1 outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <span className="line-clamp-2 font-medium">{item.question.text}</span>
-        <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <Badge variant="outline">{item.question.topic}</Badge>
-          <span>{formatTime(item)}</span>
+        <span className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <span>{item.question.topic}</span>
+          <span>・</span>
+          <span>{formatTime(when)}</span>
         </span>
       </Link>
       <Button
@@ -64,7 +88,7 @@ function Row({ item, onDelete }: { item: DivinationListItem; onDelete: () => voi
         variant="ghost"
         onClick={onDelete}
         aria-label={`刪除：${item.question.text}`}
-        className="h-auto min-h-11 self-center px-3 text-muted-foreground"
+        className="min-h-11 shrink-0 self-center px-3 text-muted-foreground"
       >
         刪除
       </Button>
@@ -78,12 +102,21 @@ export function HistoryList() {
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
 
+  const load = useCallback(() => {
+    setState({ status: 'loading' })
+    fetchList()
+      .then((items) => setState({ status: 'ready', items }))
+      .catch((err: unknown) =>
+        setState({ status: 'error', message: err instanceof Error ? err.message : '讀不到紀錄，再試一次？' }),
+      )
+  }, [])
+
   useEffect(() => {
     let alive = true
     fetchList()
       .then((items) => alive && setState({ status: 'ready', items }))
       .catch((err: unknown) =>
-        alive && setState({ status: 'error', message: err instanceof Error ? err.message : '未知錯誤' }),
+        alive && setState({ status: 'error', message: err instanceof Error ? err.message : '讀不到紀錄，再試一次？' }),
       )
     return () => {
       alive = false
@@ -102,14 +135,16 @@ export function HistoryList() {
       )
       setTarget(null)
     } catch (err) {
-      setDeleteError(err instanceof Error ? err.message : '刪除失敗')
+      setDeleteError(err instanceof Error ? err.message : '刪除失敗，再試一次？')
     } finally {
       setDeleting(false)
     }
   }
 
+  const groups = state.status === 'ready' ? groupByDay(state.items) : []
+
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-5 py-10 sm:py-14">
+    <main id="main" className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-5 py-10 sm:py-14">
       <header className="flex items-end justify-between gap-4">
         <h1 className="text-2xl font-semibold">紀錄</h1>
         <Link href="/ask" className={buttonVariants({ variant: 'outline', className: 'h-10 min-h-10' })}>
@@ -120,30 +155,43 @@ export function HistoryList() {
       <div className="min-h-40" aria-live="polite">
         {state.status === 'loading' && (
           <div className="flex flex-col gap-3" aria-busy="true">
-            <Skeleton className="h-20 w-full" />
-            <Skeleton className="h-20 w-full" />
+            <ListSkeleton rows={3} label="讀取紀錄" />
             <p className="text-sm text-muted-foreground">讀取紀錄…</p>
           </div>
         )}
         {state.status === 'error' && (
-          <p role="alert" className="text-sm text-destructive">
-            讀不到紀錄：{state.message}
-          </p>
+          <LoadError error={new Error(state.message)} onRetry={load} title="讀不到紀錄" />
         )}
-        {state.status === 'ready' && state.items.length === 0 && <Empty />}
+        {state.status === 'ready' && state.items.length === 0 && (
+          <EmptyState
+            heading={<p className="font-medium">還沒有問過任何事</p>}
+            description="每次問事都會存在這裡，之後可以回頭看當時的盤面、原典與解讀。"
+          >
+            <Link href="/ask" className={buttonVariants({ className: 'h-11 min-h-11 px-6 text-base' })}>
+              問第一件事
+            </Link>
+          </EmptyState>
+        )}
         {state.status === 'ready' && state.items.length > 0 && (
-          <ul className="flex flex-col gap-3">
-            {state.items.map((item) => (
-              <Row
-                key={item.id}
-                item={item}
-                onDelete={() => {
-                  setDeleteError(null)
-                  setTarget(item)
-                }}
-              />
+          <div className="flex flex-col gap-6">
+            {groups.map((g) => (
+              <section key={g.key} className="flex flex-col gap-2">
+                <h2 className="text-sm font-medium text-muted-foreground">{g.label}</h2>
+                <ul className="flex flex-col divide-y divide-border">
+                  {g.items.map((item) => (
+                    <Row
+                      key={item.id}
+                      item={item}
+                      onDelete={() => {
+                        setDeleteError(null)
+                        setTarget(item)
+                      }}
+                    />
+                  ))}
+                </ul>
+              </section>
             ))}
-          </ul>
+          </div>
         )}
       </div>
 

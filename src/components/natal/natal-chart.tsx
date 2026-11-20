@@ -82,7 +82,7 @@ function Houses({ cusps, rotation }: { cusps: number[]; rotation: number }) {
               to={polar(cusp, rotation, R_SIGN)}
               className={angular ? 'stroke-foreground/70' : 'stroke-border'}
             />
-            <text x={num.x} y={num.y} textAnchor="middle" dominantBaseline="central" className="fill-muted-foreground text-[9px]">
+            <text x={num.x} y={num.y} textAnchor="middle" dominantBaseline="central" className="fill-muted-foreground text-[13px]">
               {i + 1}
             </text>
           </g>
@@ -100,7 +100,7 @@ function Angles({ chart, rotation }: { chart: NatalChart; rotation: number }) {
         if (!item) return []
         const p = polar(item.lon, rotation, R_OUT + 12)
         return (
-          <text key={item.label} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" className="fill-foreground text-[10px] font-semibold">
+          <text key={item.label} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" className="fill-foreground text-[13px] font-semibold">
             {item.label}
           </text>
         )
@@ -122,7 +122,7 @@ function Planets({ bodies, rotation }: { bodies: Record<PointId, NatalBody>; rot
             <Line from={polar(body.longitude, rotation, R_TICK)} to={polar(shown[p.id], rotation, R_PLANET + 12)} className="stroke-border" />
             <text x={glyph.x} y={glyph.y} textAnchor="middle" dominantBaseline="central" className="fill-foreground text-[17px]">
               {p.glyph + V}
-              {body.retrograde && <tspan className="fill-muted-foreground text-[8px]" dy="6">℞</tspan>}
+              {body.retrograde && <tspan className="fill-muted-foreground text-[12px]" dy="6">℞</tspan>}
             </text>
           </g>
         )
@@ -150,7 +150,7 @@ function AspectLines({ chart, rotation }: { chart: NatalChart; rotation: number 
   )
 }
 
-function Wheel({ chart }: { chart: NatalChart }) {
+export function Wheel({ chart }: { chart: NatalChart }) {
   // 有上升點時上升在左；時辰不詳沒有宮位，以 0° 白羊為左端。
   const rotation = chart.asc?.longitude ?? 0
   const sun = chart.bodies.Sun

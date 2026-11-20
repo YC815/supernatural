@@ -14,7 +14,7 @@ import type { InterpretState } from './use-natal'
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="border-b border-border pb-2 text-base font-semibold">{title}</h2>
+      <h2 className="border-b border-border pb-2 text-lg font-semibold">{title}</h2>
       {children}
     </section>
   )

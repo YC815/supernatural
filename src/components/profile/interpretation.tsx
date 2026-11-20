@@ -7,10 +7,10 @@ import type { InterpretState } from './use-natal'
 function Result({ stage }: { stage: Stage1 }) {
   return (
     <div className="flex flex-col gap-5">
-      <p className="text-base leading-8 font-medium">{stage.verdict}</p>
+      <p className="reading font-medium">{stage.verdict}</p>
       <ul className="flex flex-col gap-4">
         {stage.points.map((point, i) => (
-          <li key={i} className="text-sm leading-7">
+          <li key={i} className="reading">
             {point.text}
           </li>
         ))}
@@ -33,8 +33,11 @@ function Loading() {
 function Unconfigured() {
   return (
     <Alert role="status">
-      <AlertTitle>尚未設定 LLM</AlertTitle>
-      <AlertDescription>尚未設定 LLM，以下只顯示排盤與原典。設定方式見 README「設定 LLM」。</AlertDescription>
+      <AlertTitle>這裡暫時沒有白話解讀</AlertTitle>
+      <AlertDescription>
+        <p>先看下面的盤面和原典斷語就好。</p>
+        {process.env.NODE_ENV === 'development' && <p>開發者：尚未設定 LLM，見 README「設定 LLM」。</p>}
+      </AlertDescription>
     </Alert>
   )
 }

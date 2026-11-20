@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import type { ProfileListResponse } from '@/app/api/contracts'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { SpreadId } from '@/engines/tarot'
@@ -14,7 +14,7 @@ import { canBegin } from './state'
 import type { Action, FormState, TimeframeChoice, TopicChoice } from './state'
 
 const TOPICS: { value: TopicChoice; label: string }[] = [
-  { value: 'auto', label: '自動' },
+  { value: 'auto', label: '讓系統判斷' },
   { value: '感情', label: '感情' },
   { value: '事業', label: '事業' },
   { value: '財運', label: '財運' },
@@ -24,7 +24,7 @@ const TOPICS: { value: TopicChoice; label: string }[] = [
 ]
 
 const TIMEFRAMES: { value: TimeframeChoice; label: string }[] = [
-  { value: 'auto', label: '自動' },
+  { value: 'auto', label: '讓系統判斷' },
   { value: '三個月', label: '三個月' },
   { value: '今年', label: '今年' },
   { value: '不限', label: '不限' },
@@ -67,11 +67,13 @@ function Group<T extends string>({
 function Field({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm font-medium">{title}</p>
+      <h2 className="text-sm font-medium">{title}</h2>
       {children}
     </div>
   )
 }
+
+const EXAMPLES = ['下個月換工作順不順？', '我跟他還有機會復合嗎？', '今年適不適合買房？']
 
 type Profiles = ProfileListResponse | 'loading' | 'error'
 
@@ -97,6 +99,8 @@ function useProfiles(onPick: (id: string) => void): Profiles {
   return profiles
 }
 
+const NONE = 'none'
+
 function ProfileChip({
   profiles,
   value,
@@ -106,10 +110,10 @@ function ProfileChip({
   value: string
   onChange: (id: string) => void
 }) {
-  if (profiles === 'loading') return <p className="min-h-8 text-xs text-muted-foreground">&nbsp;</p>
+  if (profiles === 'loading') return <p className="min-h-8 text-sm text-muted-foreground">&nbsp;</p>
   if (profiles === 'error' || profiles.length === 0) {
     return (
-      <p className="min-h-8 text-xs text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         {profiles === 'error' ? '讀不到個人檔案，這次先不帶。' : '想讓命盤一起參考？'}
         <Link href="/profiles" className="ml-1 underline underline-offset-4">
           建立個人檔案
@@ -117,21 +121,39 @@ function ProfileChip({
       </p>
     )
   }
+  if (profiles.length > 2) {
+    const items = [{ value: NONE, label: '不帶命盤' }, ...profiles.map((p) => ({ value: p.id, label: p.name }))]
+    return (
+      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <span id="ask-profile-label">帶入命盤</span>
+        <Select
+          items={items}
+          value={value === '' ? NONE : value}
+          onValueChange={(next) => onChange(next === null || next === NONE ? '' : next)}
+        >
+          <SelectTrigger aria-labelledby="ask-profile-label" className="min-w-36">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {items.map((o) => (
+              <SelectItem key={o.value} value={o.value}>
+                {o.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    )
+  }
   const ids = profiles.map((p) => p.id)
   const current = profiles.find((p) => p.id === value)
   const next = nextProfileId(ids, value)
   return (
-    <div className="flex min-h-8 items-center gap-2 text-xs text-muted-foreground">
-      <span className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1">
-        {current ? `帶入：${current.name}` : '不帶命盤'}
-        <button
-          type="button"
-          onClick={() => onChange(next)}
-          className="ml-1 cursor-pointer text-foreground underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          {next === '' ? '取消' : current ? '換' : '帶入'}
-        </button>
-      </span>
+    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+      <span>{current ? `帶入：${current.name}` : '不帶命盤'}</span>
+      <Button type="button" variant="outline" onClick={() => onChange(next)}>
+        {next === '' ? '取消' : current ? '換' : '帶入'}
+      </Button>
     </div>
   )
 }
@@ -150,61 +172,89 @@ export function QuestionForm({
     saveLastProfile(profileId)
     dispatch({ type: 'form', patch: { profileId } })
   }
+  const ready = canBegin(form)
+  const fillExample = (text: string) => {
+    dispatch({ type: 'form', patch: { text } })
+    document.getElementById('ask-text')?.focus()
+  }
   return (
     <form
-      className="flex flex-col gap-5"
+      className="flex flex-col gap-8"
       onSubmit={(e) => {
         e.preventDefault()
-        if (canBegin(form)) onBegin()
+        if (ready) onBegin()
       }}
     >
       <div className="flex flex-col gap-3">
-        <Label htmlFor="ask-text" className="text-2xl font-semibold">
+        <h1 id="ask-title" className="text-2xl font-semibold">
           你想問什麼？
-        </Label>
+        </h1>
+        <p className="text-base text-muted-foreground">
+          易經、梅花、塔羅、籤詩、卜卦占星一起算，再整合成一個答案。
+        </p>
         <Textarea
           id="ask-text"
-          required
+          aria-labelledby="ask-title"
           rows={5}
           autoFocus
           value={form.text}
-          placeholder="例如：今年換工作會順利嗎？問得越具體越好。"
+          placeholder="問得越具體越好。"
           className="min-h-36 text-base"
           onChange={(e) => dispatch({ type: 'form', patch: { text: e.target.value } })}
         />
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-muted-foreground">不知道怎麼問？</span>
+          {EXAMPLES.map((q) => (
+            <Button key={q} type="button" variant="outline" onClick={() => fillExample(q)}>
+              {q}
+            </Button>
+          ))}
+        </div>
         <ProfileChip profiles={profiles} value={form.profileId} onChange={chooseProfile} />
       </div>
 
-      <Button type="submit" disabled={!canBegin(form)} className="h-12 min-h-12 text-base">
-        開始
-      </Button>
+      <div className="flex flex-col gap-6">
+        <Field title="類別">
+          <Group
+            label="類別"
+            options={TOPICS}
+            value={form.topic}
+            onChange={(topic) => dispatch({ type: 'form', patch: { topic } })}
+          />
+        </Field>
+        <Field title="時間範圍">
+          <Group
+            label="時間範圍"
+            options={TIMEFRAMES}
+            value={form.timeframe}
+            onChange={(timeframe) => dispatch({ type: 'form', patch: { timeframe } })}
+          />
+        </Field>
+        <Field title="塔羅牌陣">
+          <Group
+            label="塔羅牌陣"
+            options={SPREADS}
+            value={form.spread}
+            onChange={(spread) => dispatch({ type: 'form', patch: { spread } })}
+          />
+        </Field>
+      </div>
 
-          <div className="flex flex-col gap-5 rounded-xl border border-border p-4">
-            <Field title="類別（自動＝讓 LLM 判斷）">
-              <Group
-                label="類別"
-                options={TOPICS}
-                value={form.topic}
-                onChange={(topic) => dispatch({ type: 'form', patch: { topic } })}
-              />
-            </Field>
-            <Field title="時間範圍">
-              <Group
-                label="時間範圍"
-                options={TIMEFRAMES}
-                value={form.timeframe}
-                onChange={(timeframe) => dispatch({ type: 'form', patch: { timeframe } })}
-              />
-            </Field>
-            <Field title="塔羅牌陣">
-              <Group
-                label="塔羅牌陣"
-                options={SPREADS}
-                value={form.spread}
-                onChange={(spread) => dispatch({ type: 'form', patch: { spread } })}
-              />
-            </Field>
-          </div>
+      <div className="flex flex-col gap-2">
+        <Button
+          type="submit"
+          disabled={!ready}
+          aria-describedby={ready ? undefined : 'ask-hint'}
+          className="h-12 text-base"
+        >
+          開始
+        </Button>
+        {!ready && (
+          <p id="ask-hint" className="text-sm text-muted-foreground">
+            先寫下你的問題
+          </p>
+        )}
+      </div>
     </form>
   )
 }

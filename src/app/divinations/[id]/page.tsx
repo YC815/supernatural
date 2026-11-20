@@ -8,9 +8,9 @@ export const metadata: Metadata = {
 
 function Fallback() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-14">
-      <p role="status" className="text-sm text-muted-foreground">
-        讀取占卜紀錄…
+    <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-5 py-14">
+      <p role="status" className="text-base text-muted-foreground">
+        在翻你的紀錄，等我一下
       </p>
     </main>
   )
