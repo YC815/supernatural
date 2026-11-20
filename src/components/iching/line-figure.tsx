@@ -27,7 +27,7 @@ export function LineBar({ spec, rise }: { spec: LineSpec; rise?: boolean }) {
   const tone = spec.changing ? 'bg-primary' : 'bg-foreground/70'
   return (
     <div
-      className={cn('flex w-full items-center gap-3', rise && 'line-rise')}
+      className={cn('flex h-5 w-full items-center gap-3', rise && 'line-rise')}
       data-changing={spec.changing || undefined}
     >
       <div className="flex w-full items-center justify-between">
@@ -63,12 +63,12 @@ export function HexagramFigure({
 }) {
   const ordered = lines.map((spec, index) => ({ spec, index })).reverse()
   return (
-    <div className="flex w-full max-w-56 flex-col gap-3.5" aria-hidden>
+    <div className="flex w-full max-w-56 flex-col gap-1" aria-hidden>
       {ordered.map(({ spec, index }) =>
         spec ? (
           <LineBar key={index} spec={spec} rise={index === riseLast} />
         ) : (
-          <div key={index} className="flex items-center gap-3">
+          <div key={index} className="flex h-5 items-center gap-3">
             <span className="h-2.5 w-full rounded-full border border-dashed border-border" />
             <span className="w-5 shrink-0" />
           </div>
