@@ -22,11 +22,10 @@ pnpm dev
 
 | 路徑 | 內容 |
 |---|---|
-| `/ask` | 問一件事：提問 → 擲錢、抽牌、擲筊 → 五套卜卦結果 |
+| `/`、`/ask` | 問事：輸入問題 → 程式自動起卦 → 五套卜卦結果與總整合 |
 | `/divinations/[id]` | 單次占卜：各套盤面、原典、逐套解讀、總整合、追問 |
 | `/history` | 占卜紀錄 |
 | `/profiles` | 個人檔案（可存多份）與四張命盤 |
-| `/iching`、`/tarot`、`/qian` | 單套試玩，不存檔 |
 
 ## 設定 LLM
 
@@ -116,7 +115,7 @@ src/
   server/        服務層：串 orchestrator、llm、db
   db/            SQLite（Drizzle + better-sqlite3）
   app/           頁面與 API routes
-  components/    各套術數的儀式互動與盤面元件
+  components/    問事流程、結果頁與各套術數的盤面元件
 ```
 
 engine 不碰網路、LLM、資料庫；亂數只用 `ctx.rng`，時間只用 `ctx.now`。LLM 只讀 engine 給的 `Fact[]`，引用了不存在的 fact id 會被程式退回重寫。

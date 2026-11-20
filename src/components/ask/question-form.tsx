@@ -5,15 +5,17 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import type { ProfileListResponse } from '@/app/api/contracts'
 import { Button } from '@/components/ui/button'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { SpreadId } from '@/engines/tarot'
+import { loadLastProfile, nextProfileId, pickProfileId, saveLastProfile } from './profile-pref'
 import { canBegin } from './state'
 import type { Action, FormState, TimeframeChoice, TopicChoice } from './state'
 
 const TOPICS: { value: TopicChoice; label: string }[] = [
-  { value: 'auto', label: '自動判斷' },
+  { value: 'auto', label: '自動' },
   { value: '感情', label: '感情' },
   { value: '事業', label: '事業' },
   { value: '財運', label: '財運' },
@@ -23,18 +25,16 @@ const TOPICS: { value: TopicChoice; label: string }[] = [
 ]
 
 const TIMEFRAMES: { value: TimeframeChoice; label: string }[] = [
-  { value: 'auto', label: '自動判斷' },
+  { value: 'auto', label: '自動' },
   { value: '三個月', label: '三個月' },
   { value: '今年', label: '今年' },
   { value: '不限', label: '不限' },
 ]
 
-const SPREADS: { value: SpreadId; label: string; hint: string }[] = [
-  { value: 'three', label: '三張牌陣', hint: '過去、現在、未來。' },
-  { value: 'celtic-cross', label: '凱爾特十字', hint: '十張牌，較完整也較長。' },
+const SPREADS: { value: SpreadId; label: string }[] = [
+  { value: 'three', label: '三張（過去、現在、未來）' },
+  { value: 'celtic-cross', label: '凱爾特十字（十張）' },
 ]
-
-const NO_PROFILE = ''
 
 function Group<T extends string>({
   label,
@@ -65,60 +65,76 @@ function Group<T extends string>({
   )
 }
 
-function Section({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
+function Field({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
       <p className="text-sm font-medium">{title}</p>
       {children}
-      {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
     </div>
   )
 }
 
-type ProfilesState = { status: 'loading' } | { status: 'ready'; items: ProfileListResponse } | { status: 'error' }
+type Profiles = ProfileListResponse | 'loading' | 'error'
 
-function useProfiles(): ProfilesState {
-  const [state, setState] = useState<ProfilesState>({ status: 'loading' })
+/** 讀個人檔案，載入後自動預選一次。 */
+function useProfiles(onPick: (id: string) => void): Profiles {
+  const [profiles, setProfiles] = useState<Profiles>('loading')
   useEffect(() => {
     let alive = true
     fetch('/api/profiles')
       .then((res) => (res.ok ? (res.json() as Promise<ProfileListResponse>) : Promise.reject(new Error())))
-      .then((items) => alive && setState({ status: 'ready', items }))
-      .catch(() => alive && setState({ status: 'error' }))
+      .then((items) => {
+        if (!alive) return
+        setProfiles(items)
+        onPick(pickProfileId(items.map((p) => p.id), loadLastProfile()))
+      })
+      .catch(() => alive && setProfiles('error'))
     return () => {
       alive = false
     }
+    // 只在掛載時載一次；onPick 只是 dispatch 的包裝。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  return state
+  return profiles
 }
 
-function ProfileChoice({
+function ProfileChip({
+  profiles,
   value,
   onChange,
 }: {
+  profiles: Profiles
   value: string
   onChange: (id: string) => void
 }) {
-  const profiles = useProfiles()
-  if (profiles.status === 'loading') {
-    return <p className="min-h-10 text-sm text-muted-foreground">讀取個人檔案…</p>
-  }
-  if (profiles.status === 'error' || profiles.items.length === 0) {
+  if (profiles === 'loading') return <p className="min-h-8 text-xs text-muted-foreground">&nbsp;</p>
+  if (profiles === 'error' || profiles.length === 0) {
     return (
-      <p className="min-h-10 text-sm text-muted-foreground">
-        {profiles.status === 'error' ? '讀不到個人檔案，這次先不帶入。' : '還沒有個人檔案。'}
+      <p className="min-h-8 text-xs text-muted-foreground">
+        {profiles === 'error' ? '讀不到個人檔案，這次先不帶。' : '想讓命盤一起參考？'}
         <Link href="/profiles" className="ml-1 underline underline-offset-4">
           建立個人檔案
         </Link>
-        ，之後問事就能一併參考命盤。
       </p>
     )
   }
-  const options = [
-    { value: NO_PROFILE, label: '不帶入' },
-    ...profiles.items.map((p) => ({ value: p.id, label: p.name })),
-  ]
-  return <Group label="個人檔案" options={options} value={value} onChange={onChange} />
+  const ids = profiles.map((p) => p.id)
+  const current = profiles.find((p) => p.id === value)
+  const next = nextProfileId(ids, value)
+  return (
+    <div className="flex min-h-8 items-center gap-2 text-xs text-muted-foreground">
+      <span className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1">
+        {current ? `帶入：${current.name}` : '不帶命盤'}
+        <button
+          type="button"
+          onClick={() => onChange(next)}
+          className="ml-1 cursor-pointer text-foreground underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          {next === '' ? '取消' : current ? '換' : '帶入'}
+        </button>
+      </span>
+    </div>
+  )
 }
 
 export function QuestionForm({
@@ -130,70 +146,74 @@ export function QuestionForm({
   dispatch: (action: Action) => void
   onBegin: () => void
 }) {
-  const spread = SPREADS.find((s) => s.value === form.spread)
+  const profiles = useProfiles((profileId) => dispatch({ type: 'form', patch: { profileId } }))
+  const [advanced, setAdvanced] = useState(false)
+  const chooseProfile = (profileId: string) => {
+    saveLastProfile(profileId)
+    dispatch({ type: 'form', patch: { profileId } })
+  }
   return (
     <form
-      className="flex flex-col gap-7"
+      className="flex flex-col gap-5"
       onSubmit={(e) => {
         e.preventDefault()
         if (canBegin(form)) onBegin()
       }}
     >
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="ask-text" className="text-sm font-medium">
+      <div className="flex flex-col gap-3">
+        <Label htmlFor="ask-text" className="text-2xl font-semibold">
           你想問什麼？
         </Label>
         <Textarea
           id="ask-text"
           required
-          rows={4}
+          rows={5}
+          autoFocus
           value={form.text}
-          placeholder="例如：今年換工作會順利嗎？"
-          aria-describedby="ask-text-hint"
+          placeholder="例如：今年換工作會順利嗎？問得越具體越好。"
+          className="min-h-36 text-base"
           onChange={(e) => dispatch({ type: 'form', patch: { text: e.target.value } })}
         />
-        <p id="ask-text-hint" className="text-xs text-muted-foreground">
-          問一件具體的事，比問「我的運勢如何」更準確。
-        </p>
+        <ProfileChip profiles={profiles} value={form.profileId} onChange={chooseProfile} />
       </div>
 
-      <Section title="類別" hint="選「自動判斷」時，由 LLM 歸類；沒設定 LLM 則視為「其他」。">
-        <Group
-          label="類別"
-          options={TOPICS}
-          value={form.topic}
-          onChange={(topic) => dispatch({ type: 'form', patch: { topic } })}
-        />
-      </Section>
-
-      <Section title="時間範圍">
-        <Group
-          label="時間範圍"
-          options={TIMEFRAMES}
-          value={form.timeframe}
-          onChange={(timeframe) => dispatch({ type: 'form', patch: { timeframe } })}
-        />
-      </Section>
-
-      <Section title="塔羅牌陣" hint={spread?.hint}>
-        <Group
-          label="塔羅牌陣"
-          options={SPREADS}
-          value={form.spread}
-          onChange={(next) => dispatch({ type: 'form', patch: { spread: next } })}
-        />
-      </Section>
-
-      <Section title="帶入個人檔案（選填）" hint="帶入後，命盤會一併解讀。個人資料只會送給你自己設定的 LLM。">
-        <ProfileChoice
-          value={form.profileId}
-          onChange={(profileId) => dispatch({ type: 'form', patch: { profileId } })}
-        />
-      </Section>
-
-      <Button type="submit" disabled={!canBegin(form)} className="h-11 min-h-11 text-base">
-        靜心，開始起卦
+      <Button type="submit" disabled={!canBegin(form)} className="h-12 min-h-12 text-base">
+        開始
       </Button>
+
+      <Collapsible open={advanced} onOpenChange={setAdvanced}>
+        <CollapsibleTrigger className="cursor-pointer text-sm text-muted-foreground underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
+          進階{advanced ? '（收起）' : ''}
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <div className="mt-4 flex flex-col gap-5 rounded-xl border border-border p-4">
+            <Field title="類別（自動＝讓 LLM 判斷）">
+              <Group
+                label="類別"
+                options={TOPICS}
+                value={form.topic}
+                onChange={(topic) => dispatch({ type: 'form', patch: { topic } })}
+              />
+            </Field>
+            <Field title="時間範圍">
+              <Group
+                label="時間範圍"
+                options={TIMEFRAMES}
+                value={form.timeframe}
+                onChange={(timeframe) => dispatch({ type: 'form', patch: { timeframe } })}
+              />
+            </Field>
+            <Field title="塔羅牌陣">
+              <Group
+                label="塔羅牌陣"
+                options={SPREADS}
+                value={form.spread}
+                onChange={(spread) => dispatch({ type: 'form', patch: { spread } })}
+              />
+            </Field>
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
     </form>
   )
 }

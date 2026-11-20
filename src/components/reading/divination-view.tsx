@@ -7,15 +7,20 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { Fact } from '@/core/types'
 import { CiteProvider } from './citations'
-import { EngineSection, FailedSection } from './engine-section'
-import { ENGINE_ORDER, isDivinationEngine } from './engines'
+import { EngineCard, FailedSection } from './engine-section'
+import { ENGINE_META, ENGINE_ORDER, isDivinationEngine } from './engines'
+import { canonKey, engineOfFact, expandForCite, withOpen } from './expand'
+import type { Expanded } from './expand'
 import { factDomId } from './fact-list'
 import { FollowupChat } from './followup-chat'
 import { IntegrationView } from './integration-view'
 import { QuestionHeader } from './question-header'
-import { integrationSlot, llmUnavailable } from './state'
+import { integrationSlot } from './state'
 import type { State } from './state'
 import { useDivination } from './use-divination'
+
+/** 展開動畫結束前，目標還沒到定位。 */
+const CITE_SCROLL_DELAY_MS = 250
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -30,7 +35,7 @@ function LoadingPage() {
       <Skeleton className="h-4 w-1/3" />
       <Skeleton className="h-64 w-full" />
       <p role="status" className="text-sm text-muted-foreground">
-        讀取占卜紀錄…
+        正在把紀錄翻出來…
       </p>
     </div>
   )
@@ -53,50 +58,54 @@ function LoadError({ message, onRetry }: { message: string; onRetry: () => void 
   )
 }
 
-/** 解讀進度：給螢幕報讀器與一般使用者的簡短狀態。 */
-function progressText(state: State, detail: DivinationDetailResponse): string {
-  const total = detail.readings.length
-  const done = detail.readings.filter((r) => state.interp[r.engine]?.status === 'done').length
-  if (llmUnavailable(state)) return '尚未設定 LLM，只顯示排盤與原典。'
-  return done === total ? `${total} 套解讀已全部完成。` : `已完成 ${done}／${total} 套解讀。`
+function divinationProgress(state: State, detail: DivinationDetailResponse) {
+  const engines = detail.readings.filter((r) => isDivinationEngine(r.engine))
+  const done = engines.filter((r) => state.interp[r.engine]?.status === 'done').length
+  return { done, total: engines.length }
 }
 
-function pendingDivination(state: State, detail: DivinationDetailResponse): number {
-  return detail.readings.filter(
-    (r) => isDivinationEngine(r.engine) && state.interp[r.engine]?.status !== 'done',
-  ).length
+function SectionTitle({ children }: { children: string }) {
+  return <h2 className="text-sm font-medium tracking-widest text-muted-foreground">{children}</h2>
 }
 
-function Sections({
-  state,
-  detail,
-  highlight,
-  retryInterpret,
-}: {
+interface CardsProps {
   state: State
   detail: DivinationDetailResponse
+  kind: 'divination' | 'natal'
   highlight: string | null
+  expanded: Expanded
+  setOpen: (key: string, open: boolean) => void
   retryInterpret: ReturnType<typeof useDivination>['retryInterpret']
-}) {
+}
+
+function Cards({ state, detail, kind, highlight, expanded, setOpen, retryInterpret }: CardsProps) {
+  const ids = ENGINE_ORDER.filter((id) => ENGINE_META[id].kind === kind)
+  const cards = ids.map((id) => {
+    const reading = detail.readings.find((r) => r.engine === id)
+    if (reading) {
+      return (
+        <EngineCard
+          key={id}
+          reading={reading}
+          slot={state.interp[id]}
+          highlight={highlight}
+          open={expanded.has(id)}
+          canonOpen={expanded.has(canonKey(id))}
+          onOpenChange={(open) => setOpen(id, open)}
+          onCanonChange={(open) => setOpen(canonKey(id), open)}
+          onRetry={() => retryInterpret(id)}
+        />
+      )
+    }
+    const failure = detail.failures.find((f) => f.engine === id)
+    return failure ? <FailedSection key={id} engine={id} error={failure.error} /> : null
+  })
+  if (cards.every((c) => c === null)) return null
   return (
-    <>
-      {ENGINE_ORDER.map((id) => {
-        const reading = detail.readings.find((r) => r.engine === id)
-        if (reading) {
-          return (
-            <EngineSection
-              key={id}
-              reading={reading}
-              slot={state.interp[id]}
-              highlight={highlight}
-              onRetry={() => retryInterpret(id)}
-            />
-          )
-        }
-        const failure = detail.failures.find((f) => f.engine === id)
-        return failure ? <FailedSection key={id} engine={id} error={failure.error} /> : null
-      })}
-    </>
+    <section className="flex flex-col gap-4">
+      <SectionTitle>{kind === 'divination' ? '各套術數怎麼說' : '你的命盤怎麼說'}</SectionTitle>
+      <div className="grid items-start gap-4 md:grid-cols-2">{cards}</div>
+    </section>
   )
 }
 
@@ -113,49 +122,61 @@ function Ready({
 }) {
   const [highlight, setHighlight] = useState<string | null>(null)
   const [announce, setAnnounce] = useState('')
+  const [expanded, setExpanded] = useState<Expanded>(new Set())
   const facts = useMemo(() => factIndex(detail), [detail])
+  const readings = detail.readings
 
+  const setOpen = useCallback(
+    (key: string, open: boolean) => setExpanded((cur) => withOpen(cur, key, open)),
+    [],
+  )
+
+  // 點引用：先展開對應卡片與原典層，等版面長出來再捲動高亮。
   const cite = useCallback(
     (factId: string) => {
-      const el = document.getElementById(factDomId(factId))
-      if (!el) return
+      const engine = engineOfFact(readings, factId)
+      if (!engine) return
+      const wasOpen = expanded.has(engine) && expanded.has(canonKey(engine))
+      setExpanded((cur) => expandForCite(cur, engine))
       setHighlight(factId)
       setAnnounce(`已跳到原典：${facts.get(factId)?.source ?? factId}`)
-      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' })
+      setTimeout(
+        () =>
+          document.getElementById(factDomId(factId))?.scrollIntoView({
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+            block: 'center',
+          }),
+        wasOpen ? 0 : CITE_SCROLL_DELAY_MS,
+      )
     },
-    [facts],
+    [readings, expanded, facts],
   )
   const ctx = useMemo(() => ({ facts, cite }), [facts, cite])
   const integ = integrationSlot(state)
   const integrated = integ.status === 'done'
+  const cards = { state, detail, highlight, expanded, setOpen, retryInterpret }
 
   return (
     <CiteProvider value={ctx}>
       <div className="flex flex-col gap-8">
         <QuestionHeader detail={detail} />
-        <p role="status" aria-live="polite" className="min-h-5 text-sm text-muted-foreground">
-          {progressText(state, detail)}
-        </p>
-        <Sections state={state} detail={detail} highlight={highlight} retryInterpret={retryInterpret} />
-        <IntegrationView
-          slot={integ}
-          pending={pendingDivination(state, detail)}
-          onRetry={retryIntegrate}
-        />
-        <FollowupChat
-          divinationId={detail.id}
-          initial={detail.followups.map((f) => ({ id: f.id, role: f.role, content: f.content }))}
-          enabled={integrated}
-          disabledReason={
-            integ.status === 'unavailable'
-              ? '尚未設定 LLM，無法追問。'
-              : '總整合完成後才能追問。'
-          }
-        />
+        <div className="flex flex-col gap-3">
+          <IntegrationView slot={integ} progress={divinationProgress(state, detail)} onRetry={retryIntegrate} />
+          <FollowupChat
+            divinationId={detail.id}
+            initial={detail.followups.map((f) => ({ id: f.id, role: f.role, content: f.content }))}
+            enabled={integrated}
+            disabledReason={
+              integ.status === 'unavailable' ? '還沒設定 LLM，沒辦法追問。' : '總整合出來之後就能追問。'
+            }
+          />
+        </div>
+        <Cards {...cards} kind="divination" />
+        <Cards {...cards} kind="natal" />
         <p className="sr-only" role="status" aria-live="polite">
           {announce}
         </p>
-        <Link href="/ask" className={buttonVariants({ variant: 'outline', className: 'h-11 min-h-11 text-base' })}>
+        <Link href="/" className={buttonVariants({ variant: 'outline', className: 'h-11 min-h-11 text-base' })}>
           再問一件事
         </Link>
       </div>

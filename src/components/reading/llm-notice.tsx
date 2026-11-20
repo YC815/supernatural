@@ -5,7 +5,7 @@ export function LlmNotice({ compact = false }: { compact?: boolean }) {
       role="note"
       className="rounded-lg border border-dashed border-border bg-muted/40 p-3 text-sm text-muted-foreground"
     >
-      <p className="font-medium text-foreground">尚未設定 LLM，以下只顯示排盤與原典。</p>
+      <p className="font-medium text-foreground">還沒設定 LLM，所以只有排盤和原典。</p>
       {!compact && (
         <p className="mt-1">
           在專案根目錄建立 <code className="rounded bg-muted px-1">.env.local</code>，填入{' '}

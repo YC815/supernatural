@@ -35,7 +35,7 @@ function Message({ message }: { message: ChatMessage }) {
 
 function errorText(err: unknown): string {
   if (err instanceof ApiError && err.status === LLM_UNAVAILABLE) {
-    return '尚未設定 LLM，無法追問。請見 README「設定 LLM」。'
+    return '還沒設定 LLM，沒辦法追問。請見 README「設定 LLM」。'
   }
   return err instanceof Error ? err.message : '追問失敗'
 }
@@ -91,7 +91,7 @@ export function FollowupChat({
   }
 
   return (
-    <section aria-labelledby="followup-heading" className="flex flex-col gap-4 rounded-xl border border-border p-5">
+    <section aria-labelledby="followup-heading" className="flex flex-col gap-4 rounded-xl border border-border bg-muted/30 p-5">
       <h2 id="followup-heading" className="text-xl font-semibold">
         追問
       </h2>
@@ -103,7 +103,7 @@ export function FollowupChat({
       >
         {messages.length === 0 && (
           <li className="text-sm text-muted-foreground">
-            想多問哪一點，就在下面寫。回答只根據上面這批排盤與原典，不會重新起卦。
+            還想多問哪一點？直接寫在下面。我只會根據上面這批排盤回答，不會重新起卦。
           </li>
         )}
         {messages.map((m) => (

@@ -39,7 +39,7 @@ function Empty() {
       <p className="text-sm text-muted-foreground">
         每次問事都會存在這裡，之後可以回頭看當時的盤面、原典與解讀。
       </p>
-      <Link href="/ask" className={buttonVariants({ className: 'h-11 min-h-11 px-6 text-base' })}>
+      <Link href="/" className={buttonVariants({ className: 'h-11 min-h-11 px-6 text-base' })}>
         問第一件事
       </Link>
     </div>
@@ -112,7 +112,7 @@ export function HistoryList() {
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-5 py-10 sm:py-14">
       <header className="flex items-end justify-between gap-4">
         <h1 className="text-2xl font-semibold">紀錄</h1>
-        <Link href="/ask" className={buttonVariants({ variant: 'outline', className: 'h-10 min-h-10' })}>
+        <Link href="/" className={buttonVariants({ variant: 'outline', className: 'h-10 min-h-10' })}>
           問一件事
         </Link>
       </header>
