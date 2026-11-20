@@ -8,8 +8,9 @@ const FACES: Record<Bei, [boolean, boolean]> = {
   陰筊: [false, false],
 }
 
-/** 單片筊：凸面朝上＝實心半圓，平面朝上＝扁平的空心片。 */
+/** 單片筊：SVG 半月形（凸面朝上＝實心色塊，平面朝上＝淺底描邊，未擲＝虛線描邊）。 */
 function BeiPiece({ flat, rolling, index }: { flat: boolean | null; rolling: boolean; index: number }) {
+  const crescent = 'M 6 38 A 28 28 0 0 1 62 38 Q 34 26 6 38 Z'
   return (
     <div
       className={cn('flex h-14 w-16 items-end justify-center', rolling && 'bei-toss')}
@@ -18,14 +19,50 @@ function BeiPiece({ flat, rolling, index }: { flat: boolean | null; rolling: boo
         ['--spin' as string]: index === 0 ? 2 : -2,
       }}
     >
-      <div
-        className={cn(
-          'w-full border-2 transition-colors',
-          flat === null && 'h-5 rounded-t-full border-dashed border-border',
-          flat === true && 'h-3 rounded-md border-foreground/50 bg-muted',
-          flat === false && 'h-9 rounded-t-full rounded-b-sm border-primary bg-primary',
+      <svg viewBox="0 0 68 48" className="size-full overflow-visible" aria-hidden>
+        {flat === null && (
+          <path
+            d={crescent}
+            fill="none"
+            stroke="var(--border)"
+            strokeWidth="3"
+            strokeDasharray="5 4"
+            strokeLinejoin="round"
+          />
         )}
-      />
+        {flat === true && (
+          <>
+            <path
+              d={crescent}
+              fill="var(--accent)"
+              stroke="var(--chart-2)"
+              strokeWidth="3.5"
+              strokeLinejoin="round"
+            />
+            <line
+              x1="18"
+              y1="30"
+              x2="50"
+              y2="30"
+              stroke="var(--chart-2)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+          </>
+        )}
+        {flat === false && (
+          <>
+            <path
+              d={crescent}
+              fill="var(--chart-2)"
+              stroke="var(--primary)"
+              strokeWidth="3.5"
+              strokeLinejoin="round"
+            />
+            <circle cx="34" cy="21" r="3" fill="var(--background)" />
+          </>
+        )}
+      </svg>
     </div>
   )
 }
@@ -40,44 +77,98 @@ export function BeiPair({ value, rolling }: { value: Bei | null; rolling: boolea
   )
 }
 
-/** 一支籤：籤號直接寫在籤上。 */
+/** 一支籤：SVG 幾何圓角長籤，頂端塗色塊，籤號標於中央。 */
 export function LotStick({ lot, drop }: { lot: number; drop?: boolean }) {
   return (
-    <div
-      aria-hidden
-      className={cn(
-        'flex h-32 w-10 flex-col items-center justify-center gap-1 rounded-md border-2 border-primary bg-card text-card-foreground',
-        drop && 'lot-drop',
-      )}
-    >
-      <span className="text-lg leading-none font-semibold">{lot}</span>
-      <span className="text-xs text-muted-foreground">籤</span>
+    <div aria-hidden className={cn('h-32 w-10 select-none', drop && 'lot-drop')}>
+      <svg viewBox="0 0 40 128" className="size-full" aria-hidden>
+        <rect
+          x="3"
+          y="3"
+          width="34"
+          height="122"
+          rx="10"
+          fill="var(--card)"
+          stroke="var(--primary)"
+          strokeWidth="3"
+        />
+        <path
+          d="M 3 13 A 10 10 0 0 1 13 3 L 27 3 A 10 10 0 0 1 37 13 L 37 26 L 3 26 Z"
+          fill="var(--chart-2)"
+          stroke="var(--primary)"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <circle cx="20" cy="14.5" r="3.5" fill="var(--background)" />
+        <text
+          x="20"
+          y="64"
+          textAnchor="middle"
+          dominantBaseline="central"
+          fontSize="16"
+          fontWeight="700"
+          fill="var(--card-foreground)"
+        >
+          {lot}
+        </text>
+        <polygon points="20,92 25,99 20,106 15,99" fill="var(--chart-4)" />
+      </svg>
     </div>
   )
 }
 
 const STICKS = [
-  { left: '18%', h: 'h-14' },
-  { left: '34%', h: 'h-16' },
-  { left: '50%', h: 'h-12' },
-  { left: '66%', h: 'h-[3.75rem]' },
-  { left: '80%', h: 'h-14' },
+  { x: 20, y: 12, color: 'var(--chart-2)' },
+  { x: 32, y: 6, color: 'var(--chart-4)' },
+  { x: 44, y: 16, color: 'var(--chart-3)' },
+  { x: 56, y: 8, color: 'var(--chart-5)' },
+  { x: 68, y: 14, color: 'var(--chart-2)' },
 ]
 
-/** 籤筒：搖動時整體左右傾斜。 */
+/** 籤筒：SVG 幾何筒身與多色幾何籤枝，搖動時整體左右傾斜。 */
 export function LotTube({ shaking }: { shaking: boolean }) {
   return (
-    <div className={cn('relative h-36 w-24 origin-bottom', shaking && 'qian-shake')} aria-hidden>
-      {STICKS.map((s) => (
-        <span
-          key={s.left}
-          className={cn('absolute bottom-16 w-1.5 rounded-full bg-foreground/40', s.h)}
-          style={{ left: s.left }}
+    <div className={cn('relative h-36 w-24 origin-bottom select-none', shaking && 'qian-shake')} aria-hidden>
+      <svg viewBox="0 0 96 144" className="size-full" aria-hidden>
+        {STICKS.map((s) => (
+          <g key={s.x}>
+            <rect
+              x={s.x}
+              y={s.y}
+              width="8"
+              height="52"
+              rx="4"
+              fill="var(--card)"
+              stroke="var(--primary)"
+              strokeWidth="2.5"
+            />
+            <circle cx={s.x + 4} cy={s.y + 6} r="2.5" fill={s.color} />
+          </g>
+        ))}
+        <rect
+          x="10"
+          y="48"
+          width="76"
+          height="90"
+          rx="16"
+          fill="var(--secondary)"
+          stroke="var(--primary)"
+          strokeWidth="3.5"
         />
-      ))}
-      <div className="absolute inset-x-0 bottom-0 flex h-24 items-center justify-center rounded-b-2xl rounded-t-md border-2 border-primary bg-card text-2xl text-muted-foreground">
-        籤
-      </div>
+        <rect
+          x="6"
+          y="44"
+          width="84"
+          height="12"
+          rx="6"
+          fill="var(--chart-4)"
+          stroke="var(--primary)"
+          strokeWidth="3"
+        />
+        <circle cx="48" cy="96" r="18" fill="var(--card)" stroke="var(--primary)" strokeWidth="3" />
+        <polygon points="48,84 58,96 48,108 38,96" fill="var(--chart-2)" />
+        <circle cx="48" cy="96" r="4" fill="var(--card)" />
+      </svg>
     </div>
   )
 }

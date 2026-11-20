@@ -107,7 +107,7 @@ Next.js、shadcn/ui、Vercel AI SDK（`ai`）、SQLite + Drizzle、vitest、pnpm
 
 ## 素材
 
-- **塔羅牌圖**：用 Rider-Waite-Smith 1909 原版（Pamela Colman Smith 繪），美國公有領域。放 `public/tarot/`，README 註明來源。不要用 1971 年以後重新上色、仍受版權保護的版本。
+- **塔羅牌圖**：牌面為程式繪製的幾何 SVG（見 `src/components/tarot/`），不使用外部掃描牌圖。
 - **原典白話譯文**：由 LLM 一次產生，存進 `src/data/`，標 `translator: 'llm'`，可以人工抽查。執行時不即時翻譯，確保每次解讀用的譯文都一樣。原文欄位一字不改。
 
 ## 架構

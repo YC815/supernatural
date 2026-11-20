@@ -38,6 +38,17 @@ const TRIGRAM_BY_BITS: Record<string, Trigram> = {
   '110': { name: '兌', nature: '澤', symbol: '☱' },
 }
 
+const TRIGRAM_BITS: Record<string, [boolean, boolean, boolean]> = {
+  乾: [true, true, true],
+  坤: [false, false, false],
+  震: [true, false, false],
+  巽: [false, true, true],
+  坎: [false, true, false],
+  離: [true, false, true],
+  艮: [false, false, true],
+  兌: [true, true, false],
+}
+
 /** 三爻皆已定才有卦；否則 null。 */
 export function trigramOf(lines: (LineSpec | null)[]): Trigram | null {
   if (lines.some((l) => l === null)) return null
@@ -50,13 +61,26 @@ export function trigramCaption(upper: Trigram, lower: Trigram, name: string): st
   return `上${upper.name}下${lower.name} · ${full}`
 }
 
-const bar = 'h-2.5 rounded-full'
-const BAR_PLAIN =
-  'bg-gradient-to-b from-foreground/85 to-foreground/55 shadow-[0_1px_1px_rgb(0_0_0/0.25)]'
-const BAR_CHANGING =
-  'bg-gradient-to-b from-primary to-primary/70 shadow-[0_0_10px_1px_var(--primary)] line-glow'
+const bar = 'h-3 rounded-full'
+const BAR_PLAIN = 'bg-primary'
+const BAR_CHANGING = 'bg-chart-2 line-glow'
 
-/** 單一爻線。陽＝整條，陰＝中間斷開，變爻有色與微光並標 ○／×。 */
+function ChangingMark({ yang }: { yang: boolean }) {
+  return (
+    <svg viewBox="0 0 20 20" className="size-4 text-chart-2" aria-hidden>
+      {yang ? (
+        <circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" strokeWidth="3" />
+      ) : (
+        <g stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+          <line x1="5" y1="5" x2="15" y2="15" />
+          <line x1="15" y1="5" x2="5" y2="15" />
+        </g>
+      )}
+    </svg>
+  )
+}
+
+/** 單一爻線。陽＝整條，陰＝中間斷開，變爻用輔色並標幾何 ○／×。 */
 export function LineBar({ spec, rise }: { spec: LineSpec; rise?: boolean }) {
   const tone = spec.changing ? BAR_CHANGING : BAR_PLAIN
   return (
@@ -69,19 +93,19 @@ export function LineBar({ spec, rise }: { spec: LineSpec; rise?: boolean }) {
           <span className={cn(bar, tone, 'w-full')} />
         ) : (
           <>
-            <span className={cn(bar, tone, 'w-[45%]')} />
-            <span className={cn(bar, tone, 'w-[45%]')} />
+            <span className={cn(bar, tone, 'w-[44%]')} />
+            <span className={cn(bar, tone, 'w-[44%]')} />
           </>
         )}
       </div>
       <span
         aria-hidden
         className={cn(
-          'w-5 shrink-0 text-center font-mono text-sm font-bold text-primary',
+          'flex w-5 shrink-0 items-center justify-center',
           !spec.changing && 'invisible',
         )}
       >
-        {spec.yang ? '○' : '×'}
+        <ChangingMark yang={spec.yang} />
       </span>
     </div>
   )
@@ -90,9 +114,31 @@ export function LineBar({ spec, rise }: { spec: LineSpec; rise?: boolean }) {
 export function EmptyRow() {
   return (
     <div className="flex h-5 items-center gap-3">
-      <span className="h-2.5 w-full rounded-full border border-dashed border-border" />
+      <span className="h-3 w-full rounded-full border-2 border-dashed border-border" />
       <span className="w-5 shrink-0" />
     </div>
+  )
+}
+
+/** 八卦小 SVG 圖示（上爻在頂、初爻在底）。 */
+function TrigramSvg({ name }: { name: string }) {
+  const bits = TRIGRAM_BITS[name]
+  if (!bits) return null
+  const rows = [bits[2], bits[1], bits[0]]
+  return (
+    <svg viewBox="0 0 28 18" className="h-4 w-6 text-primary" aria-hidden>
+      {rows.map((yang, i) => {
+        const y = i * 6 + 1
+        return yang ? (
+          <rect key={i} x="2" y={y} width="24" height="3.5" rx="1.75" fill="currentColor" />
+        ) : (
+          <g key={i} fill="currentColor">
+            <rect x="2" y={y} width="10" height="3.5" rx="1.75" />
+            <rect x="16" y={y} width="10" height="3.5" rx="1.75" />
+          </g>
+        )
+      })}
+    </svg>
   )
 }
 
@@ -101,13 +147,13 @@ function TrigramLabel({ role, trigram }: { role: string; trigram: Trigram | null
   return (
     <div
       className={cn(
-        'flex h-[68px] w-16 shrink-0 flex-col items-center justify-center rounded-md border border-border/60 text-center transition-opacity',
+        'flex h-[68px] w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border-2 border-border bg-card text-center transition-opacity',
         !trigram && 'opacity-0',
       )}
     >
       <span className="text-[10px] tracking-widest text-muted-foreground">{role}</span>
-      <span className="text-lg leading-6">{trigram?.symbol ?? '·'}</span>
-      <span className="text-xs">{trigram ? `${trigram.name} ${trigram.nature}` : '·'}</span>
+      {trigram ? <TrigramSvg name={trigram.name} /> : <span className="text-lg leading-4">·</span>}
+      <span className="text-xs font-medium">{trigram ? `${trigram.name} ${trigram.nature}` : '·'}</span>
     </div>
   )
 }
