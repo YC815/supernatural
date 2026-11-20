@@ -2,19 +2,13 @@
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { Reading } from '@/core/types'
 import type { Stage1 } from '@/llm/schemas'
-import { cn } from '@/lib/utils'
 import { chartViewByEngine } from './chart-views'
-import { CiteButtons } from './citations'
 import { ENGINE_META, engineName } from './engines'
 import { FactList } from './fact-list'
 import type { Slot } from './state'
-
-const trigger =
-  'flex w-full cursor-pointer items-start justify-between gap-3 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
 
 /** 收合時的一句話：有解讀就是 verdict，其餘是狀態。 */
 function Verdict({ slot }: { slot: Slot<Stage1> | undefined }) {
@@ -45,75 +39,39 @@ function Points({ slot, onRetry }: { slot: Slot<Stage1> | undefined; onRetry: ()
   return (
     <ul className="flex flex-col gap-3">
       {slot.data.points.map((point, i) => (
-        <li key={i} className="flex flex-col gap-1.5 text-sm leading-7">
-          <span>{point.text}</span>
-          <CiteButtons factIds={point.factIds} />
+        <li key={i} className="text-sm leading-7">
+          {point.text}
         </li>
       ))}
     </ul>
   )
 }
 
-/** 一套術數的精簡卡片：收合只看名稱、迷你盤面、一句 verdict；展開才有白話 points 與原典。 */
+/** 一套術數：名稱、盤面、一句話、白話重點、原典，全部攤開。 */
 export function EngineCard({
   reading,
   slot,
-  highlight,
-  open,
-  canonOpen,
-  onOpenChange,
-  onCanonChange,
   onRetry,
 }: {
   reading: Reading
   slot: Slot<Stage1> | undefined
-  highlight: string | null
-  open: boolean
-  canonOpen: boolean
-  onOpenChange: (open: boolean) => void
-  onCanonChange: (open: boolean) => void
   onRetry: () => void
 }) {
   const meta = ENGINE_META[reading.engine]
   const ChartView = chartViewByEngine[reading.engine]
   return (
-    <section
-      aria-labelledby={`engine-${reading.engine}`}
-      className={cn(
-        'flex flex-col gap-4 rounded-xl border border-border p-4',
-        open && 'md:col-span-2',
-      )}
-    >
-      <Collapsible open={open} onOpenChange={onOpenChange} className="flex flex-col gap-4">
-        <CollapsibleTrigger className={trigger}>
-          <span id={`engine-${reading.engine}`} className="flex items-center gap-2 text-lg font-semibold">
-            {meta.name}
-            <Badge variant="outline">{meta.kind === 'divination' ? '看事' : '命盤'}</Badge>
-          </span>
-          <span className="shrink-0 text-xs text-muted-foreground">{open ? '收合' : '展開'}</span>
-        </CollapsibleTrigger>
-
-        {ChartView && (
-          <div className={cn(!open && 'max-h-48 overflow-hidden mask-b-from-60%')}>
-            <ChartView chart={reading.chart} />
-          </div>
-        )}
-
-        <Verdict slot={slot} />
-
-        <CollapsibleContent keepMounted className="flex flex-col gap-5">
-          <Points slot={slot} onRetry={onRetry} />
-          <Collapsible open={canonOpen} onOpenChange={onCanonChange} className="flex flex-col gap-3">
-            <CollapsibleTrigger className={cn(trigger, 'text-sm text-muted-foreground')}>
-              <span>原典斷語（{reading.facts.length}）</span>
-              <span className="text-xs">{canonOpen ? '收合' : '展開'}</span>
-            </CollapsibleTrigger>
-            <CollapsibleContent keepMounted>
-              <FactList facts={reading.facts} highlight={highlight} />
-            </CollapsibleContent>
-          </Collapsible>
-        </CollapsibleContent>
-      </Collapsible>
+    <section aria-labelledby={`engine-${reading.engine}`} className="flex flex-col gap-4 rounded-xl border border-border p-4">
+      <h3 id={`engine-${reading.engine}`} className="flex items-center gap-2 text-lg font-semibold">
+        {meta.name}
+        <Badge variant="outline">{meta.kind === 'divination' ? '看事' : '命盤'}</Badge>
+      </h3>
+      {ChartView && <ChartView chart={reading.chart} />}
+      <Verdict slot={slot} />
+      <Points slot={slot} onRetry={onRetry} />
+      <div className="flex flex-col gap-3">
+        <h4 className="text-sm text-muted-foreground">原典斷語（{reading.facts.length}）</h4>
+        <FactList facts={reading.facts} />
+      </div>
     </section>
   )
 }

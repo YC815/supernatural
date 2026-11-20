@@ -15,6 +15,8 @@ export interface RawBirth {
   /** IANA，例 'Asia/Taipei' */
   timezone: string
   gender: Gender
+  /** 姓名（選填）；空字串視為沒填 */
+  fullName?: string
 }
 
 const MINUTE_MS = 60_000
@@ -171,5 +173,6 @@ export function normalizeBirth(raw: RawBirth): BirthInput {
     longitude: raw.longitude,
     timezone: raw.timezone,
     gender: raw.gender,
+    ...(raw.fullName?.trim() ? { fullName: raw.fullName.trim() } : {}),
   }
 }

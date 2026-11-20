@@ -1,5 +1,5 @@
 import type { Fact, Reading } from '@/core/types'
-import type { Stage1, Stage2 } from './schemas'
+import type { Cited, NatalIntegration, Stage1, Stage2 } from './schemas'
 
 /** 回傳不存在於 facts 的 factId（去重，保持出現順序）。 */
 export function validateStage1(output: Stage1, facts: Fact[]): string[] {
@@ -10,21 +10,33 @@ export function validateStage1(output: Stage1, facts: Fact[]): string[] {
   return [...new Set(bad)]
 }
 
+type Ref = { engine: string; factIds: string[] }
+
+/** 每個引用的 factId 必須存在，且屬於所標的 engine。 */
+function validateRefs(refs: Ref[], readings: Reading[]): string[] {
+  const byEngine = new Map<string, Set<string>>(readings.map((r) => [r.engine, new Set(r.facts.map((f) => f.id))]))
+  const bad = refs.flatMap(({ engine, factIds }) => factIds.filter((id) => !byEngine.get(engine)?.has(id)))
+  return [...new Set(bad)]
+}
+
+const citedRefs = (items: Cited[]): Ref[] => items.flatMap((c) => c.citations)
+const conflictRefs = (items: Stage2['conflicts']): Ref[] => items.flatMap((c) => c.sides)
+
 /** 階段 2：factId 必須存在，且屬於所標的 engine。 */
 export function validateStage2(output: Stage2, readings: Reading[]): string[] {
-  const byEngine = new Map(
-    readings.map((r) => [r.engine, new Set(r.facts.map((f) => f.id))]),
+  return validateRefs(
+    [...citedRefs([...output.consensus, ...output.answer, ...output.advice]), ...conflictRefs(output.conflicts)],
+    readings,
   )
-  const refs = [
-    ...[...output.consensus, ...output.answer, ...output.advice].flatMap((c) =>
-      c.citations.map((x) => ({ engine: x.engine, ids: x.factIds })),
-    ),
-    ...output.conflicts.flatMap((c) =>
-      c.sides.map((s) => ({ engine: s.engine, ids: s.factIds })),
-    ),
-  ]
-  const bad = refs.flatMap(({ engine, ids }) =>
-    ids.filter((id) => !byEngine.get(engine)?.has(id)),
+}
+
+/** 看人總整合：同階段 2 的規則。 */
+export function validateNatalIntegration(output: NatalIntegration, readings: Reading[]): string[] {
+  return validateRefs(
+    [
+      ...citedRefs([...output.portrait, ...output.topics, ...output.consensus, ...output.advice]),
+      ...conflictRefs(output.conflicts),
+    ],
+    readings,
   )
-  return [...new Set(bad)]
 }

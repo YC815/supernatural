@@ -42,6 +42,8 @@ export interface FormFields {
   longitude: string
   timezone: string
   gender: Gender | null
+  /** 姓名學用的完整姓名（選填，與檔案名稱分開） */
+  fullName: string
 }
 
 export const MIN_YEAR = 1900
@@ -302,6 +304,7 @@ export function toRawBirth(f: FormFields, genderFallback?: Gender): ProfileDraft
     longitude: place.longitude,
     timezone: place.timezone,
     gender,
+    ...(f.fullName.trim() ? { fullName: f.fullName.trim() } : {}),
     city: place.city,
     calendar: f.calendar,
   }
@@ -326,6 +329,7 @@ function toRawBirthOnly(raw: ProfileDraft['raw']): RawBirth {
     longitude: raw.longitude,
     timezone: raw.timezone,
     gender: raw.gender,
+    ...(raw.fullName ? { fullName: raw.fullName } : {}),
   }
 }
 
@@ -402,6 +406,7 @@ export const emptyFields: FormFields = {
   longitude: '',
   timezone: '',
   gender: null,
+  fullName: '',
 }
 
 /** 由既有草稿還原表單欄位（農曆草稿的 date 是公曆，要轉回農曆顯示）。 */
@@ -426,5 +431,6 @@ export function fieldsFromDraft(d: ProfileDraft): FormFields {
     longitude: manual ? String(raw.longitude) : '',
     timezone: manual ? raw.timezone : '',
     gender: raw.gender,
+    fullName: raw.fullName ?? '',
   }
 }

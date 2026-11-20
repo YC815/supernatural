@@ -1,5 +1,6 @@
 import type { Fact, QuestionInput, Reading } from '@/core/types'
 import type { Stage0, Stage1, Stage2 } from './schemas'
+import { natalTopicSchema } from './schemas'
 
 export type SafetyFlag = Stage0['safetyFlag']
 
@@ -14,12 +15,14 @@ const CORE_RULES = [
   '每個論點都必須附上 factId；factId 只能取自提供的 facts，不得自創。',
 ]
 
-/** 給使用者看的文字一律像朋友聊天：白話、短句、直接。 */
+/** 給使用者看的文字一律像朋友聊天，而且完全不懂命理的人也看得懂。 */
 const TONE_RULES = [
-  '【口吻】寫給使用者看的每一句話，都要像懂這行的好朋友在跟他聊天：',
+  '【口吻】寫給使用者看的每一句話，都要像懂這行的好朋友在跟他聊天，對方完全不懂命理也要一讀就懂：',
   '- 用台灣日常口語的繁體中文，用「你」稱呼對方，短句，一句講一件事。',
-  '- 不要文言、不要術語堆疊；非用術語不可時，順手用一句白話解釋（例：「變爻，就是這件事正在轉變的地方」）。',
+  '- 句子裡不要出現書名、篇名、卦名、牌名、星曜名、宮位名、十神名、原典原文或 factId；這些出處程式會另外列，你只講它代表的意思。',
+  '- 不要文言、不要術語；真的非提不可，就只提一次，並且馬上用一句白話講它的意思。',
   '- 先講結論，再講為什麼；好消息、壞消息都直說，不要打官腔、不要模稜兩可的套話。',
+  '- 多講具體的生活場景（例：「你開會時常常是最後才開口、但一開口就定調的那個人」），少講抽象形容詞。',
   '- 不要說教、不要罐頭祝福語（例如「祝你一切順利」），也不要嚇人。',
   '- 口吻輕鬆，但不能為了好聽而改變 facts 的意思。',
 ]
@@ -121,6 +124,44 @@ export function stage2Prompt(
       ].join('\n') + safetyNote(safetyFlag),
     user: [
       formatQuestion(question),
+      `## 各套盤面\n${readings.map(formatChart).join('\n')}`,
+      `## 各套 facts（id｜source｜statement）\n${formatAllFacts(readings)}`,
+      `## 各套逐套解讀結果\n${JSON.stringify(stage1Results, null, 2)}`,
+    ].join('\n\n'),
+  }
+}
+
+/** 看人：單套命盤的解讀。這是在認識一個人，不是回答問題。 */
+export function natalStage1Prompt(reading: Reading): PromptPair {
+  return {
+    system: [
+      `你是 ${reading.engine} 命盤的解讀者，要把這張命盤翻成「這個人是怎樣的人」的白話描述。`,
+      ...CORE_RULES,
+      '這是看人，不是問事：使用者沒有問任何具體問題，不要寫成在回答問題，也不要說「關於你的問題」。',
+      '只解讀這一套命盤，不要參考或推測其他術數的結果。',
+      '輸出 verdict（一句話抓住這個人的特質，像朋友第一句就說中你）與 points（每點講一個面向：個性、感情與人際、工作與錢、身體與作息、接下來幾年，盤上沒有的面向就略過；每點附 factIds，至少一個）。',
+      ...TONE_RULES,
+    ].join('\n'),
+    user: [`## 盤面\n${formatChart(reading)}`, `## facts（id｜source｜statement）\n${formatFacts(reading.facts)}`].join('\n\n'),
+  }
+}
+
+/** 看人：所有命盤的總整合。 */
+export function natalIntegrationPrompt(readings: Reading[], stage1Results: Record<string, Stage1>): PromptPair {
+  return {
+    system: [
+      '你把同一個人的幾張命盤合起來，寫成一份「認識你自己」的整體解析。這是看人，不是回答問題。',
+      ...CORE_RULES,
+      '先在心裡逐套看各自說了什麼，再找共識與矛盾；矛盾要攤開寫進 conflicts，列出各方立場，不得抹平或強行調和。',
+      '每個引用都要標明 engine 與 factIds，且 factId 必須屬於該 engine 的 facts。',
+      'portrait：兩三句話，讓人一讀就覺得「這就是我」。',
+      `topics：依序寫這些面向（盤上沒依據的就略過）：${natalTopicSchema.options.join('、')}。每個面向一段，三到五句。`,
+      'consensus：幾套命盤都指向同一件事的地方，用「不只一套盤都說你…」這種講法。',
+      'conflicts：用「八字覺得你…，但占星覺得你…」這種聊天方式講，各方都講清楚，不替誰圓場。',
+      'advice：具體可做的事（做什麼、什麼情況下、注意什麼），不要空泛的心靈雞湯。',
+      ...TONE_RULES,
+    ].join('\n'),
+    user: [
       `## 各套盤面\n${readings.map(formatChart).join('\n')}`,
       `## 各套 facts（id｜source｜statement）\n${formatAllFacts(readings)}`,
       `## 各套逐套解讀結果\n${JSON.stringify(stage1Results, null, 2)}`,

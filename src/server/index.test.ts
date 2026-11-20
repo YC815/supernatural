@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { MockLanguageModelV4 } from 'ai/test'
 import type { LanguageModel } from 'ai'
 import type { BirthInput, Gender } from '@/core/types'
-import { openDb, type Db, type RawBirth } from '@/db'
+import { openDb, setNatalInterpretation, type Db, type RawBirth } from '@/db'
 import type { IchingChart } from '@/engines/iching'
 import {
   askQuestion,
@@ -14,6 +14,8 @@ import {
   getDivinationService,
   getNatalState,
   integrateDivination,
+  integrateNatal,
+  NATAL_PROMPT_VERSION,
   interpretDivination,
   interpretNatal,
   NotFoundError,
@@ -340,6 +342,50 @@ describe('interpretNatal', () => {
   })
 })
 
+describe('interpretNatal：prompt 版本', () => {
+  it('舊版 prompt 存的解讀視同沒有，會重新解讀', async () => {
+    const db = openDb(':memory:')
+    const profile = makeProfile(db)
+    const { readings } = castNatal(makeDeps(db), { profileId: profile.id })
+    const numerology = readings.find((r) => r.engine === 'numerology')!
+    setNatalInterpretation(db, profile.id, 'numerology', numerology.version, stage1(['numerology.lifepath.5']))
+
+    expect(getNatalState(makeDeps(db), { profileId: profile.id }).readings.find((r) => r.reading.engine === 'numerology')?.interpretation).toBeNull()
+    const model = mockJsonModel([stage1(['numerology.lifepath.5'])])
+    await interpretNatal(makeDeps(db, model), { profileId: profile.id, engine: 'numerology' })
+    expect(model.doGenerateCalls).toHaveLength(1)
+  })
+})
+
+describe('integrateNatal', () => {
+  it('整合所有命盤、結果快取在檔案上，第二次不再呼叫 LLM', async () => {
+    const db = openDb(':memory:')
+    const profile = makeProfile(db)
+    const { readings } = castNatal(makeDeps(db), { profileId: profile.id })
+    for (const r of readings) {
+      setNatalInterpretation(db, profile.id, r.engine, r.version, {
+        ...stage1([r.facts[0].id]),
+        promptVersion: NATAL_PROMPT_VERSION,
+      })
+    }
+    const cite = [{ engine: 'numerology', factIds: ['numerology.lifepath.5'] }]
+    const out = {
+      portrait: [{ text: '你是個閒不下來的人', citations: cite }],
+      topics: [{ topic: '個性', text: '喜歡新鮮事', citations: cite }],
+      consensus: [],
+      conflicts: [],
+      advice: [{ text: '給自己留空白', citations: cite }],
+    }
+    const model = mockJsonModel([out])
+    const first = await integrateNatal(makeDeps(db, model), { profileId: profile.id })
+    expect(first).toEqual(out)
+    const second = await integrateNatal(makeDeps(db), { profileId: profile.id })
+    expect(second).toEqual(out)
+    expect(model.doGenerateCalls).toHaveLength(1)
+    expect(getNatalState(makeDeps(db), { profileId: profile.id }).integration).toEqual(out)
+  })
+})
+
 describe('getNatalState', () => {
   it('第一次讀時補排：成功的有盤、時辰不詳的紫微進 failures', () => {
     const db = openDb(':memory:')
@@ -347,7 +393,8 @@ describe('getNatalState', () => {
     const state = getNatalState(makeDeps(db), { profileId: profile.id })
     expect(state.readings.map((r) => r.reading.engine)).toEqual(['bazi', 'natal', 'numerology'])
     expect(state.readings.every((r) => r.interpretation === null)).toBe(true)
-    expect(state.failures.map((f) => f.engine)).toEqual(['ziwei'])
+    expect(state.failures.map((f) => f.engine)).toEqual(['ziwei', 'name'])
+    expect(state.integration).toBeNull()
   })
 
   it('已解讀的盤原樣回傳解讀，不重排', async () => {

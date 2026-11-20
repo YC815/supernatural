@@ -121,6 +121,24 @@ export function ProfileForm({ initial, onSubmit, submitLabel = '儲存個人檔�
         </ToggleGroup>
       </FieldGroup>
 
+      <Field
+        name="fullName"
+        label="姓名（選填，算姓名學用）"
+        htmlFor="profile-fullname"
+        hint="填本名的一到兩字名、單姓或複姓皆可；不填就沒有姓名學。"
+        error={null}
+      >
+        <Input
+          id="profile-fullname"
+          autoComplete="off"
+          maxLength={10}
+          value={fields.fullName}
+          aria-describedby={describedBy('fullName', true, null)}
+          onChange={(e) => dispatch({ type: 'set', patch: { fullName: e.target.value } })}
+          className="h-11 text-base"
+        />
+      </Field>
+
       <NormalizePreview fields={fields} />
 
       <div className="flex flex-col gap-3">

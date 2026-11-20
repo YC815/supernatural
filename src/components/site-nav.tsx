@@ -6,7 +6,8 @@ import { Suspense } from 'react'
 import { cn } from '@/lib/utils'
 
 const LINKS = [
-  { href: '/', label: '問事', also: '/ask' },
+  { href: '/', label: '我' },
+  { href: '/ask', label: '問事' },
   { href: '/profiles', label: '命盤' },
   { href: '/history', label: '紀錄' },
 ] as { href: string; label: string; also?: string }[]

@@ -19,6 +19,7 @@ import {
   listProfiles,
   setDivinationIntegration,
   setDivinationInterpretation,
+  setNatalIntegration,
   setNatalInterpretation,
   updateProfile,
   upsertNatalReading,
@@ -32,10 +33,17 @@ import { reannotate, runAll, type EngineJob, type Failure } from '@/orchestrator
 import {
   followUp,
   integrate,
+  integrateNatalReadings,
+  interpretNatalReading,
   interpretReading,
   understandQuestion,
 } from '@/llm/stages'
-import { engineIdSchema, type Stage0, type Stage1, type Stage2 } from '@/llm/schemas'
+import { engineIdSchema, type NatalIntegration, type Stage0, type Stage1, type Stage2 } from '@/llm/schemas'
+
+/**
+ * 看人解讀的 prompt 版本。改了看人 prompt 就升級，已存的舊解讀與總整合會自動作廢重算。
+ */
+export const NATAL_PROMPT_VERSION = '2'
 
 export class NotFoundError extends Error {
   constructor(message: string) {
@@ -107,18 +115,6 @@ function buildDivinationJobs(question: QuestionInput, rituals: Rituals = {}): En
     input: buildDivinationInput(engine.id, question, rituals[engine.id]),
     chart: rituals[engine.id]?.chart,
   }))
-}
-
-function defaultBirthQuestion(birth: BirthInput): QuestionInput {
-  return {
-    text: '整體命盤解讀',
-    topic: '其他',
-    timeframe: '不限',
-    askedAt: new Date().toISOString(),
-    latitude: birth.latitude,
-    longitude: birth.longitude,
-    timezone: birth.timezone,
-  }
 }
 
 function appendFailure(failures: Failure[], engine: EngineId, err: unknown) {
@@ -313,6 +309,41 @@ export interface NatalReadingState {
 export interface NatalState {
   readings: NatalReadingState[]
   failures: Failure[]
+  /** 看人總整合；還沒算或已過期為 null */
+  integration: NatalIntegration | null
+}
+
+type Stamped<T> = T & { promptVersion?: string }
+
+/** 存檔時蓋上 prompt 版本。 */
+function stamp<T extends object>(value: T): Stamped<T> {
+  return { ...value, promptVersion: NATAL_PROMPT_VERSION }
+}
+
+/** 版本不符的舊解讀視同沒有；回傳時去掉版本欄位。 */
+function unstamp<T>(value: unknown): T | null {
+  if (!value || typeof value !== 'object') return null
+  const { promptVersion, ...rest } = value as Stamped<Record<string, unknown>>
+  return promptVersion === NATAL_PROMPT_VERSION ? (rest as T) : null
+}
+
+interface StoredIntegration {
+  key: string
+  data: NatalIntegration
+}
+
+/** 總整合的快取鍵：prompt 版本＋出生資料＋各盤版本。任何一項變了就重算。 */
+function integrationKey(birth: BirthInput, readings: Reading[]): string {
+  return canonical({
+    prompt: NATAL_PROMPT_VERSION,
+    birth,
+    engines: readings.map((r) => `${r.engine}@${r.version}`),
+  })
+}
+
+function storedIntegration(profile: ProfileRow, readings: Reading[]): NatalIntegration | null {
+  const stored = profile.natalIntegration as StoredIntegration | null
+  return stored?.key === integrationKey(profile.birth, readings) ? stored.data : null
 }
 
 /** key 順序不同也視為相同。 */
@@ -339,7 +370,7 @@ export function getNatalState(deps: Deps, { profileId }: { profileId: string }):
   for (const engine of NATAL_ENGINES) {
     const row = rows.find((r) => r.engine === engine.id && r.version === engine.version)
     if (row && canonical(row.reading.input) === birth) {
-      states.set(engine.id, { reading: row.reading, interpretation: (row.interpretation as Stage1 | null) ?? null })
+      states.set(engine.id, { reading: row.reading, interpretation: unstamp<Stage1>(row.interpretation) })
     } else {
       stale.push(engine)
     }
@@ -353,7 +384,8 @@ export function getNatalState(deps: Deps, { profileId }: { profileId: string }):
   }
 
   const readings = NATAL_ENGINES.flatMap((e) => states.get(e.id) ?? [])
-  return { readings, failures }
+  const integration = storedIntegration(profile, readings.map((r) => r.reading))
+  return { readings, failures, integration }
 }
 
 /** 解讀單一套命盤；已存快取就直接回。 */
@@ -368,12 +400,34 @@ export async function interpretNatal(
   const rows = listNatalReadingsByProfile(deps.db, profileId)
   const row = rows.find((r) => r.engine === engineId)
   if (!row) throw new NotFoundError(`找不到 ${engineId} 的命盤，請先執行排盤`)
-  if (row.interpretation) return row.interpretation as Stage1
+  const cached = unstamp<Stage1>(row.interpretation)
+  if (cached) return cached
 
-  const question = defaultBirthQuestion(profile.birth)
-  const stage1 = await interpretReading(question, row.reading, { model: deps.model })
-  setNatalInterpretation(deps.db, profileId, engineId, row.version, stage1)
+  const stage1 = await interpretNatalReading(row.reading, { model: deps.model })
+  setNatalInterpretation(deps.db, profileId, engineId, row.version, stamp(stage1))
   return stage1
+}
+
+/**
+ * 看人總整合：把排得出來的命盤全部合起來。缺解讀的盤先補解讀（平行），
+ * 結果以 integrationKey 快取在個人檔案上。
+ */
+export async function integrateNatal(deps: Deps, { profileId }: { profileId: string }): Promise<NatalIntegration> {
+  const state = getNatalState(deps, { profileId })
+  if (state.integration) return state.integration
+  if (state.readings.length === 0) throw new BadRequestError('沒有任何排得出來的命盤，無法整合')
+
+  const interpretations = await Promise.all(
+    state.readings.map(
+      async ({ reading, interpretation }) =>
+        [reading.engine, interpretation ?? (await interpretNatal(deps, { profileId, engine: reading.engine }))] as const,
+    ),
+  )
+  const readings = state.readings.map((r) => r.reading)
+  const data = await integrateNatalReadings(readings, Object.fromEntries(interpretations), { model: deps.model })
+  const profile = getProfile(deps.db, profileId)
+  if (profile) setNatalIntegration(deps.db, profileId, { key: integrationKey(profile.birth, readings), data } satisfies StoredIntegration)
+  return data
 }
 
 // ---------- profiles（薄包裝，方便 route handler 統一錯誤處理）----------

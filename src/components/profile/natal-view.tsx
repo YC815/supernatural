@@ -19,6 +19,7 @@ const TABS: { engine: EngineId; label: string }[] = [
   { engine: 'ziwei', label: '紫微斗數' },
   { engine: 'natal', label: '西洋占星' },
   { engine: 'numerology', label: '生命靈數' },
+  { engine: 'name', label: '姓名學' },
 ]
 
 function Summary({ profile }: { profile: ProfileResponse }) {

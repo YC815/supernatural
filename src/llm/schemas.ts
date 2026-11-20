@@ -12,6 +12,7 @@ export const engineIdSchema = z.enum([
   'ziwei',
   'natal',
   'numerology',
+  'name',
 ])
 
 /** 階段 0：問題理解 */
@@ -49,21 +50,35 @@ const citedSchema = z.object({
 })
 export type Cited = z.infer<typeof citedSchema>
 
+const conflictsSchema = z.array(
+  z.object({
+    text: z.string(),
+    sides: z.array(
+      z.object({
+        engine: engineIdSchema,
+        position: z.string(),
+        factIds: z.array(z.string()),
+      }),
+    ),
+  }),
+)
+
 export const stage2Schema = z.object({
   consensus: z.array(citedSchema),
-  conflicts: z.array(
-    z.object({
-      text: z.string(),
-      sides: z.array(
-        z.object({
-          engine: engineIdSchema,
-          position: z.string(),
-          factIds: z.array(z.string()),
-        }),
-      ),
-    }),
-  ),
+  conflicts: conflictsSchema,
   answer: z.array(citedSchema),
   advice: z.array(citedSchema),
 })
 export type Stage2 = z.infer<typeof stage2Schema>
+
+/** 看人總整合：把所有命盤合起來描述這個人。 */
+export const natalTopicSchema = z.enum(['個性', '感情與人際', '工作與錢', '身體與作息', '接下來幾年'])
+export const natalIntegrationSchema = z.object({
+  /** 兩三句話認識你 */
+  portrait: z.array(citedSchema),
+  topics: z.array(citedSchema.extend({ topic: natalTopicSchema })),
+  consensus: z.array(citedSchema),
+  conflicts: conflictsSchema,
+  advice: z.array(citedSchema),
+})
+export type NatalIntegration = z.infer<typeof natalIntegrationSchema>

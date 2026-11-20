@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateStage1, validateStage2 } from './citations'
+import { validateNatalIntegration, validateStage1, validateStage2 } from './citations'
 import { ichingReading, tarotReading } from './fixtures.test-util'
 import type { Stage2 } from './schemas'
 
@@ -57,5 +57,18 @@ describe('validateStage2', () => {
       advice: [],
     }
     expect(validateStage2(out, readings)).toEqual(['iching.hex.1'])
+  })
+})
+
+describe('validateNatalIntegration', () => {
+  it('檢查 portrait、topics、conflicts 的 id 與 engine 歸屬', () => {
+    const out = {
+      portrait: [{ text: 'p', citations: [{ engine: 'iching' as const, factIds: ['iching.hex.1'] }] }],
+      topics: [{ topic: '個性' as const, text: 't', citations: [{ engine: 'tarot' as const, factIds: ['iching.hex.1'] }] }],
+      consensus: [],
+      conflicts: [{ text: 'c', sides: [{ engine: 'iching' as const, position: 'x', factIds: ['bad.9'] }] }],
+      advice: [],
+    }
+    expect(validateNatalIntegration(out, readings)).toEqual(['iching.hex.1', 'bad.9'])
   })
 })

@@ -1,10 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
 import type { NatalReadingState } from '@/app/api/contracts'
 import { renderNatalChart } from '@/components/natal-charts'
-import { FactList, factDomId } from '@/components/reading/fact-list'
+import { FactList } from '@/components/reading/fact-list'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { buttonVariants } from '@/components/ui/button'
 import type { EngineId } from '@/core/types'
@@ -19,16 +18,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       {children}
     </section>
   )
-}
-
-/** 捲到原典並聚焦，讓鍵盤與螢幕閱讀器使用者也到得了。 */
-function revealFact(id: string) {
-  const el = document.getElementById(factDomId(id))
-  if (!el) return
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
-  el.tabIndex = -1
-  el.focus({ preventScroll: true })
 }
 
 export function FailedPanel({ label, failure, profileId }: { label: string; failure: Failure; profileId: string }) {
@@ -56,26 +45,20 @@ export function NatalPanel({
   interpretation: InterpretState
   onRetry(): void
 }) {
-  const [highlight, setHighlight] = useState<string | null>(null)
   const { reading } = item
-
-  function cite(id: string) {
-    setHighlight(id)
-    revealFact(id)
-  }
 
   return (
     <div className="flex flex-col gap-10">
+      <Section title="白話解讀">
+        <Interpretation state={interpretation} onRetry={onRetry} />
+      </Section>
       <Section title="盤面">{renderNatalChart(engine, reading.chart)}</Section>
       <Section title="原典斷語">
         {reading.facts.length > 0 ? (
-          <FactList facts={reading.facts} highlight={highlight} />
+          <FactList facts={reading.facts} />
         ) : (
           <p className="text-sm text-muted-foreground">這張盤沒有對應的原典斷語。</p>
         )}
-      </Section>
-      <Section title="白話解讀">
-        <Interpretation state={interpretation} facts={reading.facts} onCite={cite} onRetry={onRetry} />
       </Section>
     </div>
   )

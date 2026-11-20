@@ -2,6 +2,7 @@
 import type {
   CastNatalResponse,
   CreateProfileRequest,
+  IntegrateNatalResponse,
   InterpretNatalResponse,
   NatalStateResponse,
   ProfileListResponse,
@@ -54,6 +55,8 @@ export const profilesApi = {
     request<InterpretNatalResponse>(`${profileUrl(id)}/natal/${encodeURIComponent(engine)}/interpret`, {
       method: 'POST',
     }),
+  integrate: (id: string) =>
+    request<IntegrateNatalResponse>(`${profileUrl(id)}/natal/integrate`, { method: 'POST' }),
 }
 
 /** 用 draft 還原表單初始值（DB 存的 rawBirth 與 birth）。 */

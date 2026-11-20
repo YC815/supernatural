@@ -1,6 +1,7 @@
 import { createElement, type ComponentType, type ReactNode } from 'react'
 import type { EngineId } from '@/core/types'
 import { BaziChartView } from './bazi/bazi-chart'
+import { NameChartView } from './name/name-chart'
 import { NatalChartView } from './natal/natal-chart'
 import { NumerologyChartView } from './numerology/numerology-chart'
 import { ZiweiChartView } from './ziwei/ziwei-chart'
@@ -15,6 +16,7 @@ export const NATAL_CHART_VIEWS: Partial<Record<EngineId, ComponentType<{ chart: 
   ziwei: ZiweiChartView,
   natal: NatalChartView,
   numerology: NumerologyChartView,
+  name: NameChartView,
 }
 
 /** 沒有對應盤面元件的 engine 回傳 null。chart 來自 engine 本身排的盤，型別由呼叫端保證。 */

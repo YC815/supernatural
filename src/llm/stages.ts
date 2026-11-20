@@ -2,9 +2,11 @@ import { generateText, Output, streamText } from 'ai'
 import type { LanguageModel, ModelMessage } from 'ai'
 import type { z } from 'zod'
 import type { QuestionInput, Reading } from '@/core/types'
-import { validateStage1, validateStage2 } from './citations'
+import { validateNatalIntegration, validateStage1, validateStage2 } from './citations'
 import { getModel } from './config'
 import {
+  natalIntegrationPrompt,
+  natalStage1Prompt,
   retryFeedback,
   stage0Prompt,
   stage1Prompt,
@@ -14,9 +16,11 @@ import {
   type SafetyFlag,
 } from './prompts'
 import {
+  natalIntegrationSchema,
   stage0Schema,
   stage1Schema,
   stage2Schema,
+  type NatalIntegration,
   type Stage0,
   type Stage1,
   type Stage2,
@@ -110,6 +114,30 @@ export function integrate(
     schema: stage2Schema,
     prompt: stage2Prompt(question, readings, stage1Results, opts.safetyFlag),
     validate: (out) => validateStage2(out, readings),
+  })
+}
+
+/** 看人：單套命盤解讀。 */
+export function interpretNatalReading(reading: Reading, opts: StageOptions = {}): Promise<Stage1> {
+  return generateCited({
+    model: opts.model ?? getModel('standard'),
+    schema: stage1Schema,
+    prompt: natalStage1Prompt(reading),
+    validate: (out) => validateStage1(out, reading.facts),
+  })
+}
+
+/** 看人：所有命盤總整合。stage1Results 以 engine id 為鍵。 */
+export function integrateNatalReadings(
+  readings: Reading[],
+  stage1Results: Record<string, Stage1>,
+  opts: StageOptions = {},
+): Promise<NatalIntegration> {
+  return generateCited({
+    model: opts.model ?? getModel('strong'),
+    schema: natalIntegrationSchema,
+    prompt: natalIntegrationPrompt(readings, stage1Results),
+    validate: (out) => validateNatalIntegration(out, readings),
   })
 }
 

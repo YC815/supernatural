@@ -83,6 +83,11 @@ export function updateProfile(
     .get()
 }
 
+/** 寫入看人總整合快取；不動 updatedAt（這是衍生資料，不是使用者編輯）。 */
+export function setNatalIntegration(db: Db, id: string, value: unknown): void {
+  db.update(profiles).set({ natalIntegration: value }).where(eq(profiles.id, id)).run()
+}
+
 export function deleteProfile(db: Db, id: string): boolean {
   return db.delete(profiles).where(eq(profiles.id, id)).returning().all().length > 0
 }

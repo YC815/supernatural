@@ -1,5 +1,5 @@
-import { AskFlow } from '@/components/ask/ask-flow'
+import { MeView } from '@/components/home/me-view'
 
 export default function Home() {
-  return <AskFlow />
+  return <MeView />
 }

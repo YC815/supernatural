@@ -10,6 +10,7 @@ export type EngineId =
   | 'ziwei'
   | 'natal'
   | 'numerology'
+  | 'name'
 
 export type EngineKind = 'natal' | 'divination'
 
@@ -86,6 +87,8 @@ export interface BirthInput {
   longitude: number
   timezone: string
   gender: Gender
+  /** 姓名（算姓名學用）；沒填就不要出現這個 key，避免既有命盤被判定過期 */
+  fullName?: string
 }
 
 /** 看事：一次提問。 */

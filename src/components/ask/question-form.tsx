@@ -5,7 +5,6 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import type { ProfileListResponse } from '@/app/api/contracts'
 import { Button } from '@/components/ui/button'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -147,7 +146,6 @@ export function QuestionForm({
   onBegin: () => void
 }) {
   const profiles = useProfiles((profileId) => dispatch({ type: 'form', patch: { profileId } }))
-  const [advanced, setAdvanced] = useState(false)
   const chooseProfile = (profileId: string) => {
     saveLastProfile(profileId)
     dispatch({ type: 'form', patch: { profileId } })
@@ -181,12 +179,7 @@ export function QuestionForm({
         開始
       </Button>
 
-      <Collapsible open={advanced} onOpenChange={setAdvanced}>
-        <CollapsibleTrigger className="cursor-pointer text-sm text-muted-foreground underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
-          進階{advanced ? '（收起）' : ''}
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <div className="mt-4 flex flex-col gap-5 rounded-xl border border-border p-4">
+          <div className="flex flex-col gap-5 rounded-xl border border-border p-4">
             <Field title="類別（自動＝讓 LLM 判斷）">
               <Group
                 label="類別"
@@ -212,8 +205,6 @@ export function QuestionForm({
               />
             </Field>
           </div>
-        </CollapsibleContent>
-      </Collapsible>
     </form>
   )
 }

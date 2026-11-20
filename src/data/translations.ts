@@ -19,6 +19,8 @@ const BY_ENGINE: Record<EngineId, (id: string) => string | undefined> = {
   ziwei,
   natal: astro,
   numerology,
+  /** 姓名學解說本身是白話，沒有譯文 */
+  name: () => undefined,
 }
 
 /** Fact id 的第一段就是 engine id。查不到譯文回 undefined。 */

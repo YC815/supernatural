@@ -5,6 +5,7 @@ import { bazi } from '@/engines/bazi'
 import { horary } from '@/engines/horary'
 import { iching } from '@/engines/iching'
 import { meihua } from '@/engines/meihua'
+import { name } from '@/engines/name'
 import { natal } from '@/engines/natal'
 import { numerology } from '@/engines/numerology'
 import { qian } from '@/engines/qian'
@@ -28,6 +29,7 @@ export const NATAL_ENGINES: Engine<unknown, unknown>[] = [
   asEngine(ziwei),
   asEngine(natal),
   asEngine(numerology),
+  asEngine(name),
 ]
 
 const ALL_ENGINES = [...DIVINATION_ENGINES, ...NATAL_ENGINES]

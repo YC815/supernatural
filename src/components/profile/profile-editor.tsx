@@ -12,7 +12,7 @@ import { ListSkeleton, LoadError } from './status'
 import { useLoad } from './use-load'
 
 const BIRTH_KEYS: (keyof BirthInput)[] = [
-  'instant', 'localCivil', 'trueSolar', 'timeKnown', 'latitude', 'longitude', 'timezone', 'gender',
+  'instant', 'localCivil', 'trueSolar', 'timeKnown', 'latitude', 'longitude', 'timezone', 'gender', 'fullName',
 ]
 
 const sameBirth = (a: BirthInput, b: BirthInput) => BIRTH_KEYS.every((k) => a[k] === b[k])

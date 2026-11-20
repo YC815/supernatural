@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ichingReading, question, tarotReading } from './fixtures.test-util'
-import { stage0Prompt, stage1Prompt, stage2Prompt, stage3System } from './prompts'
+import { natalIntegrationPrompt, natalStage1Prompt, stage0Prompt, stage1Prompt, stage2Prompt, stage3System } from './prompts'
 
 const readings = [ichingReading, tarotReading]
 const allIds = readings.flatMap((r) => r.facts.map((f) => f.id))
@@ -37,6 +37,20 @@ describe('prompts', () => {
     expect(stage1Prompt(question, ichingReading).system).toContain('【口吻】')
     expect(stage2Prompt(question, readings, {}).system).toContain('【口吻】')
     expect(stage3System(question, readings, stage2Out)).toContain('【口吻】')
+  })
+  it('看人：明說不是問事、帶口吻規則、不帶問題', () => {
+    const one = natalStage1Prompt(ichingReading)
+    expect(one.system).toContain('這是看人，不是問事')
+    expect(one.system).toContain('【口吻】')
+    expect(one.user).not.toContain('問題：')
+    for (const f of ichingReading.facts) expect(one.user).toContain(f.id)
+    const all = natalIntegrationPrompt(readings, {})
+    expect(all.system).toContain('不得抹平')
+    expect(all.system).toContain('個性')
+    for (const id of allIds) expect(all.user).toContain(id)
+  })
+  it('口吻規則禁止在句子裡放出處與術語', () => {
+    expect(stage1Prompt(question, ichingReading).system).toContain('不要出現書名')
   })
   it('階段 0：說明安全旗標與不得占卜', () => {
     const { system } = stage0Prompt('x')

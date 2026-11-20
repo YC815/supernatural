@@ -5,7 +5,7 @@
 
 import { z } from 'zod'
 import type { BirthInput, EngineId, QuestionInput, Reading } from '@/core/types'
-import type { Stage0, Stage1, Stage2 } from '@/llm/schemas'
+import type { NatalIntegration, Stage0, Stage1, Stage2 } from '@/llm/schemas'
 import type { Failure } from '@/orchestrator'
 
 const placeSchema = z.object({
@@ -112,6 +112,7 @@ export const rawBirthSchema = z.object({
   longitude: longitudeSchema,
   timezone: timezoneSchema,
   gender: genderSchema,
+  fullName: z.string().trim().min(1).max(10).optional(),
   calendar: z.enum(['solar', 'lunar']),
 })
 
@@ -125,6 +126,7 @@ export const birthSchema = z.object({
   longitude: longitudeSchema,
   timezone: timezoneSchema,
   gender: genderSchema,
+  fullName: z.string().trim().min(1).max(10).optional(),
 })
 
 // GET|POST /api/profiles
@@ -160,6 +162,8 @@ export type NatalReadingState = {
 }
 export type NatalStateResponse = {
   readings: NatalReadingState[]
+  /** 看人總整合；還沒算或已過期為 null */
+  integration: NatalIntegration | null
   failures: Failure[]
 }
 
@@ -171,3 +175,6 @@ export type CastNatalResponse = {
 
 // POST /api/profiles/[id]/natal/[engine]/interpret
 export type InterpretNatalResponse = Stage1
+
+// POST /api/profiles/[id]/natal/integrate：缺的解讀會先補，結果有快取
+export type IntegrateNatalResponse = NatalIntegration

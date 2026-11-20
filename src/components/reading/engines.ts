@@ -16,6 +16,7 @@ export const ENGINE_META: Record<EngineId, EngineMeta> = {
   ziwei: { name: '紫微斗數', kind: 'natal' },
   natal: { name: '西洋占星本命盤', kind: 'natal' },
   numerology: { name: '生命靈數', kind: 'natal' },
+  name: { name: '姓名學', kind: 'natal' },
 }
 
 /** 顯示順序：看事五套在前，命盤在後。 */
@@ -29,6 +30,7 @@ export const ENGINE_ORDER: EngineId[] = [
   'ziwei',
   'natal',
   'numerology',
+  'name',
 ]
 
 export const isDivinationEngine = (id: EngineId): boolean => ENGINE_META[id].kind === 'divination'

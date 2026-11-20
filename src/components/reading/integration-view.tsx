@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 import type { Cited, Stage2 } from '@/llm/schemas'
-import { CiteButtons, EngineTag } from './citations'
+import { engineName } from './engines'
 import { LlmNotice } from './llm-notice'
 import type { Slot } from './state'
 
@@ -16,16 +16,8 @@ function CitedList({ title, items, lead = false }: { title: string; items: Cited
       <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
       <ul className="flex flex-col gap-4">
         {items.map((item, i) => (
-          <li key={i} className="flex flex-col gap-2">
-            <p className={cn(lead ? 'text-xl leading-9 font-medium' : 'leading-8')}>{item.text}</p>
-            <div className="flex flex-col gap-1.5">
-              {item.citations.map((c, j) => (
-                <div key={j} className="flex flex-wrap items-center gap-1.5">
-                  <EngineTag engine={c.engine} />
-                  <CiteButtons factIds={c.factIds} />
-                </div>
-              ))}
-            </div>
+          <li key={i} className={cn(lead ? 'text-xl leading-9 font-medium' : 'leading-8')}>
+            {item.text}
           </li>
         ))}
       </ul>
@@ -46,9 +38,8 @@ function Conflicts({ items }: { items: Stage2['conflicts'] }) {
             <div className="grid gap-3 sm:grid-cols-2">
               {conflict.sides.map((side, j) => (
                 <div key={j} className="flex flex-col gap-2 rounded-md bg-muted/40 p-3">
-                  <EngineTag engine={side.engine} />
+                  <p className="text-sm font-medium">{engineName(side.engine)}</p>
                   <p className="text-sm leading-7">{side.position}</p>
-                  <CiteButtons factIds={side.factIds} />
                 </div>
               ))}
             </div>

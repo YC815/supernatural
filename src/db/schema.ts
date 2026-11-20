@@ -25,6 +25,8 @@ export const profiles = sqliteTable('profiles', {
   name: text('name').notNull(),
   rawBirth: json<RawBirth>('raw_birth').notNull(),
   birth: json<BirthInput>('birth').notNull(),
+  /** 看人總整合快取：{ key, data }；key 不符就重算（LLM 型別在別處，這裡不綁） */
+  natalIntegration: json<unknown>('natal_integration'),
   createdAt: createdAt(),
   updatedAt: text('updated_at').notNull(),
 })
