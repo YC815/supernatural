@@ -175,6 +175,29 @@ describe('createDivinationSession', () => {
     expect(ichingReading?.chart).toEqual(ichingChart)
   })
 
+  it('儀式的 clickTimes 與前端 seed 會存進 db', () => {
+    const db = openDb(':memory:')
+    const deps = makeDeps(db)
+    const question = {
+      text: '測試',
+      topic: '其他' as const,
+      timeframe: '不限' as const,
+      askedAt: '2026-01-01T00:00:00.000Z',
+      latitude: 25.03,
+      longitude: 121.56,
+      timezone: 'Asia/Taipei',
+    }
+    const { id } = createDivinationSession(deps, {
+      question,
+      focus: { topic: '其他', timeframe: '不限' },
+      seed: 'client-seed',
+      rituals: { qian: { clickTimes: [1, 2, 3] } },
+    })
+    const row = getDivinationService(deps, id)
+    expect(row.seed).toBe('client-seed')
+    expect(row.ritual).toEqual({ qian: { clickTimes: [1, 2, 3] } })
+  })
+
   it('帶入 profileId 時把命盤重新標註後一併回傳', () => {
     const db = openDb(':memory:')
     const profile = makeProfile(db)

@@ -1,0 +1,28 @@
+import type { Metadata } from 'next'
+import { Suspense } from 'react'
+import { DivinationView } from '@/components/reading/divination-view'
+
+export const metadata: Metadata = {
+  title: '占卜結果',
+}
+
+function Fallback() {
+  return (
+    <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-14">
+      <p role="status" className="text-sm text-muted-foreground">
+        讀取占卜紀錄…
+      </p>
+    </main>
+  )
+}
+
+// cacheComponents：params 在 prerender 時未知，必須包在 Suspense 內再 await。
+export default function DivinationPage({ params }: PageProps<'/divinations/[id]'>) {
+  return (
+    <Suspense fallback={<Fallback />}>
+      {params.then(({ id }) => (
+        <DivinationView id={id} />
+      ))}
+    </Suspense>
+  )
+}

@@ -5,12 +5,11 @@ import type { QianChart } from '@/engines/qian'
 
 const delay = (ms: number) => ({ animationDelay: `${ms}ms` })
 
-export function QianResult({ chart, facts }: { chart: QianChart; facts: Fact[] }) {
+/** 籤號盤面，不含籤詩原文。 */
+export function QianChartView({ chart }: { chart: QianChart }) {
   const lot = lotByNumber(chart.lot)
   const redraws = chart.draws.length - 1
-
   return (
-    <div className="flex flex-col gap-10">
       <section className="fade-seq flex flex-col items-center gap-3 text-center" style={delay(0)}>
         <span className="text-xs tracking-widest text-muted-foreground">觀音一百籤</span>
         <h3 className="text-4xl font-semibold">第 {chart.lot} 籤</h3>
@@ -21,6 +20,13 @@ export function QianResult({ chart, facts }: { chart: QianChart; facts: Fact[] }
           {redraws > 0 ? `，重抽 ${redraws} 次` : ''}後定籤
         </p>
       </section>
+  )
+}
+
+export function QianResult({ chart, facts }: { chart: QianChart; facts: Fact[] }) {
+  return (
+    <div className="flex flex-col gap-10">
+      <QianChartView chart={chart} />
 
       <section className="fade-seq flex flex-col gap-6" style={delay(500)}>
         <h3 className="text-sm font-medium text-muted-foreground">籤詩與解曰</h3>
