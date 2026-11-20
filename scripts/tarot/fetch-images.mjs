@@ -104,7 +104,7 @@ function isPublicDomain(md) {
   return { ok: ok && !modern, era, desc };
 }
 
-async function download(url, dest) {
+async function download(url) {
   for (let attempt = 0; attempt < 5; attempt++) {
     await sleep(400);
     const res = await fetch(url, { headers: { 'User-Agent': UA } });
@@ -143,7 +143,7 @@ for (const item of list) {
   const dest = join(OUT, item.file);
   if (DRY || existsSync(dest)) continue;
   const tmp = `${dest}.png`;
-  writeFileSync(tmp, await download(ii.thumburl, dest));
+  writeFileSync(tmp, await download(ii.thumburl));
   execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '75', '--resampleWidth', '600', tmp, '--out', dest], { stdio: 'ignore' });
   rmSync(tmp);
   console.log('ok', item.file);
