@@ -70,7 +70,9 @@ function parseLot(n, html) {
   // 詩曰一 區塊只取到下一個標籤前，內容為四行
   lot.poem = lines(sec['詩曰一']).slice(0, 4)
   if (sec['詩曰二']) lot.poemAlt = lines(sec['詩曰二']).slice(0, 4)
-  if (sec['解曰']) lot.explanation = lines(sec['解曰']).join('')
+  // 站方佔位文字（「…從缺（未蒐集到）」）不是籤文，不收
+  const explanation = sec['解曰'] ? lines(sec['解曰']).join('') : ''
+  if (explanation && !explanation.includes('從缺')) lot.explanation = explanation
   if (sec['故事']) {
     // 題名是故事區塊裡的第一個粗體短句，可有「1.」之類序號
     const titles = [...sec['故事'].matchAll(/<b>\s*(?:\d+[.．]\s*)?([^<]+?)\s*(?:<br>\s*)*<\/b>/g)]
