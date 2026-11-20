@@ -80,7 +80,7 @@ function assertEngine(engineId: string): EngineId {
   return parsed.data
 }
 
-type Ritual = { input?: unknown; chart?: unknown }
+type Ritual = { input?: unknown; chart?: unknown; clickTimes?: number[] }
 export type Rituals = Partial<Record<EngineId, Ritual>>
 
 /** 儀式 engine 沒帶 input 時的預設；不在表內的 engine（梅花、卜卦占星）用提問資料起盤。 */
@@ -88,6 +88,13 @@ const DEFAULT_RITUAL_INPUT: Partial<Record<EngineId, unknown>> = {
   iching: {},
   tarot: { spread: 'celtic-cross' },
   qian: {},
+}
+
+/** 只把可重現所需的 clickTimes 存進 db 的 ritual 欄位。 */
+export function ritualRecord(rituals: Rituals | undefined): Record<string, { clickTimes: number[] }> | undefined {
+  if (!rituals) return undefined
+  const entries = Object.entries(rituals).map(([id, r]) => [id, { clickTimes: r?.clickTimes ?? [] }] as const)
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined
 }
 
 function buildDivinationInput(engineId: EngineId, question: QuestionInput, ritual?: Ritual): unknown {
@@ -170,6 +177,7 @@ export function createDivinationSession(
     readings,
     failures,
     understanding: input.understanding,
+    ritual: ritualRecord(rituals),
   })
 
   return { id: row.id, readings, failures }
@@ -238,11 +246,10 @@ export function followUpDivination(
     throw new BadRequestError('尚未完成總整合，無法追問')
   }
 
-  addFollowup(deps.db, id, 'user', message)
   const messages = followupMessages(divination.followups, message)
   const safetyFlag = (divination.understanding as Stage0 | undefined)?.safetyFlag
 
-  return followUp(
+  const result = followUp(
     divination.question,
     divination.readings,
     divination.integration as Stage2,
@@ -255,6 +262,9 @@ export function followUpDivination(
       },
     },
   )
+  // LLM 沒設定時 followUp 會直接丟錯；成功建立串流後才存使用者訊息，避免留下沒有回答的提問。
+  addFollowup(deps.db, id, 'user', message)
+  return result
 }
 
 export interface CastNatalOutput {

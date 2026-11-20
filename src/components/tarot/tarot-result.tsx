@@ -7,11 +7,10 @@ import { CardFace, sideLabel } from './card-face'
 
 const delay = (ms: number) => ({ animationDelay: `${ms}ms` })
 
-export function TarotResult({ chart, facts }: { chart: TarotChart; facts: Fact[] }) {
+/** 牌陣盤面，不含原典斷語。 */
+export function TarotChartView({ chart }: { chart: TarotChart }) {
   const labels = new Map(spreadPositions(chart.spread).map((p) => [p.key, p.labelZh]))
-
   return (
-    <div className="flex flex-col gap-10">
       <ol
         aria-label="牌陣"
         className="grid grid-cols-2 justify-items-center gap-x-3 gap-y-6 sm:grid-cols-3"
@@ -39,6 +38,13 @@ export function TarotResult({ chart, facts }: { chart: TarotChart; facts: Fact[]
           )
         })}
       </ol>
+  )
+}
+
+export function TarotResult({ chart, facts }: { chart: TarotChart; facts: Fact[] }) {
+  return (
+    <div className="flex flex-col gap-10">
+      <TarotChartView chart={chart} />
 
       <section
         className="fade-seq flex flex-col gap-6"

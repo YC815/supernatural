@@ -17,7 +17,12 @@ const placeSchema = z.object({
 const ritualSchema = z.object({
   input: z.unknown().optional(),
   chart: z.unknown().optional(),
+  /** 使用者點擊的時間戳（ms），存進 db 的 ritual 欄位 */
+  clickTimes: z.array(z.number()).optional(),
 })
+
+const topicSchema = z.enum(['感情', '事業', '財運', '健康', '學業', '其他'])
+const timeframeSchema = z.enum(['三個月', '今年', '不限'])
 
 // POST /api/question
 export const askQuestionRequestSchema = z.object({ text: z.string().min(1) })
@@ -27,9 +32,14 @@ export type AskQuestionResponse = Stage0
 // GET|POST /api/divinations
 export const createDivinationRequestSchema = z.object({
   text: z.string().min(1),
+  /** 前端儀式用的 seed，後端原樣存檔 */
+  seed: z.string().min(1),
+  /** 使用者手選；沒給就交給 Stage 0 判斷 */
+  topic: topicSchema.optional(),
+  timeframe: timeframeSchema.optional(),
   place: placeSchema.optional(),
   profileId: z.string().uuid().optional(),
-  rituals: z.record(z.enum(['iching', 'meihua', 'tarot', 'qian']), ritualSchema).optional(),
+  rituals: z.partialRecord(z.enum(['iching', 'meihua', 'tarot', 'qian']), ritualSchema).optional(),
 })
 export type CreateDivinationRequest = z.infer<typeof createDivinationRequestSchema>
 export type DivinationListItem = {
