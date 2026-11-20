@@ -8,9 +8,10 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans), "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
-  --font-serif: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+  --font-serif: var(--font-chiron-sung), "Songti TC", "Noto Serif TC", "PMingLiU", serif;
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-serif);
+  --color-engrave: var(--engrave);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -58,30 +59,32 @@
 }
 
 :root {
+  /* 石刻星圖：淺色＝星圖印本，深色＝石刻原版。見 DESIGN.md。 */
   color-scheme: light dark;
-  --background: oklch(0.985 0.008 85);
-  --foreground: oklch(0.24 0.04 280);
-  --card: oklch(0.995 0.005 85);
-  --card-foreground: oklch(0.24 0.04 280);
-  --popover: oklch(0.995 0.005 85);
-  --popover-foreground: oklch(0.24 0.04 280);
-  --primary: oklch(0.50 0.17 282);
-  --primary-foreground: oklch(0.99 0.005 85);
-  --secondary: oklch(0.93 0.04 165);
-  --secondary-foreground: oklch(0.25 0.06 165);
-  --muted: oklch(0.945 0.015 85);
-  --muted-foreground: oklch(0.46 0.04 280);
-  --accent: oklch(0.92 0.06 32);
-  --accent-foreground: oklch(0.28 0.08 28);
-  --destructive: oklch(0.50 0.21 25);
-  --border: oklch(0.88 0.025 280);
-  --input: oklch(0.88 0.025 280);
-  --ring: oklch(0.58 0.16 282);
-  --chart-1: oklch(0.55 0.17 282);
-  --chart-2: oklch(0.64 0.19 28);
-  --chart-3: oklch(0.62 0.15 162);
-  --chart-4: oklch(0.75 0.15 88);
-  --chart-5: oklch(0.60 0.15 235);
+  --background: #EEF1F4;
+  --foreground: #141C28;
+  --card: #F7F8FA;
+  --card-foreground: #141C28;
+  --popover: #F7F8FA;
+  --popover-foreground: #141C28;
+  --primary: #7A5A1C;
+  --primary-foreground: #F7F8FA;
+  --secondary: #E2E7EC;
+  --secondary-foreground: #141C28;
+  --muted: #E2E7EC;
+  --muted-foreground: #4A5568;
+  --accent: #E2E7EC;
+  --accent-foreground: #141C28;
+  --destructive: #B3261E;
+  --border: #C5CED9;
+  --input: #C5CED9;
+  --ring: #7A5A1C;
+  --engrave: #7C8A9E;
+  --chart-1: #7A5A1C;
+  --chart-2: oklch(0.50 0.20 25);
+  --chart-3: oklch(0.46 0.12 185);
+  --chart-4: oklch(0.47 0.15 238);
+  --chart-5: #4A5568;
   --wood: oklch(0.47 0.13 135);
   --fire: oklch(0.51 0.20 26);
   --earth: oklch(0.50 0.11 55);
@@ -90,42 +93,43 @@
   --good: oklch(0.46 0.12 185);
   --bad: oklch(0.50 0.20 25);
   --neutral: oklch(0.47 0.04 80);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.975 0.01 85);
-  --sidebar-foreground: oklch(0.24 0.04 280);
-  --sidebar-primary: oklch(0.50 0.17 282);
-  --sidebar-primary-foreground: oklch(0.99 0.005 85);
-  --sidebar-accent: oklch(0.93 0.04 165);
-  --sidebar-accent-foreground: oklch(0.25 0.06 165);
-  --sidebar-border: oklch(0.88 0.025 280);
-  --sidebar-ring: oklch(0.58 0.16 282);
+  --radius: 0.25rem;
+  --sidebar: #F7F8FA;
+  --sidebar-foreground: #141C28;
+  --sidebar-primary: #7A5A1C;
+  --sidebar-primary-foreground: #F7F8FA;
+  --sidebar-accent: #E2E7EC;
+  --sidebar-accent-foreground: #141C28;
+  --sidebar-border: #C5CED9;
+  --sidebar-ring: #7A5A1C;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: oklch(0.18 0.03 280);
-    --foreground: oklch(0.96 0.01 85);
-    --card: oklch(0.23 0.035 280);
-    --card-foreground: oklch(0.96 0.01 85);
-    --popover: oklch(0.23 0.035 280);
-    --popover-foreground: oklch(0.96 0.01 85);
-    --primary: oklch(0.76 0.14 282);
-    --primary-foreground: oklch(0.18 0.04 280);
-    --secondary: oklch(0.30 0.05 165);
-    --secondary-foreground: oklch(0.95 0.02 165);
-    --muted: oklch(0.27 0.03 280);
-    --muted-foreground: oklch(0.74 0.03 280);
-    --accent: oklch(0.32 0.07 28);
-    --accent-foreground: oklch(0.95 0.02 32);
-    --destructive: oklch(0.70 0.18 25);
-    --border: oklch(0.34 0.04 280);
-    --input: oklch(0.34 0.04 280);
-    --ring: oklch(0.72 0.14 282);
-    --chart-1: oklch(0.76 0.14 282);
-    --chart-2: oklch(0.74 0.17 28);
-    --chart-3: oklch(0.76 0.14 162);
-    --chart-4: oklch(0.82 0.15 88);
-    --chart-5: oklch(0.74 0.14 235);
+    --background: #0D1522;
+    --foreground: #E4E8EE;
+    --card: #142033;
+    --card-foreground: #E4E8EE;
+    --popover: #142033;
+    --popover-foreground: #E4E8EE;
+    --primary: #D4B062;
+    --primary-foreground: #0D1522;
+    --secondary: #1A2840;
+    --secondary-foreground: #E4E8EE;
+    --muted: #1A2840;
+    --muted-foreground: #9AA8BC;
+    --accent: #1A2840;
+    --accent-foreground: #E4E8EE;
+    --destructive: #F08A7E;
+    --border: #2A3A52;
+    --input: #2A3A52;
+    --ring: #D4B062;
+    --engrave: #5C6F8A;
+    --chart-1: #D4B062;
+    --chart-2: oklch(0.74 0.18 25);
+    --chart-3: oklch(0.78 0.12 185);
+    --chart-4: oklch(0.74 0.14 238);
+    --chart-5: #9AA8BC;
     --wood: oklch(0.78 0.15 135);
     --fire: oklch(0.74 0.18 26);
     --earth: oklch(0.74 0.12 55);
@@ -134,14 +138,14 @@
     --good: oklch(0.78 0.12 185);
     --bad: oklch(0.74 0.18 25);
     --neutral: oklch(0.80 0.04 80);
-    --sidebar: oklch(0.21 0.03 280);
-    --sidebar-foreground: oklch(0.96 0.01 85);
-    --sidebar-primary: oklch(0.76 0.14 282);
-    --sidebar-primary-foreground: oklch(0.18 0.04 280);
-    --sidebar-accent: oklch(0.30 0.05 165);
-    --sidebar-accent-foreground: oklch(0.95 0.02 165);
-    --sidebar-border: oklch(0.34 0.04 280);
-    --sidebar-ring: oklch(0.72 0.14 282);
+    --sidebar: #142033;
+    --sidebar-foreground: #E4E8EE;
+    --sidebar-primary: #D4B062;
+    --sidebar-primary-foreground: #0D1522;
+    --sidebar-accent: #1A2840;
+    --sidebar-accent-foreground: #E4E8EE;
+    --sidebar-border: #2A3A52;
+    --sidebar-ring: #D4B062;
   }
 }
 
@@ -149,18 +153,33 @@
   * {
     @apply border-border outline-ring;
   }
+  :focus-visible {
+    outline-width: 2px;
+  }
   body {
     @apply bg-background text-foreground;
     line-height: 1.8;
   }
   html {
     @apply font-sans;
+    scrollbar-color: var(--border) transparent;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 30%, transparent);
+  }
+  input, textarea {
+    caret-color: var(--primary);
   }
 }
 
 @keyframes step-enter {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
+}
+
+@keyframes star-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }
 
 @keyframes fade-in {
@@ -240,10 +259,19 @@
 
 @layer components {
   .reading {
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     line-height: 1.85;
     letter-spacing: 0.03em;
     max-width: 36em;
+  }
+
+  /* 星圖：連線從中心往外畫，星點隨後淡入。內容預設可見，減少動態時不播。 */
+
+  .star-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: star-draw 600ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .star-appear { animation: fade-in 300ms ease-out 450ms both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .star-draw, .star-appear { animation: none; }
   }
 
   /* 易經起卦動畫。減少動態時只留淡入。 */

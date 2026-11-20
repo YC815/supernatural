@@ -21,7 +21,7 @@ function Glyph({ char, className }: { char: string; className?: string }) {
   return (
     <span
       className={cn(
-        'inline-flex size-11 items-center justify-center rounded-md border-2 font-serif text-2xl leading-none sm:size-12 sm:text-3xl',
+        'inline-flex size-11 items-center justify-center rounded-sm border font-serif text-2xl leading-none sm:size-12 sm:text-3xl',
         chipClass(char),
         className,
       )}
@@ -35,7 +35,7 @@ function StemCell({ pillar, isDay }: { pillar: Pillar; isDay: boolean }) {
   return (
     <div className="flex flex-col items-center gap-1">
       <Glyph char={pillar.gan} />
-      {isDay && <Badge className="px-1.5 text-[0.7rem]">日主</Badge>}
+      {isDay && <Badge className="h-auto rounded-sm px-1.5 text-[13px]">日主</Badge>}
     </div>
   )
 }
@@ -47,13 +47,13 @@ function HiddenCell({ pillar }: { pillar: Pillar }) {
         <li key={h.gan} className="flex items-center gap-1.5">
           <span
             className={cn(
-              'inline-flex size-6 items-center justify-center rounded-md border font-serif text-sm',
+              'inline-flex size-6 items-center justify-center rounded-sm border font-serif text-sm',
               chipClass(h.gan),
             )}
           >
             {h.gan}
           </span>
-          <span className="text-xs text-muted-foreground">
+          <span className="text-[13px] text-muted-foreground">
             {h.shiShen}・{h.role}
           </span>
         </li>
@@ -84,7 +84,7 @@ function PillarsTable({ chart }: { chart: BaziChart }) {
           <tr>
             <td />
             {columns.map((c) => (
-              <th key={c.key} scope="col" className="px-2 pb-2 text-xs font-normal text-muted-foreground">
+              <th key={c.key} scope="col" className="px-2 pb-2 text-[13px] font-normal text-muted-foreground">
                 {c.label}
               </th>
             ))}
@@ -93,7 +93,7 @@ function PillarsTable({ chart }: { chart: BaziChart }) {
         <tbody>
           {ROWS.map((row) => (
             <tr key={row.label} className="border-t border-border">
-              <th scope="row" className="w-12 py-3 pr-2 text-left text-xs font-normal text-muted-foreground">
+              <th scope="row" className="w-12 py-3 pr-2 text-left text-[13px] font-normal text-muted-foreground">
                 {row.label}
               </th>
               {columns.map((c) => (
@@ -117,17 +117,17 @@ function ElementCounts({ chart }: { chart: BaziChart }) {
   return (
     <ul className="grid grid-cols-5 gap-2" aria-label="五行個數">
       {ELEMENTS.map((e) => (
-        <li key={e} className="flex flex-col items-center gap-1.5 rounded-md border border-border bg-card p-2">
+        <li key={e} className="flex flex-col items-center gap-1.5 rounded-sm border border-border p-2">
           <span
             className={cn(
-              'inline-flex size-8 items-center justify-center rounded-md border font-serif text-base font-semibold',
+              'inline-flex size-8 items-center justify-center rounded-sm border font-serif text-base font-semibold',
               ELEMENT_CHIP[e],
             )}
           >
             {e}
           </span>
           <span
-            className={cn('w-full rounded-full', ELEMENT_BAR[e])}
+            className={cn('w-full rounded-sm', ELEMENT_BAR[e])}
             style={{ height: `${Math.max(6, (chart.elements[e] / max) * 32)}px` }}
             aria-hidden
           />
@@ -141,19 +141,19 @@ function ElementCounts({ chart }: { chart: BaziChart }) {
 function DaYunItem({ step }: { step: DaYunStep }) {
   const [gan, zhi] = Array.from(step.ganZhi)
   return (
-    <li className="flex w-24 shrink-0 snap-start flex-col items-center gap-1.5 rounded-md border border-border bg-card px-2 py-3">
+    <li className="flex w-24 shrink-0 snap-start flex-col items-center gap-1.5 rounded-sm border border-border px-2 py-3">
       <span className="flex gap-1 font-serif text-xl leading-none">
-        <span className={cn('inline-flex size-7 items-center justify-center rounded-md border', chipClass(gan))}>
+        <span className={cn('inline-flex size-7 items-center justify-center rounded-sm border', chipClass(gan))}>
           {gan}
         </span>
-        <span className={cn('inline-flex size-7 items-center justify-center rounded-md border', chipClass(zhi))}>
+        <span className={cn('inline-flex size-7 items-center justify-center rounded-sm border', chipClass(zhi))}>
           {zhi}
         </span>
       </span>
-      <span className="text-xs tabular-nums">
+      <span className="text-[13px] tabular-nums">
         {step.startAge}–{step.endAge} 歲
       </span>
-      <span className="text-xs text-muted-foreground tabular-nums">
+      <span className="text-[13px] text-muted-foreground tabular-nums">
         {step.startYear}–{step.endYear}
       </span>
     </li>
@@ -172,7 +172,7 @@ export function BaziChartView({ chart }: { chart: BaziChart }) {
         日主{' '}
         <span
           className={cn(
-            'inline-flex size-6 items-center justify-center rounded-md border font-serif text-sm',
+            'inline-flex size-6 items-center justify-center rounded-sm border font-serif text-sm',
             ELEMENT_CHIP[dayMaster.element],
           )}
         >
@@ -183,7 +183,7 @@ export function BaziChartView({ chart }: { chart: BaziChart }) {
       </p>
 
       {!chart.timeKnown && (
-        <p role="note" className="rounded-md border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+        <p role="note" className="border-y border-border px-3 py-2 text-sm text-muted-foreground">
           時辰不詳，只排年月日三柱；大運以 12:00 計，為近似值。
         </p>
       )}
@@ -191,29 +191,25 @@ export function BaziChartView({ chart }: { chart: BaziChart }) {
       <PillarsTable chart={chart} />
 
       <section className="flex flex-col gap-3" aria-labelledby="bazi-elements">
-        <h3 id="bazi-elements" className="text-sm font-medium">
+        <h3 id="bazi-elements" className="text-sm text-muted-foreground">
           五行個數
         </h3>
         <ElementCounts chart={chart} />
       </section>
 
       <section className="flex flex-col gap-3" aria-labelledby="bazi-dayun">
-        <h3 id="bazi-dayun" className="text-sm font-medium">
+        <h3 id="bazi-dayun" className="text-sm text-muted-foreground">
           大運
-          <span className="ml-2 text-xs font-normal text-muted-foreground">
+          <span className="ml-2 font-normal">
             {daYun.forward ? '順行' : '逆行'}，{startText(daYun.start)}
           </span>
         </h3>
-        <div className="relative">
+        <div>
           <ol className="flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2 pl-1" aria-label="大運（虛歲與西曆年）">
             {daYun.steps.map((s) => (
               <DaYunItem key={s.index} step={s} />
             ))}
           </ol>
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-background to-transparent"
-          />
         </div>
         <p className="text-sm text-muted-foreground">左右滑動看其他大運</p>
       </section>

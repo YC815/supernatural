@@ -60,7 +60,7 @@ function SignificatorBadges({ chart, id }: { chart: HoraryChart; id: PointId }) 
   return (
     <>
       {roles.map((role) => (
-        <Badge key={role} variant="outline">
+        <Badge key={role} variant="outline" className="h-auto rounded-sm text-[13px]">
           徵象星・{role}
         </Badge>
       ))}
@@ -74,7 +74,7 @@ function PlanetTable({ chart }: { chart: HoraryChart }) {
       <table className="w-full min-w-[20rem] text-sm">
         <caption className="sr-only">七星位置</caption>
         <thead>
-          <tr className="border-b border-border text-left text-xs text-muted-foreground">
+          <tr className="border-b border-border text-left text-[13px] text-muted-foreground">
             <th className="py-1.5 pr-2 font-normal">星</th>
             <th className="py-1.5 pr-2 font-normal">星座度數</th>
             <th className="py-1.5 pr-2 font-normal">宮位</th>
@@ -114,7 +114,7 @@ function Angles({ chart }: { chart: HoraryChart }) {
         <span className="ml-4 text-muted-foreground">天頂 </span>
         {signDeg(mc.longitude)}
       </p>
-      <ol className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-muted-foreground sm:grid-cols-3">
+      <ol className="grid grid-cols-2 gap-x-4 gap-y-1 text-[13px] text-muted-foreground sm:grid-cols-3">
         {cusps.map((c, i) => (
           <li key={i}>
             {i + 1} 宮頭　<span className="text-foreground">{signDeg(c)}</span>
@@ -131,12 +131,12 @@ function ConsiderationList({ chart }: { chart: HoraryChart }) {
     <ul className="flex flex-col gap-2">
       {CONSIDERATIONS.map((c) => (
         <li key={c.slug} className="flex items-start gap-2 text-sm">
-          <Badge variant={hit.has(c.slug) ? 'default' : 'outline'}>
+          <Badge variant={hit.has(c.slug) ? 'default' : 'outline'} className="h-auto rounded-sm text-[13px]">
             {hit.has(c.slug) ? '成立' : '未成立'}
           </Badge>
           <span>
             {c.name}
-            <span className="block text-xs text-muted-foreground">{c.hint}</span>
+            <span className="block text-[13px] text-muted-foreground">{c.hint}</span>
           </span>
         </li>
       ))}

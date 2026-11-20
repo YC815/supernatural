@@ -78,7 +78,7 @@ function CitySearch({
             {(c: City) => (
               <ComboboxItem key={`${c.name}-${c.timezone}`} value={c} className="min-h-11">
                 <span>{c.name}</span>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-sm text-muted-foreground">
                   {c.nameEn}・{c.timezone}
                 </span>
               </ComboboxItem>

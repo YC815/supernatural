@@ -10,11 +10,11 @@ function Blank({ accent }: { accent?: boolean }) {
         cx="50"
         cy="50"
         r="45"
-        fill={accent ? 'var(--secondary)' : 'var(--accent)'}
-        stroke="var(--primary)"
+        fill={accent ? 'var(--muted)' : 'var(--card)'}
+        stroke="var(--engrave)"
         strokeWidth="4"
       />
-      <circle cx="50" cy="50" r="37" fill="none" stroke="var(--primary)" strokeWidth="2.5" strokeDasharray="6 4" />
+      <circle cx="50" cy="50" r="37" fill="none" stroke="var(--engrave)" strokeWidth="2.5" strokeDasharray="6 4" />
       <rect
         x="37"
         y="37"
@@ -22,7 +22,7 @@ function Blank({ accent }: { accent?: boolean }) {
         height="26"
         rx="4"
         fill="var(--background)"
-        stroke="var(--primary)"
+        stroke="var(--engrave)"
         strokeWidth="4"
       />
     </>
@@ -42,7 +42,7 @@ function FaceSide() {
     <svg viewBox="0 0 100 100" className="size-full" aria-hidden>
       <Blank />
       {DOTS.map(({ x, y }, i) => (
-        <circle key={i} cx={x} cy={y} r="6.5" fill="var(--primary)" />
+        <circle key={i} cx={x} cy={y} r="6.5" fill="var(--engrave)" />
       ))}
     </svg>
   )
@@ -53,11 +53,11 @@ function BackSide() {
   return (
     <svg viewBox="0 0 100 100" className="size-full" aria-hidden>
       <Blank accent />
-      <g fill="none" stroke="var(--primary)" strokeWidth="5" strokeLinecap="round">
+      <g fill="none" stroke="var(--engrave)" strokeWidth="5" strokeLinecap="round">
         <path d="M24 36 A16 16 0 0 0 24 64" />
         <path d="M76 36 A16 16 0 0 1 76 64" />
       </g>
-      <g fill="var(--chart-2)">
+      <g fill="var(--primary)">
         <polygon points="50,16 55,22 50,28 45,22" />
         <polygon points="50,72 55,78 50,84 45,78" />
       </g>

@@ -26,13 +26,13 @@ export function TarotChartView({ chart }: { chart: TarotChart }) {
               <div className="aspect-[11/19] w-20">
                 <CardFace cardId={c.cardId} reversed={c.reversed} />
               </div>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-sm text-muted-foreground">
                 {i + 1}．{labels.get(c.position) ?? c.position}
               </span>
               <span className="text-sm">
-                <span className="font-medium">{card.nameZh}</span>
+                <span className="font-serif font-semibold">{card.nameZh}</span>
                 <span className="ml-1 text-muted-foreground">{sideLabel(c.reversed)}</span>
-                <span className="block text-xs text-muted-foreground">{card.nameEn}</span>
+                <span className="block text-sm text-muted-foreground">{card.nameEn}</span>
               </span>
             </li>
           )
@@ -50,13 +50,13 @@ export function TarotResult({ chart, facts }: { chart: TarotChart; facts: Fact[]
         className="fade-seq flex flex-col gap-6"
         style={delay(chart.cards.length * 90 + 200)}
       >
-        <h3 className="text-sm font-medium text-muted-foreground">原典斷語</h3>
+        <h3 className="text-sm text-muted-foreground">原典斷語</h3>
         <ol className="flex flex-col gap-7">
           {facts.map((fact) => (
             <li key={fact.id} className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <span>{fact.source}</span>
-                {fact.polarity && <Badge variant="outline">{fact.polarity}</Badge>}
+                {fact.polarity && <Badge variant="outline" className="h-auto rounded-sm text-[13px]">{fact.polarity}</Badge>}
               </div>
               <p className="font-serif text-lg leading-8 tracking-wide text-foreground/90">
                 {fact.statement}

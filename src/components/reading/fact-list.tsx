@@ -1,4 +1,3 @@
-import { Badge } from '@/components/ui/badge'
 import type { Fact } from '@/core/types'
 import { translateFact } from '@/data/translations'
 import { cn } from '@/lib/utils'
@@ -18,20 +17,20 @@ export function FactList({ facts, highlight }: { facts: Fact[]; highlight?: stri
             id={factDomId(fact.id)}
             tabIndex={-1}
             className={cn(
-              'flex scroll-mt-24 flex-col gap-2 rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-primary',
+              'flex scroll-mt-24 flex-col gap-2 rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-primary',
               highlight === fact.id && 'bg-primary/10 outline-2 outline-offset-8 outline-primary/40',
             )}
           >
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <span>{fact.source}</span>
-              {fact.polarity && <Badge variant="outline">{fact.polarity}</Badge>}
+              {fact.polarity && <span>{fact.polarity}</span>}
             </div>
-            <p className="font-serif max-w-prose text-lg leading-8 tracking-wide whitespace-pre-line text-foreground/90">
-              {fact.statement}
-            </p>
+            <blockquote className="flex flex-col gap-1">
+              <p className="font-serif text-2xl tracking-[0.08em] whitespace-pre-line">{fact.statement}</p>
+            </blockquote>
             {translation && (
-              <p className="max-w-prose text-sm leading-7 whitespace-pre-line text-muted-foreground">
-                <span className="mr-2 text-xs">白話譯文</span>
+              <p className="reading text-base whitespace-pre-line text-muted-foreground">
+                <span className="mr-2 text-sm">白話譯文</span>
                 {translation}
               </p>
             )}

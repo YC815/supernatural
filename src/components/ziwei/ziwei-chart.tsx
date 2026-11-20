@@ -12,13 +12,13 @@ const MUTAGEN_CLASS: Record<Mutagen, string> = {
 function Star({ star, major }: { star: ZiweiStar; major: boolean }) {
   return (
     <li className="flex items-center gap-0.5 whitespace-nowrap">
-      <span className={major ? 'font-serif text-sm font-semibold sm:text-base' : 'text-xs text-muted-foreground'}>
+      <span className={major ? 'font-serif text-sm font-semibold sm:text-base' : 'text-[13px] text-muted-foreground'}>
         {star.name}
       </span>
-      {star.brightness && <span className="text-xs text-muted-foreground">{star.brightness}</span>}
+      {star.brightness && <span className="text-[13px] text-muted-foreground">{star.brightness}</span>}
       {star.mutagen && (
         <span
-          className={cn('rounded-sm px-0.5 text-xs leading-4 font-medium', MUTAGEN_CLASS[star.mutagen])}
+          className={cn('rounded-sm px-0.5 text-[13px] leading-5 font-medium', MUTAGEN_CLASS[star.mutagen])}
           aria-label={`化${star.mutagen}`}
         >
           化{star.mutagen}
@@ -34,8 +34,8 @@ function PalaceCell({ palace, isSoul }: { palace: ZiweiPalace; isSoul: boolean }
       aria-label={`${palace.name}，${palace.stem}${palace.branch}`}
       style={cellStyle(palace.branch)}
       className={cn(
-        'flex min-h-32 min-w-0 flex-col gap-1 border border-border p-1.5 sm:p-2',
-        isSoul && 'bg-primary/5 ring-1 ring-primary/40 ring-inset',
+        'flex min-h-32 min-w-0 flex-col gap-1 rounded-sm border border-border p-1.5 sm:p-2',
+        isSoul && 'ring-1 ring-primary/50 ring-inset',
       )}
     >
       <ul className="flex flex-wrap gap-x-2 gap-y-0.5">
@@ -48,18 +48,18 @@ function PalaceCell({ palace, isSoul }: { palace: ZiweiPalace; isSoul: boolean }
           <Star key={s.name} star={s} major={false} />
         ))}
       </ul>
-      <div className="mt-auto flex items-end justify-between gap-1 pt-1 text-xs">
+      <div className="mt-auto flex items-end justify-between gap-1 pt-1 text-[13px]">
         <span className="text-muted-foreground tabular-nums">
           {palace.decadal.from}–{palace.decadal.to}
         </span>
         <span className="flex flex-col items-end">
           <span className="flex gap-1">
-            {isSoul && <span className="rounded-sm bg-primary px-1 text-xs text-primary-foreground">命宮</span>}
+            {isSoul && <span className="rounded-sm bg-primary px-1 text-[13px] text-primary-foreground">命宮</span>}
             {palace.isBody && (
-              <span className="rounded-sm bg-foreground/80 px-1 text-xs text-background">身宮</span>
+              <span className="rounded-sm border border-border px-1 text-[13px] text-foreground">身宮</span>
             )}
           </span>
-          <span className="font-medium">{palace.name}</span>
+          <span className="font-serif font-medium">{palace.name}</span>
           <span className="font-serif text-muted-foreground">
             {palace.stem}
             {palace.branch}
@@ -72,7 +72,7 @@ function PalaceCell({ palace, isSoul }: { palace: ZiweiPalace; isSoul: boolean }
 
 function Info({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-3 text-xs sm:text-sm">
+    <div className="flex justify-between gap-3 text-[13px] sm:text-sm">
       <dt className="shrink-0 text-muted-foreground">{label}</dt>
       <dd className="text-right">{value}</dd>
     </div>
@@ -84,7 +84,7 @@ function Center({ chart }: { chart: ZiweiChart }) {
   return (
     <div
       style={{ gridRow: '2 / span 2', gridColumn: '2 / span 2' }}
-      className="flex min-w-0 flex-col justify-center gap-2 border border-border bg-muted/30 p-3"
+      className="flex min-w-0 flex-col justify-center gap-2 border border-border rounded-sm p-3"
     >
       <dl className="flex flex-col gap-1.5">
         <Info label="公曆" value={chart.solarDate} />

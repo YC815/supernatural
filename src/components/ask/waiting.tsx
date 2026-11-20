@@ -104,9 +104,9 @@ export function Waiting({
         <FlipCard tick={tick} />
         <BeiPair key={`bei-${tick}`} value={BEI_CYCLE[tick % BEI_CYCLE.length]} rolling={moving} />
       </div>
-      <div className="flex max-w-full flex-col gap-2">
-        <h1 className="text-xl font-semibold">{done ? '好了' : '在幫你排盤'}</h1>
-        <p className="text-base">{done ? '帶你去看結果' : message}</p>
+      <div className="flex max-w-full flex-col gap-3">
+        <h1 className="font-serif text-4xl sm:text-5xl font-semibold leading-[1.3]">{done ? '好了' : '在幫你排盤'}</h1>
+        <p className="text-lg">{done ? '帶你去看結果' : message}</p>
         <p className="truncate text-sm text-muted-foreground">你問：{question}</p>
       </div>
       {!done && (

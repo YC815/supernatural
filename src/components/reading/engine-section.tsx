@@ -17,7 +17,7 @@ export const engineDomId = (engine: string) => `engine-${engine}`
 function Verdict({ slot }: { slot: Slot<Stage1> | undefined }) {
   switch (slot?.status) {
     case 'done':
-      return <span className="reading block">{slot.data.verdict}</span>
+      return <span className="reading block text-muted-foreground">{slot.data.verdict}</span>
     case 'unavailable':
       return <span className="block text-base text-muted-foreground">這次沒做白話解讀，點開看盤面和原典。</span>
     case 'error':
@@ -73,7 +73,7 @@ export function EngineCard({
   return (
     <Collapsible open={open} onOpenChange={onOpenChange} render={<section aria-labelledby={headingId} className="scroll-mt-6 py-6" />}>
       <h3 id={headingId} tabIndex={-1} className="font-serif text-xl font-semibold outline-none">
-        <CollapsibleTrigger className="group flex w-full cursor-pointer items-start justify-between gap-4 rounded-md text-left">
+        <CollapsibleTrigger className="group flex w-full cursor-pointer items-start justify-between gap-4 rounded-sm text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
           <span className="flex flex-col gap-2">
             <span>{meta.name}</span>
             <span className="font-sans text-base font-normal">
@@ -85,10 +85,14 @@ export function EngineCard({
       </h3>
       {open && (
         <CollapsibleContent className="flex flex-col gap-6 pt-6">
-          {ChartView && <ChartView chart={reading.chart} />}
+          {ChartView && (
+            <div className="rounded-sm bg-card p-4 sm:p-6">
+              <ChartView chart={reading.chart} />
+            </div>
+          )}
           <Points slot={slot} onRetry={onRetry} />
           <div className="flex flex-col gap-4">
-            <h4 className="text-sm font-medium text-muted-foreground">原典斷語（{reading.facts.length}）</h4>
+            <h4 className="text-base font-medium text-muted-foreground">原典斷語（{reading.facts.length}）</h4>
             <FactList facts={reading.facts} highlight={highlight} />
           </div>
         </CollapsibleContent>

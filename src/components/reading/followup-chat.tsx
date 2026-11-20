@@ -20,10 +20,10 @@ function Message({ message }: { message: ChatMessage }) {
   const mine = message.role === 'user'
   return (
     <li className={cn('flex flex-col gap-1', mine && 'items-end')}>
-      <span className="text-xs text-muted-foreground">{ROLE_LABEL[message.role]}</span>
+      <span className="text-sm text-muted-foreground">{ROLE_LABEL[message.role]}</span>
       <p
         className={cn(
-          'max-w-[92%] rounded-lg px-3 py-2 text-base leading-relaxed whitespace-pre-wrap',
+          'max-w-[92%] rounded-sm px-3 py-2 text-base whitespace-pre-wrap',
           mine ? 'bg-primary text-primary-foreground' : 'bg-muted',
         )}
       >
@@ -91,8 +91,8 @@ export function FollowupChat({
   }
 
   return (
-    <section id="followup" aria-labelledby="followup-heading" className="flex scroll-mt-6 flex-col gap-4 border-t border-border pt-8">
-      <h2 id="followup-heading" tabIndex={-1} className="font-serif text-xl font-semibold outline-none">
+    <section id="followup" aria-labelledby="followup-heading" className="flex scroll-mt-6 flex-col gap-5">
+      <h2 id="followup-heading" tabIndex={-1} className="font-serif text-2xl font-semibold leading-[1.4] outline-none sm:text-3xl">
         追問
       </h2>
       <ul
@@ -102,7 +102,7 @@ export function FollowupChat({
         className="flex min-h-24 flex-col gap-4 sm:max-h-[28rem] sm:overflow-y-auto"
       >
         {messages.length === 0 && (
-          <li className="text-sm text-muted-foreground">
+          <li className="text-base text-muted-foreground">
             還想多問哪一點？直接寫在下面。我只會根據上面這批排盤回答，不會重新起卦。
           </li>
         )}
@@ -128,7 +128,7 @@ export function FollowupChat({
           onKeyDown={onKeyDown}
         />
         <div className="flex items-center justify-between gap-3">
-          <span className="text-xs text-muted-foreground">Ctrl／⌘ + Enter 送出</span>
+          <span className="text-sm text-muted-foreground">Ctrl／⌘ + Enter 送出</span>
           <Button type="submit" disabled={!enabled || busy || draft.trim() === ''} className="h-11 min-h-11 px-6">
             {busy ? '回覆中…' : '送出'}
           </Button>

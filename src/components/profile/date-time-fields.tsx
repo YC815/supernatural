@@ -179,7 +179,7 @@ export function DateField({ fields, dispatch, error }: FieldProps) {
         </p>
       )}
       {!lunar && (
-        <p className="text-xs text-muted-foreground">西元年，4 位數。查舊資料用分開填的欄位比日曆選單快。</p>
+        <p className="text-sm text-muted-foreground">西元年，4 位數。查舊資料用分開填的欄位比日曆選單快。</p>
       )}
     </FieldGroup>
   )

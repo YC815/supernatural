@@ -13,8 +13,8 @@ import type { InterpretState } from './use-natal'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-4">
-      <h2 className="border-b border-border pb-2 text-lg font-semibold">{title}</h2>
+    <section className="flex flex-col gap-5">
+      <h2 className="font-serif text-2xl font-semibold leading-[1.4] sm:text-3xl">{title}</h2>
       {children}
     </section>
   )
@@ -48,11 +48,13 @@ export function NatalPanel({
   const { reading } = item
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-12">
       <Section title="白話解讀">
         <Interpretation state={interpretation} onRetry={onRetry} />
       </Section>
-      <Section title="盤面">{renderNatalChart(engine, reading.chart)}</Section>
+      <Section title="盤面">
+        <div className="rounded-sm bg-card p-4 sm:p-6">{renderNatalChart(engine, reading.chart)}</div>
+      </Section>
       <Section title="原典斷語">
         {reading.facts.length > 0 ? (
           <FactList facts={reading.facts} />

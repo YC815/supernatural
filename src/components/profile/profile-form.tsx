@@ -85,7 +85,7 @@ export function ProfileForm({ initial, onSubmit, submitLabel = '儲存個人檔�
       </Field>
 
       <div className="flex flex-col gap-3">
-        <span className="text-sm font-medium">曆法</span>
+        <span className="text-base font-medium">曆法</span>
         <CalendarSwitch fields={fields} dispatch={dispatch} />
       </div>
 

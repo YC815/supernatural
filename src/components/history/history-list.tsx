@@ -71,16 +71,16 @@ function groupByDay(items: DivinationListItem[]): { key: string; label: string; 
 function Row({ item, onDelete }: { item: DivinationListItem; onDelete: () => void }) {
   const when = item.question.askedAt || item.createdAt
   return (
-    <li className="flex items-stretch gap-3 py-4">
+    <li className="flex items-stretch gap-3 py-5">
       <Link
         href={`/divinations/${item.id}`}
-        className="-mx-2 flex min-w-0 flex-1 flex-col gap-2 rounded-md px-2 py-1 outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="-mx-2 flex min-w-0 flex-1 flex-col gap-2 rounded-sm px-2 py-1 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <span className="line-clamp-2 font-medium">{item.question.text}</span>
+        <span className="line-clamp-2 text-lg">{item.question.text}</span>
         <span className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <span>{item.question.topic}</span>
-          <span>・</span>
-          <span>{formatTime(when)}</span>
+          <span aria-hidden>・</span>
+          <span className="tabular-nums">{formatTime(when)}</span>
         </span>
       </Link>
       <Button
@@ -144,9 +144,9 @@ export function HistoryList() {
   const groups = state.status === 'ready' ? groupByDay(state.items) : []
 
   return (
-    <main id="main" className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-5 py-10 sm:py-14">
+    <main id="main" className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-12 px-4 sm:px-8 py-10 sm:py-16">
       <header className="flex items-end justify-between gap-4">
-        <h1 className="text-2xl font-semibold">紀錄</h1>
+        <h1 className="font-serif text-4xl sm:text-5xl font-semibold leading-[1.3]">紀錄</h1>
         <Link href="/ask" className={buttonVariants({ variant: 'outline', className: 'h-10 min-h-10' })}>
           問一件事
         </Link>
@@ -164,7 +164,7 @@ export function HistoryList() {
         )}
         {state.status === 'ready' && state.items.length === 0 && (
           <EmptyState
-            heading={<p className="font-medium">還沒有問過任何事</p>}
+            heading={<h2 className="font-serif text-2xl sm:text-3xl font-semibold leading-[1.4]">還沒有問過任何事</h2>}
             description="每次問事都會存在這裡，之後可以回頭看當時的盤面、原典與解讀。"
           >
             <Link href="/ask" className={buttonVariants({ className: 'h-11 min-h-11 px-6 text-base' })}>
@@ -173,11 +173,11 @@ export function HistoryList() {
           </EmptyState>
         )}
         {state.status === 'ready' && state.items.length > 0 && (
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-12">
             {groups.map((g) => (
-              <section key={g.key} className="flex flex-col gap-2">
-                <h2 className="text-sm font-medium text-muted-foreground">{g.label}</h2>
-                <ul className="flex flex-col divide-y divide-border">
+              <section key={g.key} className="flex flex-col gap-3">
+                <h2 className="tabular-nums text-sm text-muted-foreground">{g.label}</h2>
+                <ul className="flex flex-col divide-y divide-border rounded-sm bg-card px-4">
                   {g.items.map((item) => (
                     <Row
                       key={item.id}

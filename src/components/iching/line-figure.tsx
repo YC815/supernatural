@@ -61,13 +61,13 @@ export function trigramCaption(upper: Trigram, lower: Trigram, name: string): st
   return `上${upper.name}下${lower.name} · ${full}`
 }
 
-const bar = 'h-3 rounded-full'
-const BAR_PLAIN = 'bg-primary'
-const BAR_CHANGING = 'bg-chart-2 line-glow'
+const bar = 'h-3 rounded-sm'
+const BAR_PLAIN = 'bg-foreground'
+const BAR_CHANGING = 'bg-primary'
 
 function ChangingMark({ yang }: { yang: boolean }) {
   return (
-    <svg viewBox="0 0 20 20" className="size-4 text-chart-2" aria-hidden>
+    <svg viewBox="0 0 20 20" className="size-4 text-primary" aria-hidden>
       {yang ? (
         <circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" strokeWidth="3" />
       ) : (
@@ -80,7 +80,7 @@ function ChangingMark({ yang }: { yang: boolean }) {
   )
 }
 
-/** 單一爻線。陽＝整條，陰＝中間斷開，變爻用輔色並標幾何 ○／×。 */
+/** 單一爻線。陽＝整條，陰＝中間斷開，變爻用銅金並標幾何 ○／×。 */
 export function LineBar({ spec, rise }: { spec: LineSpec; rise?: boolean }) {
   const tone = spec.changing ? BAR_CHANGING : BAR_PLAIN
   return (
@@ -88,7 +88,12 @@ export function LineBar({ spec, rise }: { spec: LineSpec; rise?: boolean }) {
       className={cn('flex h-5 w-full items-center gap-3', rise && 'line-rise')}
       data-changing={spec.changing || undefined}
     >
-      <div className="flex w-full items-center justify-between">
+      <div
+        className={cn(
+          'flex w-full items-center justify-between',
+          spec.changing && 'ring-1 ring-primary/50 ring-offset-4 ring-offset-background',
+        )}
+      >
         {spec.yang ? (
           <span className={cn(bar, tone, 'w-full')} />
         ) : (
@@ -114,7 +119,7 @@ export function LineBar({ spec, rise }: { spec: LineSpec; rise?: boolean }) {
 export function EmptyRow() {
   return (
     <div className="flex h-5 items-center gap-3">
-      <span className="h-3 w-full rounded-full border-2 border-dashed border-border" />
+      <span className="h-3 w-full rounded-sm border border-dashed border-border" />
       <span className="w-5 shrink-0" />
     </div>
   )
@@ -126,7 +131,7 @@ function TrigramSvg({ name }: { name: string }) {
   if (!bits) return null
   const rows = [bits[2], bits[1], bits[0]]
   return (
-    <svg viewBox="0 0 28 18" className="h-4 w-6 text-primary" aria-hidden>
+    <svg viewBox="0 0 28 18" className="h-4 w-6 text-foreground" aria-hidden>
       {rows.map((yang, i) => {
         const y = i * 6 + 1
         return yang ? (
@@ -147,13 +152,13 @@ function TrigramLabel({ role, trigram }: { role: string; trigram: Trigram | null
   return (
     <div
       className={cn(
-        'flex h-[68px] w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-md border-2 border-border bg-card text-center transition-opacity',
+        'flex h-[68px] w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-sm border border-border text-center transition-opacity',
         !trigram && 'opacity-0',
       )}
     >
-      <span className="text-[10px] tracking-widest text-muted-foreground">{role}</span>
+      <span className="text-[13px] tracking-widest text-muted-foreground">{role}</span>
       {trigram ? <TrigramSvg name={trigram.name} /> : <span className="text-lg leading-4">·</span>}
-      <span className="text-xs font-medium">{trigram ? `${trigram.name} ${trigram.nature}` : '·'}</span>
+      <span className="font-serif text-[13px] font-medium">{trigram ? `${trigram.name} ${trigram.nature}` : '·'}</span>
     </div>
   )
 }
@@ -173,7 +178,7 @@ export function HexagramFigure({
   const lower = trigramOf(lines.slice(0, 3))
   return (
     <div className={cn('flex w-full max-w-72 items-center gap-3', className)} aria-hidden>
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
         {ordered.map(({ spec, index }) =>
           spec ? (
             <LineBar key={index} spec={spec} rise={index === riseLast} />
@@ -182,7 +187,7 @@ export function HexagramFigure({
           ),
         )}
       </div>
-      <div className="flex h-[140px] flex-col justify-between">
+      <div className="flex h-[160px] flex-col justify-between">
         <TrigramLabel role="上卦" trigram={upper} />
         <TrigramLabel role="下卦" trigram={lower} />
       </div>

@@ -5,8 +5,8 @@ import type { FormFields } from './logic'
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
-      <dt className="w-28 shrink-0 text-xs text-muted-foreground">{label}</dt>
-      <dd className="text-sm">{children}</dd>
+      <dt className="w-28 shrink-0 text-sm text-muted-foreground">{label}</dt>
+      <dd className="text-base">{children}</dd>
     </div>
   )
 }
@@ -20,17 +20,17 @@ export function NormalizePreview({ fields }: { fields: FormFields }) {
   return (
     <section
       aria-labelledby="profile-preview-title"
-      className="flex flex-col gap-4 border-t border-border pt-6"
+      className="flex flex-col gap-5 border-t border-border pt-12"
     >
-      <h2 id="profile-preview-title" className="text-lg font-semibold">
+      <h2 id="profile-preview-title" className="font-serif text-2xl font-semibold leading-[1.4] sm:text-3xl">
         換算結果
       </h2>
       <div aria-live="polite" className="flex flex-col gap-3">
         {!raw && (
-          <p className="text-sm text-muted-foreground">填好日期、時間與出生地後，這裡會顯示排盤實際採用的時間。</p>
+          <p className="text-base text-muted-foreground">填好日期、時間與出生地後，這裡會顯示排盤實際採用的時間。</p>
         )}
         {result && !result.ok && (
-          <p role="alert" className="text-sm text-destructive">
+          <p role="alert" className="text-base text-destructive">
             無法換算：{result.error}
           </p>
         )}
@@ -51,7 +51,7 @@ function PreviewBody({
 
   if (!p.timeKnown) {
     return (
-      <p className="step-enter text-sm">
+      <p className="step-enter text-base">
         時辰不詳：只採用日期 <span className="font-medium tabular-nums">{raw.date}</span>，不做夏令時與真太陽時校正。
       </p>
     )
@@ -69,7 +69,7 @@ function PreviewBody({
             <span>{p.dst}</span>
           </span>
         )}
-        {!p.dst && <span className="ml-2 text-xs text-muted-foreground">當時未實施夏令時</span>}
+        {!p.dst && <span className="ml-2 text-sm text-muted-foreground">當時未實施夏令時</span>}
       </Row>
       <Row label="真太陽時（八字、紫微用）">
         <span className="font-medium tabular-nums">{showLocal(p.trueSolar)}</span>

@@ -1,5 +1,4 @@
 import type { DivinationDetailResponse } from '@/app/api/contracts'
-import { Badge } from '@/components/ui/badge'
 
 type SafetyFlag = NonNullable<DivinationDetailResponse['understanding']>['safetyFlag']
 
@@ -34,17 +33,17 @@ export function QuestionHeader({ detail }: { detail: DivinationDetailResponse })
   return (
     <header className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <h1 className="font-serif text-2xl leading-relaxed font-semibold whitespace-pre-line">{question.text}</h1>
+        <h1 className="font-serif text-4xl leading-[1.3] font-semibold whitespace-pre-line sm:text-5xl">{question.text}</h1>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-        <Badge variant="outline">{question.topic}</Badge>
-        <Badge variant="outline">{question.timeframe}</Badge>
-        <span>提問時間 {formatTime(question.askedAt, question.timezone)}</span>
+        <span className="text-foreground">{question.topic}</span>
+        <span>{question.timeframe}</span>
+        <span className="tabular-nums">提問時間 {formatTime(question.askedAt, question.timezone)}</span>
       </div>
       {notice && (
-        <div role="note" className="rounded-lg border border-primary/40 bg-primary/10 p-4 text-sm">
+        <div role="note" className="rounded-sm border border-border bg-card p-4 text-base">
           <p className="font-medium">{notice.title}</p>
-          <p className="mt-1 leading-7">{notice.body}</p>
+          <p className="reading mt-1">{notice.body}</p>
         </div>
       )}
     </header>

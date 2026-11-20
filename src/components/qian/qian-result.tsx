@@ -11,9 +11,9 @@ export function QianChartView({ chart }: { chart: QianChart }) {
   const redraws = chart.draws.length - 1
   return (
       <section className="fade-seq flex flex-col items-center gap-3 text-center" style={delay(0)}>
-        <h3 className="text-4xl font-semibold">第 {chart.lot} 籤</h3>
-        <span className="text-xs text-muted-foreground">觀音一百籤</span>
-        {lot?.grade && <Badge variant="outline">{lot.grade}</Badge>}
+        <h3 className="font-serif text-4xl font-semibold">第 {chart.lot} 籤</h3>
+        <span className="text-sm text-muted-foreground">觀音一百籤</span>
+        {lot?.grade && <Badge variant="outline" className="h-auto rounded-sm text-[13px]">{lot.grade}</Badge>}
         {lot?.story && <p className="text-sm text-muted-foreground">{lot.story}</p>}
         <p className="text-sm text-muted-foreground">
           請示 {chart.ask.length} 擲得聖筊
@@ -29,14 +29,14 @@ export function QianResult({ chart, facts }: { chart: QianChart; facts: Fact[] }
       <QianChartView chart={chart} />
 
       <section className="fade-seq flex flex-col gap-6" style={delay(500)}>
-        <h3 className="text-sm font-medium text-muted-foreground">籤詩與解曰</h3>
+        <h3 className="text-sm text-muted-foreground">籤詩與解曰</h3>
         <ol className="flex flex-col gap-7">
           {facts.map((fact, i) => (
             <li key={fact.id} className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                {i === 0 && <Badge>主</Badge>}
+                {i === 0 && <Badge className="h-auto rounded-sm text-[13px]">主</Badge>}
                 <span>{fact.source}</span>
-                {fact.polarity && <Badge variant="outline">{fact.polarity}</Badge>}
+                {fact.polarity && <Badge variant="outline" className="h-auto rounded-sm text-[13px]">{fact.polarity}</Badge>}
               </div>
               <p
                 className={

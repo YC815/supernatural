@@ -22,7 +22,7 @@ function Result({ stage }: { stage: Stage1 }) {
 function Loading() {
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm text-muted-foreground">解讀產生中，通常要十幾秒…</p>
+      <p className="text-base text-muted-foreground">解讀產生中，通常要十幾秒…</p>
       <Skeleton className="h-6 w-full" />
       <Skeleton className="h-4 w-5/6" />
       <Skeleton className="h-4 w-4/6" />

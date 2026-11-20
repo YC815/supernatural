@@ -42,8 +42,8 @@ function Overview({
   onPick(engine: EngineId): void
 }) {
   return (
-    <section aria-labelledby="natal-overview-title" className="flex flex-col gap-2">
-      <h2 id="natal-overview-title" className="text-lg font-semibold">
+    <section aria-labelledby="natal-overview-title" className="flex flex-col gap-5">
+      <h2 id="natal-overview-title" className="font-serif text-2xl font-semibold leading-[1.4] sm:text-3xl">
         一眼看完
       </h2>
       <ul className="flex flex-col divide-y divide-border">
@@ -52,7 +52,7 @@ function Overview({
           const state = interpretation(t.engine)
           return (
             <li key={t.engine} className="flex flex-col items-start gap-1 py-3 sm:flex-row sm:gap-4">
-              <Button variant="link" className="w-20 shrink-0 justify-start px-0" onClick={() => onPick(t.engine)}>
+              <Button variant="link" className="w-32 shrink-0 justify-start px-0 font-serif text-xl font-semibold" onClick={() => onPick(t.engine)}>
                 {t.label}
               </Button>
               <p className="reading">
@@ -78,10 +78,10 @@ function Charts({ profileId }: { profileId: string }) {
   const { readings, failures } = natal.data
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-12 sm:gap-16">
     <Overview readings={readings} interpretation={interpretation} onPick={setTab} />
     <Tabs value={tab} onValueChange={(v) => setTab(v as EngineId)}>
-      <TabsList className="h-auto w-full" aria-label="選擇術數">
+      <TabsList className="w-full overflow-x-auto" aria-label="選擇術數">
         {TABS.map((t) => (
           <TabsTrigger key={t.engine} value={t.engine} className="min-h-9">
             {t.label}
@@ -92,7 +92,7 @@ function Charts({ profileId }: { profileId: string }) {
         const item = readings.find((r) => r.reading.engine === t.engine)
         const failure = failures.find((f) => f.engine === t.engine)
         return (
-          <TabsContent key={t.engine} value={t.engine} className="pt-4">
+          <TabsContent key={t.engine} value={t.engine} className="pt-5">
             {item ? (
               <NatalPanel
                 engine={t.engine}
@@ -117,6 +117,7 @@ export function NatalView({ id }: { id: string }) {
 
   return (
     <PageShell
+      wide
       title={state.status === 'ready' ? state.data.name : '命盤'}
       back={{ href: '/profiles', label: '個人檔案' }}
       actions={

@@ -46,16 +46,16 @@ export function CiteMarks({ factIds }: { factIds: string[] }) {
   })
   if (refs.length === 0) return null
   return (
-    <span className="ml-1 inline-flex flex-wrap gap-x-1">
+    <span className="inline-flex flex-wrap">
       {refs.map(({ id, ref }) => (
         <button
           key={id}
           type="button"
           onClick={() => onCite(id)}
           aria-label={`看原典：${engineName(ref.engine)}　${ref.source}，${summary(ref.statement)}`}
-          className="cursor-pointer align-super text-xs text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
+          className="ml-1.5 inline-flex cursor-pointer items-center rounded-full border border-primary/45 px-2.5 align-[0.15em] text-sm text-primary hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
-          {engineName(ref.engine)} {ref.n}
+          {engineName(ref.engine)}
         </button>
       ))}
     </span>

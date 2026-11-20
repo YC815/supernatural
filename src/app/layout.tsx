@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Chiron_Sung_HK, Geist, Geist_Mono } from "next/font/google";
 import { SiteNav } from "@/components/site-nav";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+// 標題明體。中文字形靠 Google 的 unicode-range 切片按需載入，不預載。
+const chironSung = Chiron_Sung_HK({
+  variable: "--font-chiron-sung",
+  weight: ["600"],
+  subsets: ["latin"],
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
@@ -22,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="zh-Hant"
-      className={`${geistSans.variable} ${geistMono.variable} h-full`}
+      className={`${geistSans.variable} ${geistMono.variable} ${chironSung.variable} h-full`}
     >
       <body className="min-h-full flex flex-col">
         <a

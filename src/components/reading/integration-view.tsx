@@ -14,11 +14,11 @@ import type { Slot } from './state'
 function CitedList({ title, items, lead = false }: { title: string; items: Cited[]; lead?: boolean }) {
   if (items.length === 0) return null
   return (
-    <section className="flex flex-col gap-3">
-      <h3 className="font-serif text-lg font-semibold">{title}</h3>
+    <section className="flex flex-col gap-5">
+      <h3 className="font-serif text-xl font-semibold">{title}</h3>
       <ul className="flex flex-col gap-4">
         {items.map((item, i) => (
-          <li key={i} className={cn(lead ? 'font-serif text-xl leading-9 font-medium sm:text-2xl sm:leading-10' : 'reading')}>
+          <li key={i} className={cn(lead ? 'font-serif text-2xl leading-[1.6] font-semibold' : 'reading')}>
             {item.text}
             <CiteMarks factIds={item.citations.flatMap((c) => c.factIds)} />
           </li>
@@ -28,27 +28,38 @@ function CitedList({ title, items, lead = false }: { title: string; items: Cited
   )
 }
 
-/** 矛盾攤開：每一方各說各的，並列，不在這裡調和。 */
+function PairGlyph() {
+  return (
+    <svg aria-hidden viewBox="0 0 320 40" className="h-10 w-80 max-w-full">
+      <line x1={50} y1={20} x2={270} y2={20} strokeWidth={1.5} strokeDasharray="2 6" className="stroke-engrave" />
+      <circle cx={40} cy={20} r={7} strokeWidth={1.5} fill="none" className="stroke-foreground" />
+      <circle cx={280} cy={20} r={7} strokeWidth={1.5} fill="none" className="stroke-foreground" />
+    </svg>
+  )
+}
+
+/** 對照：兩方並列、視覺對等，不在這裡調和。 */
 function Conflicts({ items }: { items: Stage2['conflicts'] }) {
   if (items.length === 0) return null
   return (
-    <section className="flex flex-col gap-3">
-      <h3 className="font-serif text-lg font-semibold">矛盾之處</h3>
-      <ul className="flex flex-col divide-y divide-border">
+    <section className="flex flex-col gap-5">
+      <h3 className="font-serif text-xl font-semibold">對照</h3>
+      <ul className="flex flex-col gap-5">
         {items.map((conflict, i) => (
-          <li key={i} className="flex flex-col gap-4 py-5 first:pt-0 last:pb-0">
-            <p className="reading font-medium">{conflict.text}</p>
-            <div className="grid divide-y divide-border sm:grid-flow-col sm:auto-cols-fr sm:divide-x sm:divide-y-0">
+          <li key={i} className="flex flex-col gap-4 rounded-sm bg-card p-4 sm:p-6">
+            <PairGlyph />
+            <p className="reading">{conflict.text}</p>
+            <dl className="flex flex-col gap-3">
               {conflict.sides.map((side, j) => (
-                <div key={j} className="flex flex-col gap-1 py-3 sm:px-5 sm:py-0 sm:first:pl-0 sm:last:pr-0">
-                  <p className="text-base font-medium">{engineName(side.engine)}</p>
-                  <p className="text-base leading-relaxed">
+                <div key={j} className="flex flex-col gap-1">
+                  <dt className="text-base font-medium">{engineName(side.engine)}</dt>
+                  <dd className="reading">
                     {side.position}
                     <CiteMarks factIds={side.factIds} />
-                  </p>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </li>
         ))}
       </ul>
@@ -58,8 +69,8 @@ function Conflicts({ items }: { items: Stage2['conflicts'] }) {
 
 function Shell({ children }: { children: ReactNode }) {
   return (
-    <section aria-labelledby="integration-heading" className="flex flex-col gap-6 border-t-2 border-primary/30 pt-8">
-      <h2 id="integration-heading" className="font-serif text-2xl font-semibold">
+    <section aria-labelledby="integration-heading" className="flex flex-col gap-5">
+      <h2 id="integration-heading" className="font-serif text-2xl font-semibold leading-[1.4] sm:text-3xl">
         總整合
       </h2>
       <div className="min-h-32">{children}</div>
@@ -133,7 +144,7 @@ export function IntegrationView({
   const { data } = slot
   return (
     <Shell>
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-12">
         <CitedList title="回答" items={data.answer} lead />
         <CitedList title="建議" items={data.advice} />
         <CitedList title="共識" items={data.consensus} />

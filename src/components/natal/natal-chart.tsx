@@ -30,10 +30,10 @@ const ASPECT_NAME: Record<string, string> = {
 
 /** 相位線：和諧（六分、三分）用實線，緊張（四分、對分）用虛線。 */
 const ASPECT_LINE: Record<string, string> = {
-  sextile: 'stroke-water/70',
-  trine: 'stroke-good/70',
-  square: 'stroke-bad/70 [stroke-dasharray:4_3]',
-  opposition: 'stroke-bad/70 [stroke-dasharray:4_3]',
+  sextile: 'stroke-engrave',
+  trine: 'stroke-engrave',
+  square: 'stroke-engrave [stroke-dasharray:4_3]',
+  opposition: 'stroke-engrave [stroke-dasharray:4_3]',
 }
 
 const R_OUT = 176
@@ -80,7 +80,7 @@ function Houses({ cusps, rotation }: { cusps: number[]; rotation: number }) {
             <Line
               from={polar(cusp, rotation, R_INNER)}
               to={polar(cusp, rotation, R_SIGN)}
-              className={angular ? 'stroke-foreground/70' : 'stroke-border'}
+              className={angular ? 'stroke-foreground' : 'stroke-border'}
             />
             <text x={num.x} y={num.y} textAnchor="middle" dominantBaseline="central" className="fill-muted-foreground text-[13px]">
               {i + 1}
@@ -122,7 +122,7 @@ function Planets({ bodies, rotation }: { bodies: Record<PointId, NatalBody>; rot
             <Line from={polar(body.longitude, rotation, R_TICK)} to={polar(shown[p.id], rotation, R_PLANET + 12)} className="stroke-border" />
             <text x={glyph.x} y={glyph.y} textAnchor="middle" dominantBaseline="central" className="fill-foreground text-[17px]">
               {p.glyph + V}
-              {body.retrograde && <tspan className="fill-muted-foreground text-[12px]" dy="6">℞</tspan>}
+              {body.retrograde && <tspan className="fill-muted-foreground text-[13px]" dy="6">℞</tspan>}
             </text>
           </g>
         )
@@ -175,7 +175,7 @@ function positionText(body: NatalBody): string {
   return `${SIGN_NAME[signIndex(body.longitude)]} ${formatDegree(body.degree)}`
 }
 
-const th = 'px-2 py-1.5 text-left text-xs font-normal text-muted-foreground whitespace-nowrap'
+const th = 'px-2 py-1.5 text-left text-[13px] font-normal text-muted-foreground whitespace-nowrap'
 const td = 'px-2 py-1.5 text-sm whitespace-nowrap tabular-nums'
 
 function BodiesTable({ chart }: { chart: NatalChart }) {
@@ -247,7 +247,7 @@ export function NatalChartView({ chart }: { chart: NatalChart }) {
   return (
     <div className="flex flex-col gap-8">
       {!chart.timeKnown && (
-        <p role="note" className="rounded-md border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+        <p role="note" className="border-y border-border px-3 py-2 text-sm text-muted-foreground">
           時辰不詳，沒有上升點與宮位，只畫行星在黃道上的位置。
         </p>
       )}
@@ -259,11 +259,11 @@ export function NatalChartView({ chart }: { chart: NatalChart }) {
         </p>
       )}
       <section className="flex flex-col gap-2" aria-labelledby="natal-bodies">
-        <h3 id="natal-bodies" className="text-sm font-medium">行星位置</h3>
+        <h3 id="natal-bodies" className="text-sm text-muted-foreground">行星位置</h3>
         <BodiesTable chart={chart} />
       </section>
       <section className="flex flex-col gap-2" aria-labelledby="natal-aspects">
-        <h3 id="natal-aspects" className="text-sm font-medium">相位</h3>
+        <h3 id="natal-aspects" className="text-sm text-muted-foreground">相位</h3>
         <AspectTable chart={chart} />
       </section>
     </div>

@@ -20,8 +20,8 @@ import { EmptyState } from './empty-state'
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold">{title}</h2>
+    <section className="flex flex-col gap-5">
+      <h2 className="font-serif text-2xl sm:text-3xl font-semibold leading-[1.4]">{title}</h2>
       {children}
     </section>
   )
@@ -31,7 +31,7 @@ function Paragraphs({ items, lead = false }: { items: Cited[]; lead?: boolean })
   return (
     <div className="flex flex-col gap-3">
       {items.map((item, i) => (
-        <p key={i} className={cn(lead ? 'text-xl leading-9 font-medium' : 'leading-8')}>
+        <p key={i} className={cn('reading', lead && 'font-serif text-2xl font-semibold leading-[1.7]')}>
           {item.text}
         </p>
       ))}
@@ -41,11 +41,11 @@ function Paragraphs({ items, lead = false }: { items: Cited[]; lead?: boolean })
 
 function Portrait({ data }: { data: NatalIntegration }) {
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-12 sm:gap-16">
       <Paragraphs items={data.portrait} lead />
       {data.topics.map((t, i) => (
         <Block key={i} title={t.topic}>
-          <p className="leading-8">{t.text}</p>
+          <p className="reading">{t.text}</p>
         </Block>
       ))}
       {data.consensus.length > 0 && (
@@ -57,10 +57,10 @@ function Portrait({ data }: { data: NatalIntegration }) {
         <Block title="說法不一樣的地方">
           <div className="flex flex-col divide-y divide-border">
             {data.conflicts.map((c, i) => (
-              <div key={i} className="flex flex-col gap-3 py-4 pl-4">
-                <p className="leading-8 font-medium">{c.text}</p>
+              <div key={i} className="flex flex-col gap-3 py-5">
+                <p className="reading font-medium">{c.text}</p>
                 {c.sides.map((side, j) => (
-                  <p key={j} className="text-sm leading-7">
+                  <p key={j} className="text-base leading-7">
                     <span className="font-medium">{engineName(side.engine)}：</span>
                     {side.position}
                   </p>
@@ -72,7 +72,7 @@ function Portrait({ data }: { data: NatalIntegration }) {
       )}
       {data.advice.length > 0 && (
         <Block title="可以試試">
-          <ul className="flex list-disc flex-col gap-2 pl-5 leading-8">
+          <ul className="reading flex list-disc flex-col gap-2 pl-5">
             {data.advice.map((a, i) => (
               <li key={i}>{a.text}</li>
             ))}
@@ -91,7 +91,7 @@ function IntegrationPanel({ state }: { state: IntegrationState & { retry(): void
       return <LlmNotice />
     case 'error':
       return (
-        <div role="alert" className="flex flex-col items-start gap-2 text-sm">
+        <div role="alert" className="flex flex-col items-start gap-2 text-base">
           <p className="text-destructive">這次沒整理成功，再試一次？</p>
           <Button type="button" variant="outline" onClick={state.retry}>
             再試一次
@@ -119,14 +119,14 @@ function IntegrationPanel({ state }: { state: IntegrationState & { retry(): void
 
 function EngineSummary({ engine, state, profileId }: { engine: string; state: InterpretState; profileId: string }) {
   return (
-    <div className="flex flex-col gap-2 py-4">
-      <h3 className="text-base font-semibold">{engineName(engine)}</h3>
+    <div className="flex flex-col gap-2 py-5">
+      <h3 className="font-serif text-xl font-semibold">{engineName(engine)}</h3>
       {state.status === 'ready' && (
         <>
-          <p className="leading-8 font-medium">{state.stage.verdict}</p>
+          <p className="reading text-muted-foreground">{state.stage.verdict}</p>
           <ul className="flex flex-col gap-2">
             {state.stage.points.map((p, i) => (
-              <li key={i} className="text-sm leading-7">
+              <li key={i} className="text-base leading-7">
                 {p.text}
               </li>
             ))}
@@ -151,10 +151,10 @@ function Me({ profile }: { profile: ProfileResponse }) {
   const integration = useIntegration(profile.id, natal, interpretation)
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-12 sm:gap-16">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold">{profile.name}，這是你</h1>
+        <div className="flex flex-col gap-3">
+          <h1 className="font-serif text-4xl sm:text-5xl font-semibold leading-[1.3]">{profile.name}，這是你</h1>
           <p className="text-sm text-muted-foreground tabular-nums">
             {birthMoment(profile)}・{birthPlace(profile)}
           </p>
@@ -168,7 +168,7 @@ function Me({ profile }: { profile: ProfileResponse }) {
       {natal.status === 'error' && <LoadError error={natal.error} onRetry={reload} title="載入命盤失敗" />}
       {natal.status === 'ready' && (
         <>
-          <section aria-label="整體解析" className="flex flex-col gap-6">
+          <section aria-label="整體解析" className="flex flex-col gap-5">
             <IntegrationPanel state={integration} />
           </section>
 
@@ -183,8 +183,8 @@ function Me({ profile }: { profile: ProfileResponse }) {
                 />
               ))}
               {natal.data.failures.map((f) => (
-                <div key={f.engine} className="flex flex-col gap-2 py-4">
-                  <h3 className="text-base font-semibold">{engineName(f.engine)}</h3>
+                <div key={f.engine} className="flex flex-col gap-2 py-5">
+                  <h3 className="font-serif text-xl font-semibold">{engineName(f.engine)}</h3>
                   <p className="text-sm text-muted-foreground">這套這次沒排出來：{f.error}</p>
                   <Link
                     href={`/profiles/${profile.id}/edit`}
@@ -204,10 +204,10 @@ function Me({ profile }: { profile: ProfileResponse }) {
 
 function Picker({ profiles, onPick }: { profiles: ProfileListResponse; onPick(id: string): void }) {
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">要看誰的命盤？</h1>
-      <p className="text-muted-foreground">選一位，看這個人的整體解析。</p>
-      <div className="flex flex-col gap-2">
+    <div className="flex max-w-2xl flex-col gap-5">
+      <h1 className="font-serif text-4xl sm:text-5xl font-semibold leading-[1.3]">要看誰的命盤？</h1>
+      <p className="reading text-muted-foreground">選一位，看這個人的整體解析。</p>
+      <div className="flex flex-col gap-3">
         {profiles.map((p) => (
           <Button key={p.id} variant="outline" className="h-12 justify-start text-base" onClick={() => onPick(p.id)}>
             {p.name}
@@ -237,12 +237,12 @@ export function MeView() {
   const profile = profiles.find((p) => p.id === picked)
 
   return (
-    <main id="main" className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10 sm:py-14">
+    <main id="main" className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-12 sm:gap-16 px-4 sm:px-8 py-10 sm:py-16">
       {state.status === 'loading' && <ListSkeleton rows={3} label="載入中" />}
       {state.status === 'error' && <LoadError error={state.error} onRetry={reload} />}
       {state.status === 'ready' && profiles.length === 0 && (
         <EmptyState
-          heading={<h1 className="text-2xl font-semibold">先認識你</h1>}
+          heading={<h1 className="font-serif text-4xl sm:text-5xl font-semibold leading-[1.3]">先認識你</h1>}
           description="填一次出生資料，就能看到一份講你是怎樣的人的解析；不填也能直接問事。"
         >
           <Link href="/ask" className={buttonVariants({ variant: 'outline', className: 'h-12 min-h-12 text-base' })}>

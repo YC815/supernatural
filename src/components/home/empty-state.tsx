@@ -13,9 +13,9 @@ export function EmptyState({
   className?: string
 }) {
   return (
-    <div className={cn('flex flex-col items-start gap-4', className)}>
+    <div className={cn('flex flex-col items-start gap-5', className)}>
       {heading}
-      {description && <p className="leading-8 text-muted-foreground">{description}</p>}
+      {description && <p className="reading text-muted-foreground">{description}</p>}
       {children && <div className="flex flex-wrap gap-3">{children}</div>}
     </div>
   )

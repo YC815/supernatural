@@ -21,9 +21,9 @@ import { useLoad } from './use-load'
 
 function EmptyState() {
   return (
-    <div className="flex flex-col items-center gap-4 rounded-lg border border-dashed border-border px-6 py-14 text-center">
-      <p className="text-lg font-medium">還沒有個人檔案</p>
-      <p className="max-w-sm text-sm text-muted-foreground">
+    <div className="flex flex-col items-center gap-4 rounded-sm bg-card px-6 py-14 text-center">
+      <p className="font-serif text-xl font-semibold">還沒有個人檔案</p>
+      <p className="max-w-sm text-base text-muted-foreground">
         填一次出生日期、時間與出生地，就會排好八字、紫微斗數、西洋占星本命盤與生命靈數。也可以幫朋友建檔。
       </p>
       <Link href="/profiles/new" className={buttonVariants({ size: 'lg' })}>
@@ -35,17 +35,17 @@ function EmptyState() {
 
 function ProfileItem({ profile, onDelete }: { profile: ProfileResponse; onDelete(profile: ProfileResponse): void }) {
   return (
-    <li className="flex flex-col gap-3 rounded-lg border border-border p-4 sm:flex-row sm:items-center sm:justify-between">
+    <li className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
       <Link
         id={`profile-link-${profile.id}`}
         href={`/profiles/${profile.id}`}
-        className="flex min-w-0 flex-1 flex-col gap-1 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="flex min-w-0 flex-1 flex-col gap-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="truncate text-base font-medium">{profile.name}</span>
-        <span className="text-sm tabular-nums">
+        <span className="text-base tabular-nums">
           {birthMoment(profile)}・{genderLabel(profile.rawBirth.gender)}
         </span>
-        <span className="text-xs text-muted-foreground">{birthPlace(profile)}</span>
+        <span className="text-sm text-muted-foreground">{birthPlace(profile)}</span>
       </Link>
       <div className="flex shrink-0 gap-3">
         <Link href={`/profiles/${profile.id}/edit`} className={buttonVariants({ variant: 'outline' })}>
@@ -95,7 +95,7 @@ function DeleteDialog({
           </AlertDialogDescription>
         </AlertDialogHeader>
         {error && (
-          <p role="alert" className="text-sm text-destructive">
+          <p role="alert" className="text-base text-destructive">
             {error}
           </p>
         )}
@@ -150,14 +150,14 @@ export function ProfileList() {
         </Link>
       }
     >
-      <p aria-live="polite" className="min-h-5 text-sm text-muted-foreground">
+      <p aria-live="polite" className="min-h-5 text-base text-muted-foreground">
         {notice}
       </p>
       {state.status === 'loading' && <ListSkeleton label="載入個人檔案中" />}
       {state.status === 'error' && <LoadError error={state.error} onRetry={reload} />}
       {state.status === 'ready' && state.data.length === 0 && <EmptyState />}
       {state.status === 'ready' && state.data.length > 0 && (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col divide-y divide-border">
           {state.data.map((p) => (
             <ProfileItem key={p.id} profile={p} onDelete={setTarget} />
           ))}

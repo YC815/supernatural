@@ -25,12 +25,12 @@ function SubmitError({
   const title = useRef<HTMLHeadingElement>(null)
   useEffect(() => title.current?.focus(), [])
   return (
-    <div className="flex flex-col gap-5">
-      <div role="alert" className="flex flex-col gap-2">
-        <h1 ref={title} tabIndex={-1} className="text-2xl font-semibold outline-none">
+    <div className="flex flex-col gap-8">
+      <div role="alert" className="flex flex-col gap-5">
+        <h1 ref={title} tabIndex={-1} className="font-serif text-4xl sm:text-5xl font-semibold leading-[1.3] outline-none">
           排盤沒成功
         </h1>
-        <p>{message}</p>
+        <p className="reading">{message}</p>
         <p className="line-clamp-2 text-sm text-muted-foreground">你問：{question}</p>
       </div>
       <div className="flex flex-col gap-3">
@@ -100,7 +100,7 @@ export function AskFlow() {
   const question = state.form.text.trim()
 
   return (
-    <main id="main" className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-5 py-10 sm:py-16">
+    <main id="main" className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-12 px-4 sm:px-8 py-10 sm:py-16">
       <p role="status" aria-live="polite" className="sr-only">
         {live}
       </p>

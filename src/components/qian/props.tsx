@@ -34,8 +34,8 @@ function BeiPiece({ flat, rolling, index }: { flat: boolean | null; rolling: boo
           <>
             <path
               d={crescent}
-              fill="var(--accent)"
-              stroke="var(--chart-2)"
+              fill="var(--muted)"
+              stroke="var(--foreground)"
               strokeWidth="3.5"
               strokeLinejoin="round"
             />
@@ -44,7 +44,7 @@ function BeiPiece({ flat, rolling, index }: { flat: boolean | null; rolling: boo
               y1="30"
               x2="50"
               y2="30"
-              stroke="var(--chart-2)"
+              stroke="var(--foreground)"
               strokeWidth="2.5"
               strokeLinecap="round"
             />
@@ -54,8 +54,8 @@ function BeiPiece({ flat, rolling, index }: { flat: boolean | null; rolling: boo
           <>
             <path
               d={crescent}
-              fill="var(--chart-2)"
-              stroke="var(--primary)"
+              fill="var(--foreground)"
+              stroke="var(--engrave)"
               strokeWidth="3.5"
               strokeLinejoin="round"
             />
@@ -89,13 +89,13 @@ export function LotStick({ lot, drop }: { lot: number; drop?: boolean }) {
           height="122"
           rx="10"
           fill="var(--card)"
-          stroke="var(--primary)"
+          stroke="var(--engrave)"
           strokeWidth="3"
         />
         <path
           d="M 3 13 A 10 10 0 0 1 13 3 L 27 3 A 10 10 0 0 1 37 13 L 37 26 L 3 26 Z"
-          fill="var(--chart-2)"
-          stroke="var(--primary)"
+          fill="var(--primary)"
+          stroke="var(--engrave)"
           strokeWidth="3"
           strokeLinejoin="round"
         />
@@ -111,21 +111,21 @@ export function LotStick({ lot, drop }: { lot: number; drop?: boolean }) {
         >
           {lot}
         </text>
-        <polygon points="20,92 25,99 20,106 15,99" fill="var(--chart-4)" />
+        <polygon points="20,92 25,99 20,106 15,99" fill="var(--primary)" />
       </svg>
     </div>
   )
 }
 
 const STICKS = [
-  { x: 20, y: 12, color: 'var(--chart-2)' },
-  { x: 32, y: 6, color: 'var(--chart-4)' },
-  { x: 44, y: 16, color: 'var(--chart-3)' },
-  { x: 56, y: 8, color: 'var(--chart-5)' },
-  { x: 68, y: 14, color: 'var(--chart-2)' },
+  { x: 20, y: 12, color: 'var(--engrave)' },
+  { x: 32, y: 6, color: 'var(--engrave)' },
+  { x: 44, y: 16, color: 'var(--primary)' },
+  { x: 56, y: 8, color: 'var(--engrave)' },
+  { x: 68, y: 14, color: 'var(--engrave)' },
 ]
 
-/** 籤筒：SVG 幾何筒身與多色幾何籤枝，搖動時整體左右傾斜。 */
+/** 籤筒：SVG 幾何筒身與幾何籤枝，搖動時整體左右傾斜。 */
 export function LotTube({ shaking }: { shaking: boolean }) {
   return (
     <div className={cn('relative h-36 w-24 origin-bottom select-none', shaking && 'qian-shake')} aria-hidden>
@@ -139,7 +139,7 @@ export function LotTube({ shaking }: { shaking: boolean }) {
               height="52"
               rx="4"
               fill="var(--card)"
-              stroke="var(--primary)"
+              stroke="var(--engrave)"
               strokeWidth="2.5"
             />
             <circle cx={s.x + 4} cy={s.y + 6} r="2.5" fill={s.color} />
@@ -151,8 +151,8 @@ export function LotTube({ shaking }: { shaking: boolean }) {
           width="76"
           height="90"
           rx="16"
-          fill="var(--secondary)"
-          stroke="var(--primary)"
+          fill="var(--muted)"
+          stroke="var(--engrave)"
           strokeWidth="3.5"
         />
         <rect
@@ -161,12 +161,12 @@ export function LotTube({ shaking }: { shaking: boolean }) {
           width="84"
           height="12"
           rx="6"
-          fill="var(--chart-4)"
-          stroke="var(--primary)"
+          fill="var(--muted)"
+          stroke="var(--engrave)"
           strokeWidth="3"
         />
-        <circle cx="48" cy="96" r="18" fill="var(--card)" stroke="var(--primary)" strokeWidth="3" />
-        <polygon points="48,84 58,96 48,108 38,96" fill="var(--chart-2)" />
+        <circle cx="48" cy="96" r="18" fill="var(--card)" stroke="var(--engrave)" strokeWidth="3" />
+        <polygon points="48,84 58,96 48,108 38,96" fill="var(--primary)" />
         <circle cx="48" cy="96" r="4" fill="var(--card)" />
       </svg>
     </div>

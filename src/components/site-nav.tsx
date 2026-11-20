@@ -26,10 +26,8 @@ function NavLinks({ pathname }: { pathname: string | null }) {
               href={link.href}
               aria-current={current ? 'page' : undefined}
               className={cn(
-                'inline-flex h-11 min-h-11 items-center rounded-md px-3 text-sm outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring',
-                current
-                  ? 'bg-muted font-medium text-foreground underline decoration-2 underline-offset-8'
-                  : 'text-muted-foreground',
+                'inline-flex h-11 min-h-11 items-center border-b-2 px-3 text-[0.9375rem] outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring',
+                current ? 'border-primary font-medium text-foreground' : 'border-transparent text-muted-foreground',
               )}
             >
               {link.label}
@@ -50,11 +48,11 @@ export function SiteNav() {
     <header className="border-b border-border">
       <nav
         aria-label="主要導覽"
-        className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-3 sm:px-5"
+        className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 sm:px-8"
       >
         <Link
           href="/"
-          className="inline-flex h-11 min-h-11 items-center rounded-md px-2 font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring"
+          className="inline-flex h-11 min-h-11 items-center rounded-sm font-serif text-lg font-semibold tracking-[0.1em] outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Supernatural
         </Link>

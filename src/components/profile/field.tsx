@@ -12,7 +12,7 @@ export function describedBy(name: string, hasHint: boolean, error: string | null
 
 function FieldError({ name, error }: { name: string; error: string | null }) {
   if (!error) return null
-  return <p id={errorId(name)} className="text-sm text-destructive">{error}</p>
+  return <p id={errorId(name)} className="text-base text-destructive">{error}</p>
 }
 
 /** 錯誤出現前就要存在的 live region，錯誤才會被播報。 */
@@ -35,7 +35,7 @@ const REQUIRED_MARK = (
 
 export function FieldHint({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <p id={hintId(name)} className="text-xs text-muted-foreground">
+    <p id={hintId(name)} className="text-sm text-muted-foreground">
       {children}
     </p>
   )
@@ -64,10 +64,10 @@ export function Field({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <Label htmlFor={htmlFor} className="text-sm font-medium">
+      <Label htmlFor={htmlFor} className="text-base font-medium">
         {label}
         {required && REQUIRED_MARK}
-        {optional && <span className="ml-1 text-xs font-normal text-muted-foreground">選填</span>}
+        {optional && <span className="ml-1 text-sm font-normal text-muted-foreground">選填</span>}
       </Label>
       {children}
       {hint && <FieldHint name={name}>{hint}</FieldHint>}
@@ -97,7 +97,7 @@ export function FieldGroup({
       aria-describedby={describedBy(name, !!hint, error)}
       className="flex min-w-0 flex-col gap-2"
     >
-      <legend className="mb-2 text-sm font-medium">
+      <legend className="mb-2 text-base font-medium">
         {legend}
         {required && REQUIRED_MARK}
       </legend>

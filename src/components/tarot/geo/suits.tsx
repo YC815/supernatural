@@ -2,10 +2,10 @@ import type { ReactNode } from 'react'
 import type { TarotSuit } from '@/data/tarot'
 
 export const SUIT_COLOR: Record<TarotSuit, string> = {
-  wands: 'var(--fire)',
-  cups: 'var(--water)',
-  swords: 'var(--chart-1)',
-  pentacles: 'var(--wood)',
+  wands: 'var(--foreground)',
+  cups: 'var(--foreground)',
+  swords: 'var(--foreground)',
+  pentacles: 'var(--foreground)',
 }
 
 const STAR_PTS = Array.from({ length: 10 }, (_, i) => {
@@ -40,15 +40,15 @@ export function SuitIcon({
           <path
             d="M -12 -11 L 12 -11 A 12 12 0 0 1 -12 -11 Z"
             fill={color}
-            stroke="var(--primary)"
+            stroke="var(--foreground)"
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
-          <line x1="0" y1="1" x2="0" y2="8" stroke="var(--primary)" strokeWidth="2.8" />
+          <line x1="0" y1="1" x2="0" y2="8" stroke="var(--foreground)" strokeWidth="2.8" />
           <polygon
             points="-9,13 9,13 0,6"
-            fill="var(--chart-4)"
-            stroke="var(--primary)"
+            fill="var(--engrave)"
+            stroke="var(--foreground)"
             strokeWidth="2.2"
             strokeLinejoin="round"
           />
@@ -63,12 +63,12 @@ export function SuitIcon({
             height="28"
             rx="2.5"
             fill={color}
-            stroke="var(--primary)"
+            stroke="var(--foreground)"
             strokeWidth="2.2"
           />
-          <circle cx="-5.5" cy="-5" r="3" fill="var(--wood)" stroke="var(--primary)" strokeWidth="1.8" />
-          <circle cx="5.5" cy="3" r="3" fill="var(--wood)" stroke="var(--primary)" strokeWidth="1.8" />
-          <polygon points="0,-17 4,-12 -4,-12" fill="var(--chart-4)" stroke="var(--primary)" strokeWidth="1.6" />
+          <circle cx="-5.5" cy="-5" r="3" fill="var(--muted)" stroke="var(--foreground)" strokeWidth="1.8" />
+          <circle cx="5.5" cy="3" r="3" fill="var(--muted)" stroke="var(--foreground)" strokeWidth="1.8" />
+          <polygon points="0,-17 4,-12 -4,-12" fill="var(--engrave)" stroke="var(--foreground)" strokeWidth="1.6" />
         </>
       )}
       {suit === 'swords' && (
@@ -76,7 +76,7 @@ export function SuitIcon({
           <polygon
             points="0,-16 5,0 0,10 -5,0"
             fill={color}
-            stroke="var(--primary)"
+            stroke="var(--foreground)"
             strokeWidth="2.2"
             strokeLinejoin="round"
           />
@@ -86,20 +86,20 @@ export function SuitIcon({
             width="18"
             height="3.8"
             rx="1.9"
-            fill="var(--chart-4)"
-            stroke="var(--primary)"
+            fill="var(--engrave)"
+            stroke="var(--foreground)"
             strokeWidth="2"
           />
-          <circle cx="0" cy="13" r="2.8" fill="var(--chart-2)" stroke="var(--primary)" strokeWidth="1.8" />
+          <circle cx="0" cy="13" r="2.8" fill="var(--foreground)" stroke="var(--foreground)" strokeWidth="1.8" />
         </>
       )}
       {suit === 'pentacles' && (
         <>
-          <circle cx="0" cy="0" r="13.5" fill="var(--chart-4)" stroke="var(--primary)" strokeWidth="2.5" />
+          <circle cx="0" cy="0" r="13.5" fill="var(--engrave)" stroke="var(--foreground)" strokeWidth="2.5" />
           <polygon
             points={STAR_PTS}
             fill={color}
-            stroke="var(--primary)"
+            stroke="var(--foreground)"
             strokeWidth="1.5"
             strokeLinejoin="round"
           />
@@ -231,9 +231,9 @@ export function CourtEmblem({ suit, rank }: { suit: TarotSuit; rank: CourtRank }
   if (rank === 'page') {
     frame = (
       <>
-        <circle cx="55" cy="98" r="32" fill="var(--secondary)" stroke="var(--primary)" strokeWidth="3" />
+        <circle cx="55" cy="98" r="32" fill="var(--muted)" stroke="var(--foreground)" strokeWidth="3" />
         <circle cx="55" cy="98" r="24" fill="var(--card)" stroke={color} strokeWidth="2.5" />
-        <circle cx="55" cy="58" r="5" fill="var(--chart-4)" stroke="var(--primary)" strokeWidth="2" />
+        <circle cx="55" cy="58" r="5" fill="var(--engrave)" stroke="var(--foreground)" strokeWidth="2" />
       </>
     )
   } else if (rank === 'knight') {
@@ -241,8 +241,8 @@ export function CourtEmblem({ suit, rank }: { suit: TarotSuit; rank: CourtRank }
       <>
         <polygon
           points="55,54 90,126 20,126"
-          fill="var(--accent)"
-          stroke="var(--primary)"
+          fill="var(--muted)"
+          stroke="var(--foreground)"
           strokeWidth="3"
           strokeLinejoin="round"
         />
@@ -260,15 +260,15 @@ export function CourtEmblem({ suit, rank }: { suit: TarotSuit; rank: CourtRank }
       <>
         <path
           d="M 25 126 L 25 90 A 30 30 0 0 1 85 90 L 85 126 Z"
-          fill="var(--secondary)"
-          stroke="var(--primary)"
+          fill="var(--muted)"
+          stroke="var(--foreground)"
           strokeWidth="3"
           strokeLinejoin="round"
         />
         <polygon
           points="33,62 44,50 55,60 66,50 77,62"
-          fill="var(--chart-4)"
-          stroke="var(--primary)"
+          fill="var(--engrave)"
+          stroke="var(--foreground)"
           strokeWidth="2.5"
           strokeLinejoin="round"
         />
@@ -284,14 +284,14 @@ export function CourtEmblem({ suit, rank }: { suit: TarotSuit; rank: CourtRank }
           width="64"
           height="58"
           rx="10"
-          fill="var(--accent)"
-          stroke="var(--primary)"
+          fill="var(--muted)"
+          stroke="var(--foreground)"
           strokeWidth="3"
         />
         <polygon
           points="25,68 33,50 45,62 55,46 65,62 77,50 85,68"
-          fill="var(--chart-4)"
-          stroke="var(--primary)"
+          fill="var(--engrave)"
+          stroke="var(--foreground)"
           strokeWidth="2.5"
           strokeLinejoin="round"
         />

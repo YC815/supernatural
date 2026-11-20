@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 function Fallback() {
   return (
-    <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-5 py-14">
+    <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 py-14 sm:px-8">
       <p role="status" className="text-base text-muted-foreground">
         在翻你的紀錄，等我一下
       </p>

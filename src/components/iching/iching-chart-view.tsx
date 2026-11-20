@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import { hexagramByNumber } from '@/data/iching'
 import type { Hexagram } from '@/data/iching'
 import type { HexRef, IchingChart } from '@/engines/iching'
@@ -19,11 +20,11 @@ function captionOf(hexagram: Hexagram, lines: LineSpec[]): string {
 function HexagramTitle({ title, hexagram, lines }: { title: string; hexagram: Hexagram; lines: LineSpec[] }) {
   return (
     <div className="flex flex-col items-center gap-1 text-center">
-      <span className="text-5xl leading-none text-primary" aria-hidden>
+      <span className="text-5xl leading-none text-foreground" aria-hidden>
         {hexagram.symbol}
       </span>
-      <h3 className="text-xl font-medium">{hexagram.name}</h3>
-      <span className="text-xs text-muted-foreground">
+      <h3 className="font-serif text-xl font-semibold">{hexagram.name}</h3>
+      <span className="text-sm text-muted-foreground">
         {title} · 第 {hexagram.number} 卦
       </span>
       <span className="text-sm">{captionOf(hexagram, lines)}</span>
@@ -47,12 +48,12 @@ function ChangeDiagram({
     <div className="mx-auto flex w-full max-w-md flex-col gap-6">
       <div className="grid grid-cols-[1fr_2.5rem_1fr] items-start gap-2">
         <HexagramTitle title="本卦" hexagram={primary} lines={lines} />
-        <span aria-hidden className="pt-8 text-center text-2xl text-primary">
-          →
+        <span aria-hidden className="flex justify-center pt-8 text-primary">
+          <ArrowRight className="size-6" />
         </span>
         <HexagramTitle title="之卦" hexagram={relating} lines={after} />
       </div>
-      <div className="grid grid-cols-[1fr_2.5rem_1fr] items-center gap-x-2 gap-y-1" aria-hidden>
+      <div className="grid grid-cols-[1fr_2.5rem_1fr] items-center gap-x-2 gap-y-2" aria-hidden>
         {rows.map(({ spec, index }) => (
           <ChangeRow key={index} spec={spec} next={after[index]} />
         ))}
@@ -65,7 +66,9 @@ function ChangeRow({ spec, next }: { spec: LineSpec; next: LineSpec }) {
   return (
     <>
       <LineBar spec={spec} />
-      <span className={`text-center text-lg text-primary ${spec.changing ? '' : 'invisible'}`}>→</span>
+      <span className={`flex justify-center text-primary ${spec.changing ? '' : 'invisible'}`}>
+        <ArrowRight className="size-5" />
+      </span>
       <LineBar spec={next} />
     </>
   )

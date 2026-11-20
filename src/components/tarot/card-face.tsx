@@ -13,7 +13,7 @@ export function CardBack({ className }: { className?: string }) {
     <div
       aria-hidden
       className={cn(
-        'flex size-full items-center justify-center overflow-hidden rounded-md bg-primary',
+        'flex size-full items-center justify-center overflow-hidden rounded-sm border border-border bg-card',
         className,
       )}
     >
@@ -25,7 +25,7 @@ export function CardBack({ className }: { className?: string }) {
           height="176"
           rx="10"
           fill="none"
-          stroke="var(--primary-foreground)"
+          stroke="var(--engrave)"
           strokeWidth="3"
         />
         <rect
@@ -35,36 +35,36 @@ export function CardBack({ className }: { className?: string }) {
           height="160"
           rx="6"
           fill="none"
-          stroke="var(--primary-foreground)"
+          stroke="var(--engrave)"
           strokeWidth="2"
           strokeDasharray="6 4"
         />
         {/* 四角對稱圓點 */}
-        <circle cx="26" cy="28" r="4.5" fill="var(--chart-4)" />
-        <circle cx="84" cy="28" r="4.5" fill="var(--chart-4)" />
-        <circle cx="26" cy="162" r="4.5" fill="var(--chart-4)" />
-        <circle cx="84" cy="162" r="4.5" fill="var(--chart-4)" />
+        <circle cx="26" cy="28" r="4.5" fill="var(--engrave)" />
+        <circle cx="84" cy="28" r="4.5" fill="var(--engrave)" />
+        <circle cx="26" cy="162" r="4.5" fill="var(--engrave)" />
+        <circle cx="84" cy="162" r="4.5" fill="var(--engrave)" />
         {/* 上下對稱三角 */}
-        <polygon points="55,26 67,44 43,44" fill="var(--chart-2)" />
-        <polygon points="55,164 67,146 43,146" fill="var(--chart-2)" />
+        <polygon points="55,26 67,44 43,44" fill="var(--foreground)" />
+        <polygon points="55,164 67,146 43,146" fill="var(--foreground)" />
         {/* 中央對稱幾何星徽 */}
         <circle
           cx="55"
           cy="95"
           r="30"
           fill="none"
-          stroke="var(--primary-foreground)"
+          stroke="var(--engrave)"
           strokeWidth="3"
         />
         <polygon
           points="55,67 79,95 55,123 31,95"
-          fill="var(--chart-3)"
-          stroke="var(--primary-foreground)"
+          fill="var(--muted)"
+          stroke="var(--engrave)"
           strokeWidth="2.5"
           strokeLinejoin="round"
         />
-        <circle cx="55" cy="95" r="11" fill="var(--chart-4)" />
-        <circle cx="55" cy="95" r="4.5" fill="var(--primary)" />
+        <circle cx="55" cy="95" r="11" fill="var(--engrave)" />
+        <circle cx="55" cy="95" r="4.5" fill="var(--foreground)" />
       </svg>
     </div>
   )
@@ -82,7 +82,7 @@ function CardArtwork({ card }: { card: TarotCard }) {
   const isMajor = card.arcana === 'major'
   const suit = card.suit ?? 'wands'
   const header = isMajor ? (MAJOR_ROMAN[card.rank] ?? card.rank) : minorHeaderText(card.rank)
-  const accentColor = isMajor ? 'var(--primary)' : SUIT_COLOR[suit]
+  const accentColor = isMajor ? 'var(--foreground)' : SUIT_COLOR[suit]
 
   return (
     <svg viewBox="0 0 110 190" className="size-full select-none" aria-hidden>
@@ -94,7 +94,7 @@ function CardArtwork({ card }: { card: TarotCard }) {
         height="182"
         rx="12"
         fill="var(--card)"
-        stroke="var(--primary)"
+        stroke="var(--foreground)"
         strokeWidth="3.5"
       />
       <rect
@@ -117,8 +117,8 @@ function CardArtwork({ card }: { card: TarotCard }) {
             width="48"
             height="19"
             rx="9.5"
-            fill="var(--secondary)"
-            stroke="var(--primary)"
+            fill="var(--muted)"
+            stroke="var(--foreground)"
             strokeWidth="2.2"
           />
           <text
@@ -180,7 +180,7 @@ export function CardFace({ cardId, reversed }: { cardId: string; reversed: boole
     <div
       role="img"
       aria-label={`${card.nameZh}（${sideLabel(reversed)}）`}
-      className={cn('relative size-full overflow-hidden rounded-md', reversed && 'rotate-180')}
+      className={cn('relative size-full overflow-hidden rounded-sm', reversed && 'rotate-180')}
     >
       <CardArtwork card={card} />
     </div>

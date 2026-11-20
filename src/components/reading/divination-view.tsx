@@ -12,6 +12,7 @@ import type { EngineId } from '@/core/types'
 import { ENGINE_META, ENGINE_ORDER, engineName, isDivinationEngine } from './engines'
 import { FollowupChat } from './followup-chat'
 import { IntegrationView } from './integration-view'
+import { StarChart } from './star-chart'
 import { QuestionHeader } from './question-header'
 import { integrationSlot } from './state'
 import type { State } from './state'
@@ -88,14 +89,14 @@ function Directory({
   setGroupOpen: (ids: string[], value: boolean) => void
 }) {
   return (
-    <nav aria-label="各套術數目錄" className="flex flex-col gap-8 border-t border-border pt-8">
+    <nav aria-label="各套術數目錄" className="flex flex-col gap-8">
       {groups.map(({ kind, title, entries }) => {
         const ids = entries.filter((e) => e.reading).map((e) => e.id)
         const allOpen = ids.length > 0 && ids.every((id) => open.has(id))
         return (
           <div key={kind} className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif text-xl font-semibold">
+              <h2 className="font-serif text-2xl font-semibold leading-[1.4] sm:text-3xl">
                 {title}（{entries.length} 套）
               </h2>
               <Button type="button" variant="outline" onClick={() => setGroupOpen(ids, !allOpen)}>
@@ -207,9 +208,21 @@ function Ready({
 
   return (
     <CiteProvider value={cite}>
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-12 sm:gap-16">
         <QuestionHeader detail={detail} />
-        <IntegrationView slot={integ} progress={divinationProgress(state, detail)} onRetry={retryIntegrate} />
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-16">
+          {/* DOM 先答案後星圖，讓鍵盤與螢幕報讀先讀到答案；桌面版才把星圖排到左欄。 */}
+          <div className="lg:order-2">
+            <IntegrationView slot={integ} progress={divinationProgress(state, detail)} onRetry={retryIntegrate} />
+          </div>
+          <div className="lg:order-1">
+            <StarChart
+              engines={detail.readings.map((r) => r.engine)}
+              stage2={integ.status === 'done' ? integ.data : null}
+              onSelect={jump}
+            />
+          </div>
+        </div>
         <FollowupChat
           divinationId={detail.id}
           initial={detail.followups.map((f) => ({ id: f.id, role: f.role, content: f.content }))}
@@ -253,7 +266,7 @@ export function DivinationView({ id }: { id: string }) {
   const { state, load, retryInterpret, retryIntegrate } = useDivination(id)
   const { detail } = state
   return (
-    <main id="main" className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10 sm:py-14">
+    <main id="main" className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-10 sm:px-8 sm:py-14">
       {detail.status === 'loading' && <LoadingPage />}
       {detail.status === 'error' && <LoadError message={detail.message} onRetry={load} />}
       {detail.status === 'ready' && (

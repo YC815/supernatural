@@ -56,7 +56,7 @@ function Group<T extends string>({
       onValueChange={(next) => next[0] && onChange(next[0] as T)}
     >
       {options.map((o) => (
-        <ToggleGroupItem key={o.value} value={o.value} className="h-10 min-h-10 px-3 text-sm">
+        <ToggleGroupItem key={o.value} value={o.value} className="h-10 min-h-10 px-3 text-base">
           {o.label}
         </ToggleGroupItem>
       ))}
@@ -66,8 +66,8 @@ function Group<T extends string>({
 
 function Field({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-2">
-      <h2 className="text-sm font-medium">{title}</h2>
+    <div className="flex flex-col gap-3">
+      <h2 className="font-serif text-xl font-semibold">{title}</h2>
       {children}
     </div>
   )
@@ -179,17 +179,17 @@ export function QuestionForm({
   }
   return (
     <form
-      className="flex flex-col gap-8"
+      className="flex flex-col gap-12"
       onSubmit={(e) => {
         e.preventDefault()
         if (ready) onBegin()
       }}
     >
-      <div className="flex flex-col gap-3">
-        <h1 id="ask-title" className="text-2xl font-semibold">
+      <div className="flex flex-col gap-5">
+        <h1 id="ask-title" className="font-serif text-4xl sm:text-5xl font-semibold leading-[1.3]">
           你想問什麼？
         </h1>
-        <p className="text-base text-muted-foreground">
+        <p className="reading text-muted-foreground">
           易經、梅花、塔羅、籤詩、卜卦占星一起算，再整合成一個答案。
         </p>
         <Textarea
@@ -199,13 +199,13 @@ export function QuestionForm({
           autoFocus
           value={form.text}
           placeholder="問得越具體越好。"
-          className="min-h-36 text-base"
+          className="min-h-48 rounded-sm bg-card text-lg leading-8"
           onChange={(e) => dispatch({ type: 'form', patch: { text: e.target.value } })}
         />
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="text-sm text-muted-foreground">不知道怎麼問？</span>
           {EXAMPLES.map((q) => (
-            <Button key={q} type="button" variant="outline" onClick={() => fillExample(q)}>
+            <Button key={q} type="button" variant="ghost" className="text-muted-foreground" onClick={() => fillExample(q)}>
               {q}
             </Button>
           ))}
@@ -213,7 +213,7 @@ export function QuestionForm({
         <ProfileChip profiles={profiles} value={form.profileId} onChange={chooseProfile} />
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-8">
         <Field title="類別">
           <Group
             label="類別"
