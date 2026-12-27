@@ -27,6 +27,14 @@ pnpm dev
 | `/history` | 占卜紀錄 |
 | `/profiles` | 個人檔案（可存多份）與四張命盤 |
 
+## 當成 Claude Code skill 用
+
+不開網站也能用：把排盤程式打包成單檔 CLI，並連結到 `~/.claude/skills/supernatural`。共 31 套術數，用法見 [skill/supernatural/SKILL.md](skill/supernatural/SKILL.md)。
+
+```bash
+pnpm install:skill
+```
+
 ## 設定 LLM
 
 建立 `.env.local`，三個級別各填一個模型 id：
@@ -84,6 +92,8 @@ LLM_MODEL_STRONG=claude-opus-5-5       # 總整合
 - 時辰不詳時：八字只排三柱、紫微不排、占星不算宮位。
 
 ## 素材來源
+
+取自第三方專案的資料，授權全文見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 塔羅牌面為程式繪製的幾何 SVG（見 `src/components/tarot/`），不使用外部牌圖檔案。
 
