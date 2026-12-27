@@ -1,7 +1,7 @@
 /** 把 engine 跑成可存檔重現的 Reading。規格見 docs/design.md「架構」。 */
 
 import { createRng } from '@/core/rng'
-import type { Engine, EngineId, Focus, Reading } from '@/core/types'
+import type { Engine, EngineId, Focus, QuestionInput, Reading } from '@/core/types'
 
 export interface RunOptions {
   seed: string
@@ -18,6 +18,18 @@ export interface EngineJob<I = unknown, C = unknown> {
 export interface Failure {
   engine: EngineId
   error: string
+}
+
+/** 儀式 engine 沒帶 input 時的預設；不在表內的 engine（梅花、卜卦占星…）用提問資料起盤。 */
+const DEFAULT_RITUAL_INPUT: Partial<Record<EngineId, unknown>> = {
+  iching: {},
+  tarot: { spread: 'celtic-cross' },
+  qian: {},
+}
+
+/** 看事 engine 的 input：明確指定 > 儀式預設 > 提問資料。 */
+export function divinationInput(engineId: EngineId, question: QuestionInput, override?: unknown): unknown {
+  return override ?? DEFAULT_RITUAL_INPUT[engineId] ?? question
 }
 
 export function engineSeed(seed: string, id: EngineId): string {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { MockLanguageModelV4 } from 'ai/test'
 import type { LanguageModel } from 'ai'
 import type { BirthInput, Gender } from '@/core/types'
-import { openDb, setDivinationIntegration, setNatalInterpretation, type Db, type RawBirth } from '@/db'
+import { openDb, setDivinationIntegration, setNatalInterpretation, upsertNatalReading, type Db, type RawBirth } from '@/db'
 import type { IchingChart } from '@/engines/iching'
 import {
   askQuestion,
@@ -306,7 +306,7 @@ describe('integrateDivination', () => {
     })
 
     const divinationEngines = readings.filter((r) => DIVINATION_IDS.includes(r.engine))
-    const modelOutputs = divinationEngines.map((r) => stage1([r.facts[0].id]))
+    const modelOutputs = divinationEngines.map((r) => stage1(r.facts.map((f) => f.id)))
     const model = mockJsonModel([...modelOutputs, stage2(divinationEngines[0].facts[0].id)])
 
     for (const r of divinationEngines) {
@@ -368,6 +368,29 @@ describe('interpretNatal', () => {
     const second = await interpretNatal(makeDeps(db), { profileId: profile.id, engine: 'numerology' })
     expect(second).toEqual(first)
     expect(model.doGenerateCalls).toHaveLength(1)
+  })
+})
+
+describe('interpretNatal：engine 版本', () => {
+  it('DB 留有舊版本的盤時，解讀現行版本的盤，不讀舊盤的解讀', async () => {
+    const db = openDb(':memory:')
+    const profile = makeProfile(db)
+    const { readings } = castNatal(makeDeps(db), { profileId: profile.id })
+    const numerology = readings.find((r) => r.engine === 'numerology')!
+    // 模擬 engine 升版前留下的舊列：版本號排序在現行版本之前，且已有解讀
+    upsertNatalReading(db, { profileId: profile.id, engine: 'numerology', version: '0.0.1', reading: { ...numerology, version: '0.0.1' } })
+    setNatalInterpretation(db, profile.id, 'numerology', '0.0.1', {
+      verdict: '舊盤',
+      points: [{ text: '舊', factIds: ['numerology.lifepath.5'] }],
+      promptVersion: NATAL_PROMPT_VERSION,
+    })
+
+    const model = mockJsonModel([stage1(['numerology.lifepath.5'])])
+    const stage = await interpretNatal(makeDeps(db, model), { profileId: profile.id, engine: 'numerology' })
+    expect(stage.verdict).toBe('吉')
+    expect(model.doGenerateCalls).toHaveLength(1)
+    const state = getNatalState(makeDeps(db), { profileId: profile.id })
+    expect(state.readings.find((r) => r.reading.engine === 'numerology')?.interpretation).toEqual(stage)
   })
 })
 
@@ -495,7 +518,7 @@ describe('followUpDivination', () => {
     })
     const divinationEngines = readings.filter((r) => DIVINATION_IDS.includes(r.engine))
     const model = mockJsonModel([
-      ...divinationEngines.map((r) => stage1([r.facts[0].id])),
+      ...divinationEngines.map((r) => stage1(r.facts.map((f) => f.id))),
       stage2(divinationEngines[0].facts[0].id),
     ])
     for (const r of divinationEngines) {

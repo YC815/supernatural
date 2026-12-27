@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateNatalIntegration, validateStage1, validateStage2 } from './citations'
+import { uncoveredFacts, validateNatalIntegration, validateStage1, validateStage2 } from './citations'
 import { ichingReading, tarotReading } from './fixtures.test-util'
 import type { Stage2 } from './schemas'
 
@@ -29,6 +29,24 @@ describe('validateStage1', () => {
       ],
     }
     expect(validateStage1(out, facts)).toEqual(['bad.1', 'bad.2'])
+  })
+})
+
+describe('uncoveredFacts', () => {
+  const facts = ichingReading.facts
+  it('每筆 fact 都被引用 → 空陣列', () => {
+    const out = {
+      verdict: 'v',
+      points: [
+        { text: 't', factIds: ['iching.hex.1'] },
+        { text: 't', factIds: ['iching.hex.2', 'iching.hex.1'] },
+      ],
+    }
+    expect(uncoveredFacts(out, facts)).toEqual([])
+  })
+  it('回傳沒被任何 point 引用的 fact id（依 facts 順序）', () => {
+    const out = { verdict: 'v', points: [{ text: 't', factIds: ['iching.hex.2'] }] }
+    expect(uncoveredFacts(out, facts)).toEqual(['iching.hex.1'])
   })
 })
 

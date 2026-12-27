@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { BirthInput, CastContext, Focus } from '@/core/types'
-import { DITIANSUI, ZIPING, ditiansuiByGan, zipingByGeju } from '@/data/bazi'
+import { DITIANSUI, ZIPING, ditiansuiByGan, quyunByGeju, zipingByGeju } from '@/data/bazi'
 import type { Gan, Geju } from '@/data/bazi'
-import { bazi, gejuOf, type BaziChart, type ShiShen } from './index'
+import { bazi, gejuOf, shiShenOf, type BaziChart, type ShiShen } from './index'
 
 /**
  * 測試對照來源與可信度（逐項標明）：
@@ -269,10 +269,10 @@ describe('chart 與 engine 契約', () => {
   it('engine 中繼資料與 school', () => {
     expect(bazi.id).toBe('bazi')
     expect(bazi.kind).toBe('natal')
-    expect(bazi.version).toBe('1.0.0')
+    expect(bazi.version).toBe('1.1.0')
     expect(bazi.school.library).toBe('lunar-javascript')
     expect(bazi.school.solarTime).toBe('真太陽時')
-    for (const k of ['lateZi', 'yun', 'geju', 'elements'] as const) {
+    for (const k of ['lateZi', 'yun', 'geju', 'quyun', 'elements'] as const) {
       expect(bazi.school[k].length).toBeGreaterThan(0)
     }
   })
@@ -288,7 +288,7 @@ describe('annotate', () => {
 
   it('毛澤東：丁火日主 → 滴天髓丁火；子月七殺 → 偏官格；id 唯一、statement 等於資料原文', () => {
     const facts = bazi.annotate(base, focus)
-    expect(facts.map((f) => f.id)).toEqual(['bazi.daymaster.丁', 'bazi.geju.偏官格'])
+    expect(facts.map((f) => f.id)).toEqual(['bazi.daymaster.丁', 'bazi.geju.偏官格', 'bazi.geju.偏官格.yun'])
     expect(new Set(facts.map((f) => f.id)).size).toBe(facts.length)
 
     expect(facts[0]).toEqual({
@@ -302,6 +302,13 @@ describe('annotate', () => {
       id: 'bazi.geju.偏官格',
       statement: zipingByGeju('偏官格').text,
       source: '子平真詮·論偏官',
+      polarity: null,
+      topics: ['事業'],
+    })
+    expect(facts[2]).toEqual({
+      id: 'bazi.geju.偏官格.yun',
+      statement: quyunByGeju('偏官格').text,
+      source: '子平真詮·論偏官取運',
       polarity: null,
       topics: ['事業'],
     })
@@ -346,10 +353,13 @@ describe('annotate', () => {
         seen.add(geju)
 
         const facts = bazi.annotate(chart, focus)
-        expect(facts).toHaveLength(2)
+        expect(facts).toHaveLength(3)
         expect(facts[0].statement).toBe(e.text)
         expect(facts[1].statement).toBe(zipingByGeju(geju).text)
         expect(facts[1].source).toBe(`子平真詮·${zipingByGeju(geju).chapter}`)
+        expect(facts[2].id).toBe(`bazi.geju.${geju}.yun`)
+        expect(facts[2].statement).toBe(quyunByGeju(geju).text)
+        expect(facts[2].source).toBe(`子平真詮·${quyunByGeju(geju).chapter}`)
       }
     }
     // 八格全數被涵蓋
@@ -362,5 +372,26 @@ describe('annotate', () => {
       expect(dm.id).toBe(`bazi.daymaster.${e.gan}`)
       expect(dm.source).toBe(`滴天髓·天干·${e.gan}`)
     }
+  })
+})
+
+describe('大運十神', () => {
+  it('shiShenOf 與 lunar-javascript 的 LunarUtil.SHI_SHEN 表 100 組全同（繁簡轉換後）', async () => {
+    const { LunarUtil } = (await import('lunar-javascript')) as unknown as {
+      LunarUtil: { SHI_SHEN: Record<string, string> }
+    }
+    const trad: Record<string, string> = { 劫财: '劫財', 伤官: '傷官', 偏财: '偏財', 正财: '正財', 七杀: '七殺' }
+    const gans = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'] as const
+    for (const a of gans) {
+      for (const b of gans) {
+        const expected = LunarUtil.SHI_SHEN[a + b]
+        expect(shiShenOf(a, b)).toBe(trad[expected] ?? expected)
+      }
+    }
+  })
+
+  it('毛澤東（丁火日主）大運 癸亥 壬戌 辛酉 庚申 → 七殺 正官 偏財 正財', () => {
+    const c = cast('1893-12-26T07:30', 'male')
+    expect(c.daYun.steps.slice(0, 4).map((s) => s.ganShiShen)).toEqual(['七殺', '正官', '偏財', '正財'])
   })
 })

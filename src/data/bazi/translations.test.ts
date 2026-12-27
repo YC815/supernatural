@@ -29,12 +29,13 @@ function expectTranslated(facts: Fact[]) {
 }
 
 describe('八字白話譯文', () => {
-  it('key 恰為十個日主天干加八個格局', () => {
+  it('key 恰為十個日主天干、八個格局、八個格局取運', () => {
     const expected = [
       ...DITIANSUI.map((e) => `bazi.daymaster.${e.gan}`),
       ...ZIPING.map((e) => `bazi.geju.${e.geju}`),
+      ...ZIPING.map((e) => `bazi.geju.${e.geju}.yun`),
     ]
-    expect(BAZI_TRANSLATION_IDS).toHaveLength(18)
+    expect(BAZI_TRANSLATION_IDS).toHaveLength(26)
     expect([...BAZI_TRANSLATION_IDS].sort()).toEqual(expected.sort())
   })
 

@@ -4,7 +4,10 @@ import {
   DITIANSUI_META,
   ZIPING,
   ZIPING_META,
+  QUYUN,
+  QUYUN_META,
   ditiansuiByGan,
+  quyunByGeju,
   zipingByGeju,
 } from './index'
 import type { DataMeta, Gan, Geju } from './index'
@@ -127,5 +130,27 @@ describe('子平真詮八格', () => {
   it('已知錄入錯誤照原樣保留：偏官「百大貴之格」、陽刃「故為旭刃」', () => {
     expect(zipingByGeju('偏官格').text).toContain('百大貴之格')
     expect(zipingByGeju('陽刃格').text).toContain('故為旭刃')
+  })
+})
+
+describe('子平真詮八格取運', () => {
+  it('meta 欄位齊全，並記錄來源已知錄入錯誤', () => {
+    expectMeta(QUYUN_META)
+    expect(QUYUN_META.knownIssues).toHaveLength(2)
+  })
+
+  it('共 8 筆，篇序各接在本格篇之後，篇名為「<本格篇名>取運」', () => {
+    expect(QUYUN.map((e) => e.geju)).toEqual(GEJUS)
+    expect(QUYUN.map((e) => e.chapterNo)).toEqual(ZIPING.map((e) => e.chapterNo + 1))
+    expect(QUYUN.map((e) => e.chapter)).toEqual(ZIPING.map((e) => `${e.chapter}取運`))
+    for (const g of GEJUS) expect(quyunByGeju(g).geju).toBe(g)
+  })
+
+  it('每筆正文非空、單一段落，且出現「取運」或「運」字', () => {
+    for (const e of QUYUN) {
+      expect(e.text.length).toBeGreaterThan(30)
+      expect(e.text).not.toMatch(/[\n<>&]/)
+      expect(e.text).toContain('運')
+    }
   })
 })

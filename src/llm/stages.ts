@@ -2,13 +2,21 @@ import { generateText, Output, streamText } from 'ai'
 import type { LanguageModel, ModelMessage } from 'ai'
 import type { z } from 'zod'
 import type { QuestionInput, Reading } from '@/core/types'
-import { validateNatalIntegration, validatePersonaCard, validateShareCard, validateStage1, validateStage2 } from './citations'
+import {
+  uncoveredFacts,
+  validateNatalIntegration,
+  validatePersonaCard,
+  validateShareCard,
+  validateStage1,
+  validateStage2,
+} from './citations'
 import { getModel } from './config'
 import { finalizePersonaCard, finalizeShareCard, personaCardOverflow, shareCardOverflow } from './share'
 import {
   natalIntegrationPrompt,
   personaPrompt,
   natalStage1Prompt,
+  coverageFeedback,
   retryFeedback,
   shareLengthFeedback,
   sharePrompt,
@@ -46,8 +54,15 @@ export interface StageOptions {
 }
 
 export class CitationError extends Error {
-  constructor(public readonly invalidIds: string[]) {
-    super(`LLM 重試後仍引用不存在的 factId：${invalidIds.join('、')}`)
+  constructor(
+    public readonly invalidIds: string[],
+    public readonly missingIds: string[] = [],
+  ) {
+    const parts = [
+      invalidIds.length > 0 ? `引用不存在的 factId：${invalidIds.join('、')}` : null,
+      missingIds.length > 0 ? `漏引 factId：${missingIds.join('、')}` : null,
+    ]
+    super(`LLM 重試後仍${parts.filter(Boolean).join('；')}`)
     this.name = 'CitationError'
   }
 }
@@ -58,6 +73,8 @@ interface CitedCall<T> {
   prompt: PromptPair
   /** 回傳無效的 factId；空陣列代表通過 */
   validate: (output: T) => string[]
+  /** 回傳必須引用卻沒引用的 factId；未給代表不要求全覆蓋 */
+  uncovered?: (output: T) => string[]
   /**
    * 軟性問題（例如字數超標）：會回饋給模型重試，但重試用完仍有問題時照樣回傳，
    * 由呼叫端自己收尾。
@@ -69,6 +86,7 @@ interface CitedCall<T> {
 async function generateCited<T>(call: CitedCall<T>): Promise<T> {
   const messages: ModelMessage[] = [{ role: 'user', content: call.prompt.user }]
   let invalid: string[] = []
+  let missing: string[] = []
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     const { output } = await generateText({
       model: call.model,
@@ -77,16 +95,22 @@ async function generateCited<T>(call: CitedCall<T>): Promise<T> {
       output: Output.object({ schema: call.schema }),
     })
     invalid = call.validate(output)
+    missing = call.uncovered?.(output) ?? []
     const soft = call.soft?.(output)
     const softOk = !soft || soft.problems.length === 0
-    if (invalid.length === 0 && (softOk || attempt === MAX_RETRIES)) return output
-    const feedback = [invalid.length > 0 ? retryFeedback(invalid) : null, softOk ? null : soft.feedback]
+    const citedOk = invalid.length === 0 && missing.length === 0
+    if (citedOk && (softOk || attempt === MAX_RETRIES)) return output
+    const feedback = [
+      invalid.length > 0 ? retryFeedback(invalid) : null,
+      missing.length > 0 ? coverageFeedback(missing) : null,
+      softOk ? null : soft.feedback,
+    ]
     messages.push(
       { role: 'assistant', content: JSON.stringify(output) },
       { role: 'user', content: feedback.filter(Boolean).join('\n') },
     )
   }
-  throw new CitationError(invalid)
+  throw new CitationError(invalid, missing)
 }
 
 /** 階段 0：問題理解 */
@@ -115,6 +139,7 @@ export function interpretReading(
     schema: stage1Schema,
     prompt: stage1Prompt(question, reading, opts.safetyFlag),
     validate: (out) => validateStage1(out, reading.facts),
+    uncovered: (out) => uncoveredFacts(out, reading.facts),
   })
 }
 
@@ -140,6 +165,7 @@ export function interpretNatalReading(reading: Reading, opts: StageOptions = {})
     schema: stage1Schema,
     prompt: natalStage1Prompt(reading),
     validate: (out) => validateStage1(out, reading.facts),
+    uncovered: (out) => uncoveredFacts(out, reading.facts),
   })
 }
 

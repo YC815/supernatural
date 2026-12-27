@@ -428,23 +428,25 @@ export function getNatalState(deps: Deps, { profileId }: { profileId: string }):
   return { readings, failures, integration }
 }
 
-/** 解讀單一套命盤；已存快取就直接回。 */
+/**
+ * 解讀單一套命盤；已存快取就直接回。盤一律經 getNatalState 取得，
+ * 只認現行版本、出生資料相符的那一列（舊版本留下的列不會被誤用）。
+ */
 export async function interpretNatal(
   deps: Deps,
   { profileId, engine }: { profileId: string; engine: string },
 ): Promise<Stage1> {
   const engineId = assertEngine(engine)
-  const profile = assertProfileId(deps.db, profileId)
-  if (!profile) throw new NotFoundError(`找不到個人檔案：${profileId}`)
+  const state = getNatalState(deps, { profileId }).readings.find((r) => r.reading.engine === engineId)
+  if (!state) throw new NotFoundError(`${engineId} 的命盤排不出來，無法解讀`)
+  return interpretNatalState(deps, profileId, state)
+}
 
-  const rows = listNatalReadingsByProfile(deps.db, profileId)
-  const row = rows.find((r) => r.engine === engineId)
-  if (!row) throw new NotFoundError(`找不到 ${engineId} 的命盤，請先執行排盤`)
-  const cached = unstamp<Stage1>(row.interpretation)
-  if (cached) return cached
-
-  const stage1 = await interpretNatalReading(row.reading, { model: deps.model })
-  setNatalInterpretation(deps.db, profileId, engineId, row.version, stamp(stage1))
+async function interpretNatalState(deps: Deps, profileId: string, state: NatalReadingState): Promise<Stage1> {
+  if (state.interpretation) return state.interpretation
+  const { reading } = state
+  const stage1 = await interpretNatalReading(reading, { model: deps.model })
+  setNatalInterpretation(deps.db, profileId, reading.engine, reading.version, stamp(stage1))
   return stage1
 }
 
@@ -458,10 +460,7 @@ export async function integrateNatal(deps: Deps, { profileId }: { profileId: str
   if (state.readings.length === 0) throw new BadRequestError('沒有任何排得出來的命盤，無法整合')
 
   const interpretations = await Promise.all(
-    state.readings.map(
-      async ({ reading, interpretation }) =>
-        [reading.engine, interpretation ?? (await interpretNatal(deps, { profileId, engine: reading.engine }))] as const,
-    ),
+    state.readings.map(async (s) => [s.reading.engine, await interpretNatalState(deps, profileId, s)] as const),
   )
   const readings = state.readings.map((r) => r.reading)
   const data = await integrateNatalReadings(readings, Object.fromEntries(interpretations), { model: deps.model })

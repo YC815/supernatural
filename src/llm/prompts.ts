@@ -91,6 +91,7 @@ export function stage1Prompt(
         ...CORE_RULES,
         '只解讀這一套術數，不要參考或推測其他術數的結果。',
         '輸出 verdict（一句話結論，像朋友直接告訴你答案）與 points（每點附 factIds，至少一個）。',
+        '每一筆 facts 都要至少被一個 point 引用，不得略過；一個 point 可以引用多筆。',
         ...TONE_RULES,
       ].join('\n') + safetyNote(safetyFlag),
     user: [
@@ -140,6 +141,7 @@ export function natalStage1Prompt(reading: Reading): PromptPair {
       '這是看人，不是問事：使用者沒有問任何具體問題，不要寫成在回答問題，也不要說「關於你的問題」。',
       '只解讀這一套命盤，不要參考或推測其他術數的結果。',
       '輸出 verdict（一句話抓住這個人的特質，像朋友第一句就說中你）與 points（每點講一個面向：個性、感情與人際、工作與錢、身體與作息、接下來幾年，盤上沒有的面向就略過；每點附 factIds，至少一個）。',
+      '每一筆 facts 都要至少被一個 point 引用，不得略過；一個 point 可以引用多筆。',
       ...TONE_RULES,
     ].join('\n'),
     user: [`## 盤面\n${formatChart(reading)}`, `## facts（id｜source｜statement）\n${formatFacts(reading.facts)}`].join('\n\n'),
@@ -243,6 +245,10 @@ export function shareLengthFeedback(problems: string[]): string {
 }
 
 /** 重試時回饋給模型的訊息。 */
+export function coverageFeedback(missingIds: string[]): string {
+  return `這些 factId 沒有被引用：${missingIds.join('、')}。每一筆 facts 都要至少被一個 point 引用，請重寫整份輸出。`
+}
+
 export function retryFeedback(badIds: string[]): string {
   return `你引用了不存在或不屬於所標 engine 的 factId：${badIds.join('、')}。請重寫整份輸出，只能使用提供的 facts 內的 id。`
 }

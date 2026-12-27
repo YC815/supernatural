@@ -10,6 +10,12 @@ export function validateStage1(output: Stage1, facts: Fact[]): string[] {
   return [...new Set(bad)]
 }
 
+/** 回傳沒被任何 point 引用的 fact id（依 facts 順序）。單套解讀必須把每筆斷語都用上。 */
+export function uncoveredFacts(output: Stage1, facts: Fact[]): string[] {
+  const cited = new Set(output.points.flatMap((p) => p.factIds))
+  return facts.map((f) => f.id).filter((id) => !cited.has(id))
+}
+
 type Ref = { engine: string; factIds: string[] }
 
 /** 每個引用的 factId 必須存在，且屬於所標的 engine。 */
