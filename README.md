@@ -129,3 +129,7 @@ src/
 ```
 
 engine 不碰網路、LLM、資料庫；亂數只用 `ctx.rng`，時間只用 `ctx.now`。LLM 只讀 engine 給的 `Fact[]`，引用了不存在的 fact id 會被程式退回重寫。
+
+## 授權
+
+程式碼採 [MIT](LICENSE)。`src/data/` 收錄的原典與第三方資料不在此限，依各檔 `meta` 或檔頭註明的授權，另見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
