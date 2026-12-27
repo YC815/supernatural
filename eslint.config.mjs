@@ -23,6 +23,21 @@ const eslintConfig = defineConfig([
       "no-restricted-globals": ["error", { name: "fetch", message: "engine 不得連網" }],
     },
   },
+  // cli/ 會打包進 skill：不得拉進 Next、LLM、資料庫、伺服器層。
+  {
+    files: ["src/cli/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            { group: ["next", "next/*", "react", "react-dom", "ai", "@ai-sdk/*", "@openrouter/*"], message: "skill CLI 只排盤，不碰 UI 與 LLM" },
+            { group: ["@/llm/*", "@/db/*", "@/db", "@/server/*", "@/server", "@/app/*", "@/components/*"], message: "skill CLI 只能依賴 core、data、engines、orchestrator" },
+          ],
+        },
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
@@ -32,6 +47,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // agent 的 git worktree
     ".claude/**",
+    // pnpm build:skill 產物
+    "skill/supernatural/scripts/cast.mjs",
   ]),
 ]);
 

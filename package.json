@@ -9,7 +9,9 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "build:skill": "node scripts/build-skill.mjs",
+    "install:skill": "node scripts/build-skill.mjs --install"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.106",
@@ -39,6 +41,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "opencc-js": "^1.4.2",
